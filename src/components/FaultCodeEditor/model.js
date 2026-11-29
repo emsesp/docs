@@ -472,10 +472,10 @@ export const suggestionText = (S) =>
 // the link that opens a new issue on GitHub with the suggestion filled in; null when it is too long for a link
 export const issueUrl = (repo, S) => {
   const title = encodeURIComponent(`Suggestion: ${S.brand.brand} fault codes`)
-  const url = `https://github.com/${repo}/issues/new?title=${title}&body=${encodeURIComponent(suggestionText(S))}`
+  const url = `https://github.com/${repo}/issues/new?labels=suggestion&title=${title}&body=${encodeURIComponent(suggestionText(S))}`
   return {
     url: url.length > 7500 ? null : url,
-    short: `https://github.com/${repo}/issues/new?title=${title}`,
+    short: `https://github.com/${repo}/issues/new?labels=suggestion&title=${title}`,
   }
 }
 
