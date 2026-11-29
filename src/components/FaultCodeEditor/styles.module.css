@@ -1,0 +1,236 @@
+/* extra styles on top of ../TranslationEditor/styles.module.css */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+}
+
+.grow {
+  flex: 1;
+  min-width: 150px;
+}
+
+.muted {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.hint {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.field {
+  margin: 0.6rem 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field input:not([type='checkbox']):not([type='radio']),
+.field select,
+.field textarea,
+.picker select,
+.dialog select,
+.dialog input:not([type='checkbox']):not([type='radio']),
+.dialog textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+}
+
+.field input:not([type='checkbox']):not([type='radio']),
+.field textarea {
+  width: 100%;
+}
+
+.dialog textarea,
+.field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.inline input {
+  margin-top: 0.25rem;
+}
+
+.h3 {
+  margin: 1rem 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  color: var(--ifm-link-color);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.card {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+}
+
+.dialog {
+  width: min(800px, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dlgTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.picker {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.list {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 0.4rem;
+}
+
+.grp {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.4rem 0;
+}
+
+.chip {
+  padding: 0.05rem 0.55rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.ref {
+  margin-bottom: 0.25rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 9px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.missing {
+  color: var(--ifm-color-warning-darker);
+  border-color: var(--ifm-color-warning);
+}
+
+.machine {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+
+.changed {
+  color: var(--ifm-color-success-darker);
+  border-color: var(--ifm-color-success);
+}
+
+.sev {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+}
+
+.fallback {
+  font-style: italic;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.clickRow {
+  cursor: pointer;
+}
+
+.clickRow:hover td,
+.clickRow:focus td {
+  background: var(--ifm-color-emphasis-200) !important;
+  outline: none;
+}
+
+.cell {
+  padding: 0.4rem 0.6rem !important;
+}
+
+/* cells of the table of translations: small multi-line text areas */
+.cellInput {
+  display: block;
+  box-sizing: border-box;
+  width: 320px;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+.cellInput:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+  background: var(--ifm-background-color);
+}
