@@ -52,6 +52,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -117,7 +118,7 @@ uint8
 uint8
 | pvmaxcomp | pv compressor max power | uint8 (&gt;=0&lt;=0) | kW | true | DEVICE_DATA | 151 | 1 | 1/10 |
 uint8
-| powerreduction | power reduction | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
+| powerreduction | power reduction silent mode | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
 uint8
 | hpsetdiffpress | set differential pressure | uint8 (&gt;=150&lt;=750) | mbar | true | DEVICE_DATA | 153 | 1 | 50 |
 | hpcompon | hp compressor | boolean |   | false | DEVICE_DATA | 154 | 1 | 1 |
@@ -127,8 +128,8 @@ uint8
 | hpswitchvalve | switch valve | boolean |   | false | DEVICE_DATA | 158 | 1 | 1 |
 | hpcompspd | compressor speed | uint8 | % | false | DEVICE_DATA | 159 | 1 | 1 |
 | hptargetspd | compressor target speed | uint8 | % | false | DEVICE_DATA | 160 | 1 | 1 |
-| hpcircspd | circulation pump speed | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
-| recvalve | receiver valve VR0 | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
+| hpcircspd | heat carrier pump speed (PC0) | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
+| recvalve | expansion valve VR0 (condenser) | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
 | expvalve | expansion valve VR1 | uint8 | % | false | DEVICE_DATA | 163 | 1 | 1 |
 | hpbrinein | brine in/evaporator | int16 | C | false | DEVICE_DATA | 164 | 1 | 1/10 |
 | hpbrineout | brine out/condenser | int16 | C | false | DEVICE_DATA | 165 | 1 | 1/10 |
@@ -213,6 +214,9 @@ uint8
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
 uint16
 | hppowerlimit | power limit | uint16 (&gt;=0&lt;=0) | W | true | DEVICE_DATA | 257 | 1 | 1 |
+uint24
+| eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
+| eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
 | auxheater | aux heater | boolean |   | true | DEVICE_DATA | 258 | 1 | 1 |
 | dhw.alternatingop | alternating operation | boolean |   | true | DHW | 17 | 1 | 1 |
 uint8
@@ -291,6 +295,21 @@ uint8
 | dhw.dhwprio | dhw priority | boolean |   | true | DHW | 69 | 1 | 1 |
 | dhw.starts | starts | uint24 |   | false | DHW | 70 | 2 | 1 |
 | dhw.workm | active time | time | minutes | false | DHW | 72 | 2 | 1 |
+| hpdefrostpossible | defrost possible | boolean |   | false | DEVICE_DATA | 302 | 1 | 1 |
+| buffertank | buffer tank installed | boolean |   | false | DEVICE_DATA | 303 | 1 | 1 |
+uint8
+| auxheateropmode | aux heater op mode | uint8 (&gt;=3&lt;=7) |   | true | DEVICE_DATA | 304 | 1 | 1 |
+| airpurgemode | venting function | enum |   | true | DEVICE_DATA | 305 | 1 | 1 |
+uint8
+| minsyspress | min system pressure | uint8 (&gt;=0&lt;=1) | bar | true | DEVICE_DATA | 306 | 1 | 1/10 |
+uint8
+| targetsyspress | target system pressure | uint8 (&gt;=1&lt;=3) | bar | true | DEVICE_DATA | 307 | 1 | 1/10 |
+uint8
+| dhw.emstoptemp | EM stop temp | uint8 (&gt;=48&lt;=63) | C | true | DHW | 79 | 1 | 1 |
+uint8
+| dhw.emstarttemp | EM start temp | uint8 (&gt;=32&lt;=48) | C | true | DHW | 80 | 1 | 1 |
+uint8
+| dhw.emt7stoptemp | EM T7 stop temp | uint8 (&gt;=48&lt;=63) | C | true | DHW | 81 | 1 | 1 |
 
 ### Greenstar 2000
 
@@ -368,6 +387,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -529,6 +549,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -690,6 +711,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -851,6 +873,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1012,6 +1035,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1173,6 +1197,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1334,6 +1359,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1495,6 +1521,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1656,6 +1683,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1817,6 +1845,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -1978,6 +2007,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2139,6 +2169,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2300,6 +2331,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2461,6 +2493,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2622,6 +2655,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2783,6 +2817,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -2944,6 +2979,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3105,6 +3141,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3266,6 +3303,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3427,6 +3465,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3555,6 +3594,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3620,7 +3660,7 @@ uint8
 uint8
 | pvmaxcomp | pv compressor max power | uint8 (&gt;=0&lt;=0) | kW | true | DEVICE_DATA | 151 | 1 | 1/10 |
 uint8
-| powerreduction | power reduction | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
+| powerreduction | power reduction silent mode | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
 uint8
 | hpsetdiffpress | set differential pressure | uint8 (&gt;=150&lt;=750) | mbar | true | DEVICE_DATA | 153 | 1 | 50 |
 | hpcompon | hp compressor | boolean |   | false | DEVICE_DATA | 154 | 1 | 1 |
@@ -3630,8 +3670,8 @@ uint8
 | hpswitchvalve | switch valve | boolean |   | false | DEVICE_DATA | 158 | 1 | 1 |
 | hpcompspd | compressor speed | uint8 | % | false | DEVICE_DATA | 159 | 1 | 1 |
 | hptargetspd | compressor target speed | uint8 | % | false | DEVICE_DATA | 160 | 1 | 1 |
-| hpcircspd | circulation pump speed | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
-| recvalve | receiver valve VR0 | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
+| hpcircspd | heat carrier pump speed (PC0) | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
+| recvalve | expansion valve VR0 (condenser) | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
 | expvalve | expansion valve VR1 | uint8 | % | false | DEVICE_DATA | 163 | 1 | 1 |
 | hpbrinein | brine in/evaporator | int16 | C | false | DEVICE_DATA | 164 | 1 | 1/10 |
 | hpbrineout | brine out/condenser | int16 | C | false | DEVICE_DATA | 165 | 1 | 1/10 |
@@ -3716,6 +3756,9 @@ uint8
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
 uint16
 | hppowerlimit | power limit | uint16 (&gt;=0&lt;=0) | W | true | DEVICE_DATA | 257 | 1 | 1 |
+uint24
+| eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
+| eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
 | auxheater | aux heater | boolean |   | true | DEVICE_DATA | 258 | 1 | 1 |
 | dhw.alternatingop | alternating operation | boolean |   | true | DHW | 17 | 1 | 1 |
 uint8
@@ -3838,6 +3881,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -3903,7 +3947,7 @@ uint8
 uint8
 | pvmaxcomp | pv compressor max power | uint8 (&gt;=0&lt;=0) | kW | true | DEVICE_DATA | 151 | 1 | 1/10 |
 uint8
-| powerreduction | power reduction | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
+| powerreduction | power reduction silent mode | uint8 (&gt;=30&lt;=60) | % | true | DEVICE_DATA | 152 | 1 | 10 |
 uint8
 | hpsetdiffpress | set differential pressure | uint8 (&gt;=150&lt;=750) | mbar | true | DEVICE_DATA | 153 | 1 | 50 |
 | hpcompon | hp compressor | boolean |   | false | DEVICE_DATA | 154 | 1 | 1 |
@@ -3913,8 +3957,8 @@ uint8
 | hpswitchvalve | switch valve | boolean |   | false | DEVICE_DATA | 158 | 1 | 1 |
 | hpcompspd | compressor speed | uint8 | % | false | DEVICE_DATA | 159 | 1 | 1 |
 | hptargetspd | compressor target speed | uint8 | % | false | DEVICE_DATA | 160 | 1 | 1 |
-| hpcircspd | circulation pump speed | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
-| recvalve | receiver valve VR0 | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
+| hpcircspd | heat carrier pump speed (PC0) | uint8 | % | false | DEVICE_DATA | 161 | 1 | 1 |
+| recvalve | expansion valve VR0 (condenser) | uint8 | % | false | DEVICE_DATA | 162 | 1 | 1 |
 | expvalve | expansion valve VR1 | uint8 | % | false | DEVICE_DATA | 163 | 1 | 1 |
 | hpbrinein | brine in/evaporator | int16 | C | false | DEVICE_DATA | 164 | 1 | 1/10 |
 | hpbrineout | brine out/condenser | int16 | C | false | DEVICE_DATA | 165 | 1 | 1/10 |
@@ -3999,6 +4043,9 @@ uint8
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
 uint16
 | hppowerlimit | power limit | uint16 (&gt;=0&lt;=0) | W | true | DEVICE_DATA | 257 | 1 | 1 |
+uint24
+| eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
+| eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
 | auxheater | aux heater | boolean |   | true | DEVICE_DATA | 258 | 1 | 1 |
 | dhw.alternatingop | alternating operation | boolean |   | true | DHW | 17 | 1 | 1 |
 uint8
@@ -4154,6 +4201,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -4315,6 +4363,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -4476,6 +4525,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -4637,6 +4687,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -4798,6 +4849,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -4959,6 +5011,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -5095,6 +5148,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -5249,6 +5303,7 @@ uint8
 | heatstarts | burner starts heating | uint24 |   | false | DEVICE_DATA | 33 | 2 | 1 |
 | ubauptime | total UBA operating time | time | minutes | false | DEVICE_DATA | 35 | 2 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 37 | 28 | 1 |
+| errorcode | error code | string |   | false | DEVICE_DATA | 294 | 8 | 1 |
 | servicecode | service code | string |   | false | DEVICE_DATA | 65 | 2 | 1 |
 | servicecodenumber | service code number | uint16 |   | false | DEVICE_DATA | 67 | 1 | 1 |
 | maintenancemessage | maintenance message | string |   | false | DEVICE_DATA | 68 | 2 | 1 |
@@ -5395,9 +5450,9 @@ int8
 | pvlowercool | lower cooling with PV | int8 (&gt;=-5&lt;=0) | K | true | DEVICE_DATA | 63 | 1 | 1 |
 | absent | absent | boolean |   | true | DEVICE_DATA | 64 | 1 | 1 |
 | auxheatermode | aux heater mode | enum |   | true | DEVICE_DATA | 65 | 1 | 1 |
-| poolmode | pool mode | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| poolmode | pool mode | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
 uint8
-| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 67 | 1 | 1 |
+| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 101 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -5464,7 +5519,12 @@ uint8
 uint8
 | hc1.roomtempdiff | room temp difference | uint8 (&gt;=0&lt;=0) | K | true | HC | 42 | 1 | 1 |
 uint8
-| hc1.hpminflowtemp | HP min. flow temp. | uint8 (&gt;=0&lt;=0) | C | true | HC | 43 | 1 | 1 |
+| hc1.hpminflowtemp | min. flow temp. cooling | uint8 (&gt;=7&lt;=35) | C | true | HC | 43 | 1 | 1 |
+uint8
+| hc1.hpminflowwith | min. flow temp with sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 210 | 1 | 1 |
+uint8
+| hc1.hpminflowwithout | min. flow temp without sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 211 | 1 | 1 |
+| hc1.dewpointcontrol | dew point control | boolean |   | true | HC | 212 | 1 | 1 |
 | hc1.control | control device | enum |   | true | HC | 44 | 1 | 1 |
 | hc1.remotetemp | room temperature from remote | cmd | C | true | HC | 45 | 1 | 1/10 |
 | hc1.remotehum | room humidity from remote | cmd | % | true | HC | 46 | 1 | 1 |
@@ -5566,16 +5626,16 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | false | DEVICE_DATA | 69 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | false | DEVICE_DATA | 67 | 1 | 1 |
 int8
-| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 70 | 1 | 1 |
+| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 68 | 1 | 1 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 int8
 | minexttemp | minimal external temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
-| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 71 | 1 | 1/10 |
-| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 72 | 1 | 1/10 |
+| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 69 | 1 | 1/10 |
+| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 70 | 1 | 1/10 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | dampedoutdoortemp | damped outdoor temperature | int8 | C | false | DEVICE_DATA | 48 | 1 | 1 |
 | building | building type | enum |   | true | DEVICE_DATA | 50 | 1 | 1 |
@@ -5686,17 +5746,17 @@ uint8
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
 int8
-| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 70 | 1 | 1 |
-| autodst | automatic change daylight saving time | boolean |   | true | DEVICE_DATA | 73 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| backlight | key backlight | boolean |   | true | DEVICE_DATA | 74 | 1 | 1 |
+| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 68 | 1 | 1 |
+| autodst | automatic change daylight saving time | boolean |   | true | DEVICE_DATA | 71 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| backlight | key backlight | boolean |   | true | DEVICE_DATA | 72 | 1 | 1 |
 int8
-| brightness | screen brightness | int8 (&gt;=-15&lt;=15) |   | true | DEVICE_DATA | 75 | 1 | 1 |
+| brightness | screen brightness | int8 (&gt;=-15&lt;=15) |   | true | DEVICE_DATA | 73 | 1 | 1 |
 uint8
-| mixingvalves | mixing valves | uint8 (&gt;=0&lt;=2) |   | true | DEVICE_DATA | 76 | 1 | 1 |
+| mixingvalves | mixing valves | uint8 (&gt;=0&lt;=2) |   | true | DEVICE_DATA | 74 | 1 | 1 |
 | building | building type | enum |   | true | DEVICE_DATA | 50 | 1 | 1 |
-| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 77 | 1 | 1 |
-| preheating | preheating in the clock program | boolean |   | true | DEVICE_DATA | 78 | 1 | 1 |
+| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 75 | 1 | 1 |
+| preheating | preheating in the clock program | boolean |   | true | DEVICE_DATA | 76 | 1 | 1 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 int16
@@ -5748,8 +5808,8 @@ uint8
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
-| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 77 | 1 | 1 |
-| backlight | key backlight | boolean |   | true | DEVICE_DATA | 74 | 1 | 1 |
+| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 75 | 1 | 1 |
+| backlight | key backlight | boolean |   | true | DEVICE_DATA | 72 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -5798,8 +5858,8 @@ uint8
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
-| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 77 | 1 | 1 |
-| backlight | key backlight | boolean |   | true | DEVICE_DATA | 74 | 1 | 1 |
+| heatingpid | heating PID | enum |   | true | DEVICE_DATA | 75 | 1 | 1 |
+| backlight | key backlight | boolean |   | true | DEVICE_DATA | 72 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -5825,8 +5885,8 @@ int8
 | intoffset | internal temperature offset | int8 (&gt;=-5&lt;=5) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 int8
 | minexttemp | minimal external temperature | int8 (&gt;=-30&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
-| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 71 | 1 | 1/10 |
-| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 72 | 1 | 1/10 |
+| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 69 | 1 | 1/10 |
+| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 70 | 1 | 1/10 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | dampedoutdoortemp | damped outdoor temperature | int8 | C | false | DEVICE_DATA | 48 | 1 | 1 |
 | building | building type | enum |   | true | DEVICE_DATA | 50 | 1 | 1 |
@@ -5989,7 +6049,7 @@ int8
 | minexttemp | minimal external temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | solar | solar | boolean |   | true | DEVICE_DATA | 53 | 1 | 1 |
-| vacations | vacation dates | string |   | true | DEVICE_DATA | 79 | 13 | 1 |
+| vacations | vacation dates | string |   | true | DEVICE_DATA | 77 | 13 | 1 |
 | hybridstrategy | hybrid control strategy | enum |   | true | DEVICE_DATA | 54 | 1 | 1 |
 int8
 | switchovertemp | outside switchover temperature | int8 (&gt;=-20&lt;=20) | C | true | DEVICE_DATA | 55 | 1 | 1 |
@@ -6010,9 +6070,9 @@ int8
 | pvlowercool | lower cooling with PV | int8 (&gt;=-5&lt;=0) | K | true | DEVICE_DATA | 63 | 1 | 1 |
 | absent | absent | boolean |   | true | DEVICE_DATA | 64 | 1 | 1 |
 | auxheatermode | aux heater mode | enum |   | true | DEVICE_DATA | 65 | 1 | 1 |
-| poolmode | pool mode | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| poolmode | pool mode | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
 uint8
-| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 67 | 1 | 1 |
+| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 101 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -6079,7 +6139,12 @@ uint8
 uint8
 | hc1.roomtempdiff | room temp difference | uint8 (&gt;=0&lt;=0) | K | true | HC | 42 | 1 | 1 |
 uint8
-| hc1.hpminflowtemp | HP min. flow temp. | uint8 (&gt;=0&lt;=0) | C | true | HC | 43 | 1 | 1 |
+| hc1.hpminflowtemp | min. flow temp. cooling | uint8 (&gt;=7&lt;=35) | C | true | HC | 43 | 1 | 1 |
+uint8
+| hc1.hpminflowwith | min. flow temp with sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 210 | 1 | 1 |
+uint8
+| hc1.hpminflowwithout | min. flow temp without sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 211 | 1 | 1 |
+| hc1.dewpointcontrol | dew point control | boolean |   | true | HC | 212 | 1 | 1 |
 uint8
 | hc1.heatondelay | heat-on delay | uint8 (&gt;=1&lt;=48) | hours | true | HC | 47 | 1 | 1 |
 uint8
@@ -6163,9 +6228,9 @@ int8
 | pvlowercool | lower cooling with PV | int8 (&gt;=-5&lt;=0) | K | true | DEVICE_DATA | 63 | 1 | 1 |
 | absent | absent | boolean |   | true | DEVICE_DATA | 64 | 1 | 1 |
 | auxheatermode | aux heater mode | enum |   | true | DEVICE_DATA | 65 | 1 | 1 |
-| poolmode | pool mode | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| poolmode | pool mode | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
 uint8
-| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 67 | 1 | 1 |
+| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 101 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -6232,7 +6297,12 @@ uint8
 uint8
 | hc1.roomtempdiff | room temp difference | uint8 (&gt;=0&lt;=0) | K | true | HC | 42 | 1 | 1 |
 uint8
-| hc1.hpminflowtemp | HP min. flow temp. | uint8 (&gt;=0&lt;=0) | C | true | HC | 43 | 1 | 1 |
+| hc1.hpminflowtemp | min. flow temp. cooling | uint8 (&gt;=7&lt;=35) | C | true | HC | 43 | 1 | 1 |
+uint8
+| hc1.hpminflowwith | min. flow temp with sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 210 | 1 | 1 |
+uint8
+| hc1.hpminflowwithout | min. flow temp without sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 211 | 1 | 1 |
+| hc1.dewpointcontrol | dew point control | boolean |   | true | HC | 212 | 1 | 1 |
 | hc1.remotetemp | room temperature from remote | cmd | C | true | HC | 45 | 1 | 1/10 |
 | hc1.remotehum | room humidity from remote | cmd | % | true | HC | 46 | 1 | 1 |
 uint8
@@ -6312,7 +6382,7 @@ int8
 | minexttemp | minimal external temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | solar | solar | boolean |   | true | DEVICE_DATA | 53 | 1 | 1 |
-| vacations | vacation dates | string |   | true | DEVICE_DATA | 79 | 13 | 1 |
+| vacations | vacation dates | string |   | true | DEVICE_DATA | 77 | 13 | 1 |
 | hybridstrategy | hybrid control strategy | enum |   | true | DEVICE_DATA | 54 | 1 | 1 |
 int8
 | switchovertemp | outside switchover temperature | int8 (&gt;=-20&lt;=20) | C | true | DEVICE_DATA | 55 | 1 | 1 |
@@ -6333,9 +6403,9 @@ int8
 | pvlowercool | lower cooling with PV | int8 (&gt;=-5&lt;=0) | K | true | DEVICE_DATA | 63 | 1 | 1 |
 | absent | absent | boolean |   | true | DEVICE_DATA | 64 | 1 | 1 |
 | auxheatermode | aux heater mode | enum |   | true | DEVICE_DATA | 65 | 1 | 1 |
-| poolmode | pool mode | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| poolmode | pool mode | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
 uint8
-| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 67 | 1 | 1 |
+| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 101 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -6402,7 +6472,12 @@ uint8
 uint8
 | hc1.roomtempdiff | room temp difference | uint8 (&gt;=0&lt;=0) | K | true | HC | 42 | 1 | 1 |
 uint8
-| hc1.hpminflowtemp | HP min. flow temp. | uint8 (&gt;=0&lt;=0) | C | true | HC | 43 | 1 | 1 |
+| hc1.hpminflowtemp | min. flow temp. cooling | uint8 (&gt;=7&lt;=35) | C | true | HC | 43 | 1 | 1 |
+uint8
+| hc1.hpminflowwith | min. flow temp with sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 210 | 1 | 1 |
+uint8
+| hc1.hpminflowwithout | min. flow temp without sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 211 | 1 | 1 |
+| hc1.dewpointcontrol | dew point control | boolean |   | true | HC | 212 | 1 | 1 |
 | hc1.remotetemp | room temperature from remote | cmd | C | true | HC | 45 | 1 | 1/10 |
 | hc1.remotehum | room humidity from remote | cmd | % | true | HC | 46 | 1 | 1 |
 uint8
@@ -6529,25 +6604,25 @@ int8
 int8
 | pvlowercool | lower cooling with PV | int8 (&gt;=-5&lt;=0) | K | true | DEVICE_DATA | 63 | 1 | 1 |
 | absent | absent | boolean |   | true | DEVICE_DATA | 64 | 1 | 1 |
-| hpoperatingmode | heatpump operating mode | enum |   | true | DEVICE_DATA | 92 | 1 | 1 |
+| hpoperatingmode | heatpump operating mode | enum |   | true | DEVICE_DATA | 90 | 1 | 1 |
 uint8
-| summertemp | summer temperature | uint8 (&gt;=10&lt;=30) | C | true | DEVICE_DATA | 93 | 1 | 1 |
+| summertemp | summer temperature | uint8 (&gt;=10&lt;=30) | C | true | DEVICE_DATA | 91 | 1 | 1 |
 uint8
-| instantstart | instant start | uint8 (&gt;=1&lt;=10) | K | true | DEVICE_DATA | 94 | 1 | 1 |
+| instantstart | instant start | uint8 (&gt;=1&lt;=10) | K | true | DEVICE_DATA | 92 | 1 | 1 |
 uint8
-| coolstart | cooling starttemp | uint8 (&gt;=24&lt;=35) | C | true | DEVICE_DATA | 95 | 1 | 1 |
+| coolstart | cooling starttemp | uint8 (&gt;=24&lt;=35) | C | true | DEVICE_DATA | 93 | 1 | 1 |
 uint8
-| heatondelay | heat-on delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 96 | 1 | 1/4 |
+| heatondelay | heat-on delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 94 | 1 | 1/4 |
 uint8
-| heatoffdelay | heat-off delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 97 | 1 | 1/4 |
+| heatoffdelay | heat-off delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 95 | 1 | 1/4 |
 uint8
-| coolondelay | cooling on delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 98 | 1 | 1/4 |
+| coolondelay | cooling on delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 96 | 1 | 1/4 |
 uint8
-| cooloffdelay | cooling off delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 99 | 1 | 1/4 |
+| cooloffdelay | cooling off delay | uint8 (&gt;=1&lt;=48) | hours | true | DEVICE_DATA | 97 | 1 | 1/4 |
 | auxheatermode | aux heater mode | enum |   | true | DEVICE_DATA | 65 | 1 | 1 |
-| poolmode | pool mode | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| poolmode | pool mode | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
 uint8
-| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 67 | 1 | 1 |
+| poolflowtemp | pool flow temperature | uint8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 101 | 1 | 1 |
 int16
 | hc1.seltemp | selected room temperature | int16 (&gt;=0&lt;=30) | C | true | HC | 0 | 1 | 1/2 |
 | hc1.currtemp | current room temperature | int16 | C | false | HC | 1 | 1 | 1/10 |
@@ -6614,7 +6689,12 @@ uint8
 uint8
 | hc1.roomtempdiff | room temp difference | uint8 (&gt;=0&lt;=0) | K | true | HC | 42 | 1 | 1 |
 uint8
-| hc1.hpminflowtemp | HP min. flow temp. | uint8 (&gt;=0&lt;=0) | C | true | HC | 43 | 1 | 1 |
+| hc1.hpminflowtemp | min. flow temp. cooling | uint8 (&gt;=7&lt;=35) | C | true | HC | 43 | 1 | 1 |
+uint8
+| hc1.hpminflowwith | min. flow temp with sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 210 | 1 | 1 |
+uint8
+| hc1.hpminflowwithout | min. flow temp without sensor | uint8 (&gt;=7&lt;=35) | C | true | HC | 211 | 1 | 1 |
+| hc1.dewpointcontrol | dew point control | boolean |   | true | HC | 212 | 1 | 1 |
 | hc1.control | control device | enum |   | true | HC | 44 | 1 | 1 |
 | hc1.remotetemp | room temperature from remote | cmd | C | true | HC | 45 | 1 | 1/10 |
 | hc1.remotehum | room humidity from remote | cmd | % | true | HC | 46 | 1 | 1 |
@@ -6728,16 +6808,16 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | false | DEVICE_DATA | 69 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | false | DEVICE_DATA | 67 | 1 | 1 |
 int8
-| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 70 | 1 | 1 |
+| clockoffset | clock offset | int8 (&gt;=0&lt;=0) | seconds | true | DEVICE_DATA | 68 | 1 | 1 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 int8
 | minexttemp | minimal external temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
-| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 71 | 1 | 1/10 |
-| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 72 | 1 | 1/10 |
+| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 69 | 1 | 1/10 |
+| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 70 | 1 | 1/10 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | dampedoutdoortemp | damped outdoor temperature | int8 | C | false | DEVICE_DATA | 48 | 1 | 1 |
 | building | building type | enum |   | true | DEVICE_DATA | 50 | 1 | 1 |
@@ -6825,8 +6905,8 @@ int8
 | intoffset | internal temperature offset | int8 (&gt;=-5&lt;=5) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 int8
 | minexttemp | minimal external temperature | int8 (&gt;=-30&lt;=0) | C | true | DEVICE_DATA | 51 | 1 | 1 |
-| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 71 | 1 | 1/10 |
-| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 72 | 1 | 1/10 |
+| inttemp1 | temperature sensor 1 | int16 | C | false | DEVICE_DATA | 69 | 1 | 1/10 |
+| inttemp2 | temperature sensor 2 | int16 | C | false | DEVICE_DATA | 70 | 1 | 1/10 |
 | damping | damping outdoor temperature | boolean |   | true | DEVICE_DATA | 52 | 1 | 1 |
 | dampedoutdoortemp | damped outdoor temperature | int8 | C | false | DEVICE_DATA | 48 | 1 | 1 |
 | building | building type | enum |   | true | DEVICE_DATA | 50 | 1 | 1 |
@@ -6910,11 +6990,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -6975,11 +7055,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7040,11 +7120,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7097,11 +7177,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7154,11 +7234,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7219,11 +7299,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7284,11 +7364,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7341,11 +7421,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7406,11 +7486,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7461,11 +7541,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | false | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7518,11 +7598,11 @@ uint8
 | errorcode | error code | string |   | false | DEVICE_DATA | 0 | 8 | 1 |
 | lastcode | last error code | string |   | false | DEVICE_DATA | 8 | 25 | 1 |
 | datetime | date/time | string |   | true | DEVICE_DATA | 33 | 13 | 1 |
-| display | display | enum |   | true | DEVICE_DATA | 68 | 1 | 1 |
-| language | language | enum |   | true | DEVICE_DATA | 69 | 1 | 1 |
-| dateformat | date format | enum |   | true | DEVICE_DATA | 100 | 1 | 1 |
+| display | display | enum |   | true | DEVICE_DATA | 66 | 1 | 1 |
+| language | language | enum |   | true | DEVICE_DATA | 67 | 1 | 1 |
+| dateformat | date format | enum |   | true | DEVICE_DATA | 98 | 1 | 1 |
 uint8
-| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 101 | 1 | 1/2 |
+| contrast | display contrast | uint8 (&gt;=25&lt;=75) | % | true | DEVICE_DATA | 99 | 1 | 1/2 |
 int8
 | intoffset | internal temperature offset | int8 (&gt;=-3&lt;=3) | C | true | DEVICE_DATA | 46 | 1 | 1/10 |
 uint8
@@ -7624,7 +7704,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -7678,7 +7758,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -7697,7 +7777,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -7716,7 +7796,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -7735,7 +7815,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -7754,7 +7834,7 @@ uint8
 | hc1.flowsettemp | setpoint flow temperature | uint8 (&gt;=0&lt;=0) | C | true | HC | 2 | 1 | 1 |
 | hc1.pumpstatus | pump status (PC1) | boolean |   | true | HC | 3 | 1 | 1 |
 | hc1.activated | activated | boolean |   | true | HC | 4 | 1 | 1 |
-| hc1.flow | Durchfluss | uint16 | l/h | false | HC | 5 | 1 | 1 |
+| hc1.flow | flow rate | uint16 | l/h | false | HC | 5 | 1 | 1 |
 uint8
 | hc1.setdiffpress | set differential pressure | uint8 (&gt;=0&lt;=0) | mbar | true | HC | 6 | 1 | 50 |
 uint8
@@ -8119,7 +8199,7 @@ uint8
 | energyfeedpv | feed in PV | uint8 (&gt;=0&lt;=0) | ct/kWh | true | DEVICE_DATA | 29 | 1 | 1 |
 int8
 | switchovertemp | outside switchover temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 30 | 1 | 1 |
-| airpurgemode | air purge mode | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
+| airpurgemode | venting function | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
 uint8
 | heatpumpoutput | heatpump output | uint8 (&gt;=0&lt;=0) | % | true | DEVICE_DATA | 32 | 1 | 1 |
 | coolingcircuit | cooling circuit | boolean |   | true | DEVICE_DATA | 33 | 1 | 1 |
@@ -8186,7 +8266,7 @@ uint8
 | energyfeedpv | feed in PV | uint8 (&gt;=0&lt;=0) | ct/kWh | true | DEVICE_DATA | 29 | 1 | 1 |
 int8
 | switchovertemp | outside switchover temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 30 | 1 | 1 |
-| airpurgemode | air purge mode | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
+| airpurgemode | venting function | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
 uint8
 | heatpumpoutput | heatpump output | uint8 (&gt;=0&lt;=0) | % | true | DEVICE_DATA | 32 | 1 | 1 |
 | coolingcircuit | cooling circuit | boolean |   | true | DEVICE_DATA | 33 | 1 | 1 |
@@ -8253,7 +8333,7 @@ uint8
 | energyfeedpv | feed in PV | uint8 (&gt;=0&lt;=0) | ct/kWh | true | DEVICE_DATA | 29 | 1 | 1 |
 int8
 | switchovertemp | outside switchover temperature | int8 (&gt;=0&lt;=0) | C | true | DEVICE_DATA | 30 | 1 | 1 |
-| airpurgemode | air purge mode | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
+| airpurgemode | venting function | boolean |   | true | DEVICE_DATA | 31 | 1 | 1 |
 uint8
 | heatpumpoutput | heatpump output | uint8 (&gt;=0&lt;=0) | % | true | DEVICE_DATA | 32 | 1 | 1 |
 | coolingcircuit | cooling circuit | boolean |   | true | DEVICE_DATA | 33 | 1 | 1 |
@@ -8289,6 +8369,12 @@ uint8
 | status | status | int8 |   | false | DEVICE_DATA | 2 | 1 | 1 |
 
 ## Devices of type \_controller
+
+### CV200
+
+| shortname | fullname | type | uom | writeable | tag type | register offset | register count | scale factor |
+|-|-|-|-|-|-|-|-|-|
+| datetime | date/time | string |   | true | DEVICE_DATA | 0 | 13 | 1 |
 
 ### Rego 3000
 
@@ -8425,6 +8511,24 @@ uint8
 | airquality | air quality (voc) | uint16 |   | false | DEVICE_DATA | 7 | 1 | 1 |
 | airhumidity | relative air humidity | uint8 | % | false | DEVICE_DATA | 8 | 1 | 1 |
 | bypass | bypass | boolean |   | true | DEVICE_DATA | 9 | 1 | 1 |
+| ventoutrpm | exhaust fan speed | uint16 |   | false | DEVICE_DATA | 10 | 1 | 1 |
+| ventinrpm | supply fan speed | uint16 |   | false | DEVICE_DATA | 11 | 1 | 1 |
+| ventoutvoltage | exhaust fan voltage | uint8 | V | false | DEVICE_DATA | 12 | 1 | 1/10 |
+| ventinvoltage | supply fan voltage | uint8 | V | false | DEVICE_DATA | 13 | 1 | 1/10 |
+uint8
+| ventbalance | volume flow balance exhaust | uint8 (&gt;=90&lt;=110) | % | true | DEVICE_DATA | 14 | 1 | 1 |
+uint8
+| level1pct | level L1 | uint8 (&gt;=0&lt;=150) | % | true | DEVICE_DATA | 15 | 1 | 1 |
+uint8
+| level2pct | level L2 | uint8 (&gt;=0&lt;=150) | % | true | DEVICE_DATA | 16 | 1 | 1 |
+uint8
+| level4pct | level L4 | uint8 (&gt;=0&lt;=150) | % | true | DEVICE_DATA | 17 | 1 | 1 |
+uint8
+| bypassminoutdoortemp | bypass minimum outdoor temperature | uint8 (&gt;=12&lt;=19) | C | true | DEVICE_DATA | 18 | 1 | 1 |
+uint8
+| bypassmaxsupplytemp | bypass maximum supply air temperature | uint8 (&gt;=21&lt;=30) | C | true | DEVICE_DATA | 19 | 1 | 1 |
+uint16
+| nominalairflow | nominal airflow (m³/h) | uint16 (&gt;=75&lt;=450) |   | true | DEVICE_DATA | 20 | 1 | 1 |
 
 ## Devices of type \_water
 
@@ -8556,9 +8660,9 @@ uint8
 
 | shortname | fullname | type | uom | writeable | tag type | register offset | register count | scale factor |
 |-|-|-|-|-|-|-|-|-|
-| pooltemp | pool temperature | int16 | C | false | DEVICE_DATA | -1 | 1 | 1/10 |
-| poolshuntstatus | valve status | enum |   | false | DEVICE_DATA | -1 | 1 | 1 |
-| poolshunt | valve actual | uint8 | % | false | DEVICE_DATA | -1 | 1 | 1 |
-| poolshuntset | valve setpoint | uint8 | % | false | DEVICE_DATA | -1 | 1 | 1 |
-| poolrequest | pool request | boolean |   | false | DEVICE_DATA | -1 | 1 | 1 |
+| pooltemp | pool temperature | int16 | C | false | DEVICE_DATA | 0 | 1 | 1/10 |
+| poolshuntstatus | valve status | enum |   | false | DEVICE_DATA | 1 | 1 | 1 |
+| poolshunt | valve actual | uint8 | % | false | DEVICE_DATA | 2 | 1 | 1 |
+| poolshuntset | valve setpoint | uint8 | % | false | DEVICE_DATA | 3 | 1 | 1 |
+| poolrequest | pool request | boolean |   | false | DEVICE_DATA | 4 | 1 | 1 |
 

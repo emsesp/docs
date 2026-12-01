@@ -27,6 +27,7 @@
     "**/*.html",
     "BUILDING.md",
     "**/*.h",
-    "translations/**"
+    "translations/**",
+    "docs/Version-Release-History.md"
   ]
 }
