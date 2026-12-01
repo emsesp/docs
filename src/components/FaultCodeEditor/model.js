@@ -3,7 +3,7 @@
 
 // where the lists are: a repository with brands/<brand>/{brand,codes}.json, brands/<brand>/texts/<lang>.json,
 // index.json and data/devices.json (see FORMAT.md, section 10)
-export const DEFAULT_REPO = 'beabel/EMS-ESP-faultcodes'
+export const DEFAULT_REPO = 'emsesp/faultcodes'
 export const DEFAULT_BRANCH = 'main'
 
 export const NAME = /^[a-z0-9-]{1,24}$/

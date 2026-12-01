@@ -17,7 +17,7 @@
  *   DEEPL_API_KEY=xxx node scripts/translate-faultcodes.js --dir <clone of the lists> [options]
  *
  * Options:
- *   --dir <path>        the repository with the lists (default: ../EMS-ESP-faultcodes)
+ *   --dir <path>        the repository with the lists (default: ../faultcodes)
  *   --brand <name>      only this manufacturer (can be repeated; default: all)
  *   --locale <code>     only this language (can be repeated; default: every language the brand has)
  *   --add-lang <code>   also create this language (a new file texts/<code>.json)
@@ -58,7 +58,7 @@ const DELAY_MS = 250;
 
 const args = process.argv.slice(2);
 const options = {
-  dir: path.join(__dirname, '..', '..', 'EMS-ESP-faultcodes'),
+  dir: path.join(__dirname, '..', '..', 'faultcodes'),
   brands: [],
   locales: [],
   addLangs: [],
