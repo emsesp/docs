@@ -6,6 +6,10 @@ description: Reference table of Modbus unit identifiers for EMS device types
 
 # Modbus Server IDs
 
+:::warning
+This file has been auto-generated. Do not modify.
+:::
+
 This table shows how device types are mapped to server unit identifiers.
 
 | Device type      | Unit Identifier |
@@ -15,7 +19,7 @@ This table shows how device types are mapped to server unit identifiers.
 | THERMOSTAT       | 7               |
 | MIXER            | 8               |
 | SOLAR            | 9               |
-| HEATPUMP         | 10               |
+| HEATPUMP         | 10              |
 | GATEWAY          | 11              |
 | SWITCH           | 12              |
 | CONTROLLER       | 13              |

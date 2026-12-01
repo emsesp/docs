@@ -1115,3 +1115,8 @@ recognise
 untick
 noout
 openWB
+firmwares
+bootable
+setopt
+CURLOPT
+HTTPHEADER
