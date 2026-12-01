@@ -361,6 +361,10 @@ const config = {
                 to: 'Adding-Languages',
               },
               {
+                label: 'Adding Fault Codes',
+                to: 'Adding-Faultcodes',
+              },
+              {
                 label: 'EMS Telegrams',
                 to: 'EMS-Telegrams',
               },

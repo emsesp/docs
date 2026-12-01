@@ -9,7 +9,7 @@ Use the [Entity Translation Editor](/entity-translation-editor) to add or edit l
 
 Use the [WebUI Translation Editor](/webui-translation-editor) to edit the translations of the WebUI itself. Download the `i18n` folder from [here](https://github.com/emsesp/EMS-ESP32/tree/dev/interface/src/i18n). All languages are shown side by side in one table, with checks for empty translations. Make the changes, save and commit back to the GitHub repository.
 
-Use the [Fault Code Editor](/faultcode-editor) to add or correct the explanations of the fault codes of a manufacturer (what a code means, the possible cause and what to do), and to translate them. The lists are in their own repository and are installed in the WebUI as *fault code packs* on the Download/Upload page. The editor opens the lists from GitHub, shows the codes of every language in one table like the other editors, and sends your changes as a suggestion (a GitHub issue with everything filled in) that the maintainers check. A maintainer can also open the folder of the lists, save straight into it, and fill in missing translations with `node scripts/translate-faultcodes.js` (DeepL, marked as machine translated).
+The explanations of fault codes have their own page and editor: see [Adding Fault Codes](Adding-Faultcodes).
 
 ## Adding Manually
 

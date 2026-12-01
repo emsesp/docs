@@ -76,6 +76,7 @@ const sidebars = {
   developersSidebar: [
     'Building',
     'Adding-Languages',
+    'Adding-Faultcodes',
     'EMS-Telegrams',
     'EMS-bus',
     'ems-library',
