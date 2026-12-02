@@ -9,6 +9,8 @@ Use the [Entity Translation Editor](/entity-translation-editor) to add or edit l
 
 Use the [WebUI Translation Editor](/webui-translation-editor) to edit the translations of the WebUI itself. Download the `i18n` folder from [here](https://github.com/emsesp/EMS-ESP32/tree/dev/interface/src/i18n). All languages are shown side by side in one table, with checks for empty translations. Make the changes, save and commit back to the GitHub repository.
 
+The explanations of fault codes have their own page and editor: see [Adding Fault Codes](Adding-Faultcodes).
+
 ## Adding Manually
 
 ### How to add language XY to the WebUI
