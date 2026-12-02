@@ -23,7 +23,7 @@ This program is licensed under **GPL-3.0**.
 
 ## 📧 Contact
 
-If you have any questions or feedback, please contact us using the form below.
+For questions and feedback, please use [GitHub](https://github.com/emsesp/EMS-ESP32) or [Discord](https://discord.gg/GP9DPSgeJq). Use the form below only for marketing, legal, or business inquiries. Please write in English; support questions submitted here will not be answered.
 
 import ContactForm from '@site/src/components/ContactForm';
 
