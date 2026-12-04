@@ -8,11 +8,13 @@ description: Integrate EMS-ESP with Home Assistant using MQTT Discovery for auto
 
 ![logo](/media/logo/home-assistant.png)
 
-EMS-ESP kan automatisch worden geïntegreerd met Home Assistant via het [MQTT Discovery](https://www.home-assistant.io/docs/mqtt/discovery/)-protocol. Om deze functie te gebruiken, hoef je alleen maar de optie ‘Discovery’ in te schakelen op de pagina ‘MQTT-instellingen’.
+EMS-ESP kan automatisch worden geïntegreerd met Home Assistant via het [MQTT Discovery](https://www.home-assistant.io/docs/mqtt/discovery/)-protocol. Om deze functie te gebruiken, hoeft u alleen maar de optie ‘Discovery’ in te schakelen op de pagina ‘MQTT-instellingen’.
 
-EMS-ESP maakt voor elk apparaat en de bijbehorende waarden (zogenaamde entiteiten) opgeslagen MQTT-berichten aan met het voorvoegsel `homeassistant/`. Bijvoorbeeld "`EMS-ESP Thermostat`". Je kunt zien welke berichten er zijn aangemaakt door in Home Assistant naar `Configuration->Integrations` te gaan en daar de apparaten onder `MQTT` te selecteren.
+EMS-ESP maakt voor elk apparaat en de bijbehorende waarden (zogenaamde entiteiten) opgeslagen MQTT-berichten aan met het voorvoegsel `homeassistant/`. Bijvoorbeeld "`EMS-ESP Thermostat`". Je kunt zien welke berichten zijn aangemaakt door in Home Assistant naar `Configuration->Integrations` te gaan en daar de apparaten onder `MQTT` te selecteren.
 
 Om dit apparaat en de bijbehorende waarden toe te voegen aan de Home Assistant-gebruikersinterface, klik je op de knop "TOEVOEGEN AAN LOVELACE".
+
+Vanaf **3.10.0** verschijnen [Alerts](Alerts) ook als MQTT Discovery **binaire sensoren** (triggered/idle) onder een apparaat met de naam `alerts`. [Spot Price](Spot-Price) publiceert `price_data` via MQTT, maar maakt nog geen discovery-sensoren aan — definieer MQTT-sensoren handmatig als je ze nodig hebt in Home Assistant. [Profiles](Profiles) worden via het MQTT-onderwerp `profiles/<name>` uitgevoerd, net als Commands.
 
 ![device](/media/screenshot/ha_device.png)
 
@@ -69,7 +71,7 @@ De functie ‘Cold Shot’ is beschikbaar in de EMS-ESP-versies 3.7.0 en hoger.
 
 ![Home Assistant iPhone notify](/media/screenshot/ha_notify.jpg)
 
-Voeg toe aan `configuration.yaml`, met een API-sleutel voor "Lezen en schrijven" uit **Instellingen > Beveiliging > API-sleutels**:
+Voeg toe aan `configuration.yaml`, met een API-sleutel met "Lees- en schrijftoegang" uit **Instellingen > Beveiliging > API-sleutels**:
 
 ```yaml
 rest_command:
@@ -288,7 +290,7 @@ one_time_water_off:
 
 ### Een waarde ophalen via de API
 
-Hoewel alle EMS-ESP-gegevens in Home Assistant beschikbaar zijn als verschillende sensortypen, kun je desgewenst ook commando’s aanroepen en gegevens opvragen via de REST API-interface. Bijvoorbeeld in het onderstaande script, dat ervoor zorgt dat HA het MAC-adres ophaalt wanneer HA opnieuw wordt opgestart:
+Hoewel alle EMS-ESP-gegevens in Home Assistant beschikbaar zijn als verschillende sensortypen, kun je desgewenst ook commando’s uitvoeren en gegevens opvragen via de REST API-interface. Bijvoorbeeld in het onderstaande script, dat ervoor zorgt dat HA het MAC-adres ophaalt wanneer HA opnieuw wordt opgestart:
 
 ```yaml
 sensor:
@@ -364,17 +366,17 @@ Controleer of het werkt door naar `http://ems-esp/api/boiler/dhw.seltemp` te gaa
 _(by oliof)_
 
 Sinds HA2024.12 gebruikt Lovelace standaard ‘Sections’-weergaven en genereert het automatisch ‘Tiles’ voor de meeste entiteiten.
-Hoewel ‘Tiles’ op het eerste gezicht slechts eenvoudige weergavehulpmiddelen lijken, kan hun functionaliteit uitgebreid worden aangepast door ‘Features’ toe te voegen. Hier volgt een grafische handleiding om vanuit Lovelace een soortgelijk besturingselement als hierboven te maken, zonder wijzigingen in `configuration.yaml`.
+Hoewel ‘Tiles’ op het eerste gezicht slechts eenvoudige weergavehulpmiddelen lijken, kan hun functionaliteit uitgebreid worden aangepast door ‘Features’ toe te voegen. Hier volgt een grafische handleiding om vanuit Lovelace een soortgelijk besturingselement als hierboven te maken, zonder wijzigingen in `configuration.yaml`
 
 1. Voeg in een sectieweergave een tegel toe voor een instelbare waarde, bijvoorbeeld voor de geselecteerde warmwatertemperatuur. Bij het selecteren van entiteiten wordt automatisch aangevuld:
 
 ![image](https://github.com/user-attachments/assets/90ad3a45-e84e-497d-a975-f4313ad356c0)
 
-1. Klik op het vinkje en vervolgens op 'Doorgaan'. Je krijgt dan een voorbeeld te zien van de automatisch geselecteerde tegel:
+1. Klik op het vinkje en vervolgens op ‘Doorgaan’. Je krijgt dan een voorbeeld te zien van de automatisch geselecteerde tegel:
 
 ![image](https://github.com/user-attachments/assets/58da9622-9a5b-4df0-aeec-daabb0ba8f80)
 
-1. Klik op ‘Toevoegen aan dashboard’. Hierdoor wordt de tegel in de standaardinstelling aan het dashboard toegevoegd; deze toont alleen de waarde van de entiteit:
+1. Klik op ‘Toevoegen aan dashboard’. Hierdoor wordt de tegel in de standaardinstelling aan het dashboard toegevoegd, waarbij alleen de waarde van de entiteit wordt weergegeven:
 
 ![image](https://github.com/user-attachments/assets/1be160cb-4527-4db4-bd12-04599eed84af)
 

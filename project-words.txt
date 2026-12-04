@@ -1119,4 +1119,6 @@ firmwares
 bootable
 setopt
 CURLOPT
-HTTPHEADER
+HTTPHEADERenergy-charts
+kWh
+MWh

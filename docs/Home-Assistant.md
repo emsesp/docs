@@ -14,6 +14,8 @@ EMS-ESP will create retained MQTT messages prefixed with `homeassistant/` for ea
 
 To add this device and its values to a Home Assistant UI click on the "ADD TO LOVELACE" button.
 
+From **3.10.0**, [Alerts](Alerts) also appear as MQTT Discovery **binary sensors** (triggered/idle) under a device named `alerts`. [Spot Price](Spot-Price) publishes `price_data` over MQTT but does not create discovery sensors yet — define MQTT sensors by hand if you need them in Home Assistant. [Profiles](Profiles) are run via MQTT topic `profiles/<name>` like Commands.
+
 ![device](/media/screenshot/ha_device.png)
 
 You can then add each of these devices to a new lovelace view using the "add to lovelace" button, and get something looking like:

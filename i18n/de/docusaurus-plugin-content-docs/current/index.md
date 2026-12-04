@@ -21,21 +21,25 @@ sidebar_class_name: hidden
 image: /media/screenshot/main-screen.png
 ---
 
+import LatestReleases from '@site/src/components/LatestReleases';
+
 <div style={{display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '2rem', flexWrap: 'wrap'}}>
 
-<div style={{flex: '0 0 auto'}}> <img src="/media/logo/boiler.svg" alt="EMS-ESP Logo" width="200" /> </div>
+<div style={{flex: '0 0 auto'}}>
+<img src="/media/logo/boiler.svg" alt="EMS-ESP Logo" width="200" />
+</div>
 
 <div style={{flex: '1 1 400px'}}>
 
-EMS-ESP ist eine Open-Source-Firmware für den Espressif-ESP32-Mikrocontroller zur Kommunikation mit EMS-kompatiblen Geräten (Energy Management System) von Herstellern wie Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc und iVT.
+EMS-ESP ist eine Open-Source-Firmware für den Espressif ESP32-Mikrocontroller, die die Kommunikation mit EMS-kompatiblen Geräten (Energy Management System) von Herstellern wie Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc und iVT ermöglicht.
 
-EMS-ESP benötigt eine kleine zusätzliche Schaltung als Schnittstelle zwischen der EMS-Busleitung und dem Mikrocontroller. Diese Schaltung ist als vorgefertigtes Modul von BBQKees Electronics erhältlich.
-
-</div>
+EMS-ESP benötigt eine kleine Zusatzschaltung als Schnittstelle zwischen der EMS-Busleitung und dem Mikrocontroller. Diese Schaltung ist als fertig bestücktes Modul bei BBQKees Electronics erhältlich.
 
 </div>
 
-## 🚀 Hauptmerkmale
+</div>
+
+## 🚀 Wichtigste Funktionen
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', margin: '2rem 0'}}>
 
@@ -43,11 +47,11 @@ EMS-ESP benötigt eine kleine zusätzliche Schaltung als Schnittstelle zwischen 
 
 ### 🔌 Gerätekompatibilität
 
-Kompatibel mit EMS, EMS+, EMS2, EMS Plus, Logamatic EMS, Junkers 2-wire und Heatronic 3 und 4.
+Kompatibel mit EMS, EMS+, EMS2, EMS Plus, Logamatic EMS, Junkers 2-Leiter und Heatronic 3 und 4.
 
-Unterstützung von über 130 EMS-kompatiblen Geräten wie Thermostaten, Heizkesseln, Wärmepumpen, Mischern, Solarmodulen, Connect-Modulen, Lüftungsgeräten und Schaltern von Marken wie Buderus, Nefit, Sieger, Junkers, Bosch, Worcester, elm.leblanc und iVT.
+Unterstützt über 130 EMS-kompatible Geräte, darunter Thermostate, Heizkessel, Wärmepumpen, Mischgeräte, Solarmodule, Connect-Module, Lüftungsgeräte und Schalter von Marken wie Buderus, Nefit, Sieger, Junkers, Bosch, Worcester, elm.leblanc und iVT.
 
-Anbringen von Temperatursensoren oder jeder Art von Analogsensoren und deren Verwaltung im EMS-ESP.
+Schließen Sie Temperatursensoren oder beliebige andere analoge Sensoren an und verwalten Sie diese über EMS-ESP.
 
 </div>
 
@@ -55,9 +59,9 @@ Anbringen von Temperatursensoren oder jeder Art von Analogsensoren und deren Ver
 
 ### 🌐 Benutzeroberfläche
 
-Eine vielseitige Webschnittstelle zur Konfiguration und Verwaltung Ihrer EMS-Geräte, mit Übersetzungen in 10 Sprachen.
+Eine vielseitige Weboberfläche zur Konfiguration und Verwaltung Ihrer EMS-Geräte, mit Übersetzungen in 10 Sprachen.
 
-Eine einfach zu bedienende Konsole, auf die über Serial/USB oder Telnet zugegriffen werden kann, ermöglicht erweiterte Funktionen und eine detaillierte Überwachung.
+Eine benutzerfreundliche Konsole, auf die über Serial/USB oder Telnet zugegriffen werden kann, um erweiterte Funktionen zu nutzen und eine detaillierte Überwachung durchzuführen.
 
 </div>
 
@@ -69,7 +73,7 @@ Native Integration in gängige Hausautomationssysteme wie Home Assistant, Domoti
 
 Unterstützung für Modbus und Prometheus.
 
-MQTT und RESTful APIs für tiefere Integrationen mit anderen Systemen.
+MQTT und RESTful-APIs für eine tiefere Integration mit anderen Systemen.
 
 </div>
 
@@ -79,41 +83,48 @@ MQTT und RESTful APIs für tiefere Integrationen mit anderen Systemen.
 
 Simulation von Fernthermostaten für die Geräte RC100H, RC200 und FB10.
 
-Erstellen Sie Ihre eigenen benutzerdefinierten EMS-Entitäten für jedes Gerät oder jeden Sensor.
+Erstellen Sie Ihre eigenen benutzerdefinierten EMS-Entitäten für beliebige Geräte oder Sensoren.
 
 Nutzen Sie den leistungsstarken Planer, um Aktionen zu automatisieren.
 
-Verwenden Sie den Benachrichtigungsdienst, um Alarme und Warnungen zu versenden.
+Nutzen Sie Profile, Benachrichtigungen und den Spotpreis, um Schreibvorgänge zu bündeln, Schwellenwerte zu überwachen und auf Day-Ahead-Strompreise zu reagieren.
 
 </div>
 
 </div>
 
-<div style={{flex: '0 0 auto'}}> <img src="/media/screenshot/main-screen.png" alt="EMS-ESP Main Screen" width="700" /> </div>
+<div style={{flex: '0 0 auto'}}>
+<img src="/media/screenshot/main-screen.png" alt="EMS-ESP Main Screen" width="700" />
+</div>
 
-## 📦 Neueste Veröffentlichungen
+## 📦 Firmware-Versionen
 
-[![version](https://img.shields.io/github/release/emsesp/EMS-ESP32.svg?label=Latest%20Release)](https://github.com/emsesp/EMS-ESP32/blob/main/CHANGELOG.md) [![release-date](https://img.shields.io/github/release-date/emsesp/EMS-ESP32.svg?label=Released)](https://github.com/emsesp/EMS-ESP32/commits/main) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=emsesp_EMS-ESP32&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=emsesp_EMS-ESP32) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/9441142f49424ef891e8f5251866ee6b)](https://www.codacy.com/gh/emsesp/EMS-ESP32/dashboard?utm_source=github.com&utm_medium=referral&utm_content=emsesp/EMS-ESP32&utm_campaign=Badge_Grade) [![downloads](https://img.shields.io/github/downloads/emsesp/EMS-ESP32/total.svg)](https://github.com/emsesp/EMS-ESP32/releases) [![chat](https://img.shields.io/discord/816637840644505620.svg?style=flat-square&color=blueviolet)](https://discord.gg/GP9DPSgeJq) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/emsesp/EMS-ESP32)
+[![version](https://img.shields.io/github/release/emsesp/EMS-ESP32.svg?label=Latest%20Release)](https://github.com/emsesp/EMS-ESP32/blob/main/CHANGELOG.md)
+[![release-date](https://img.shields.io/github/release-date/emsesp/EMS-ESP32.svg?label=Released)](https://github.com/emsesp/EMS-ESP32/commits/main)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=emsesp_EMS-ESP32&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=emsesp_EMS-ESP32)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/9441142f49424ef891e8f5251866ee6b)](https://www.codacy.com/gh/emsesp/EMS-ESP32/dashboard?utm_source=github.com&utm_medium=referral&utm_content=emsesp/EMS-ESP32&utm_campaign=Badge_Grade)
+[![downloads](https://img.shields.io/github/downloads/emsesp/EMS-ESP32/total.svg)](https://github.com/emsesp/EMS-ESP32/releases)
+[![chat](https://img.shields.io/discord/816637840644505620.svg?style=flat-square&color=blueviolet)](https://discord.gg/GP9DPSgeJq)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/emsesp/EMS-ESP32)
 
 [![donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://www.paypal.com/paypalme/prderbyshire/2)
 
-- **Stabil:** [v3.8.1](https://github.com/emsesp/EMS-ESP32/releases/tag/v3.8.1)
-- **Entwicklung:** [v3.8.2](https://github.com/emsesp/EMS-ESP32/releases/tag/latest)
+<LatestReleases />
 
 ## 📱 Live-Demo
 
-Testen Sie die Live-Demo unter [demo.emsesp.org](https://demo.emsesp.org). (_Wählen Sie Ihre Sprache auf der Anmeldeseite und melden Sie sich mit einem beliebigen Benutzernamen und Passwort an_)
+Probieren Sie die Live-Demo unter [demo.emsesp.org](https://demo.emsesp.org) aus. (_Wählen Sie auf der Anmeldeseite Ihre Sprache aus und melden Sie sich mit einem beliebigen Benutzernamen und Passwort an._)
 
-## 📦 Los geht's
+## 📦 Erste Schritte
 
-Sind Sie bereit, EMS-ESP zu installieren? Sehen Sie sich unser [Get Started guide](Getting-Started) an.
+Sind Sie bereit, EMS-ESP zu installieren? Schauen Sie sich unseren [Get Started guide](Getting-Started) an.
 
-## 🆘 Brauchen Sie Hilfe?
+## 🆘 Brauchst du Hilfe?
 
-Haben Sie Probleme oder brauchen Sie Unterstützung? Besuchen Sie unseren [Support page](Support).
+Haben Sie Probleme oder benötigen Sie Hilfe? Schauen Sie sich unseren [Support page](Support) an.
 
-## 💬 Werden Sie Mitglied unserer Gemeinschaft
+## 💬 Werde Teil unserer Community
 
-Tauschen Sie sich mit anderen Nutzern aus, erhalten Sie Hilfe und teilen Sie Ihre Erfahrungen.
+Tauschen Sie sich mit anderen Nutzern aus, holen Sie sich Hilfe und teilen Sie Ihre Erfahrungen.
 
 [![Discord Server](https://discordapp.com/api/guilds/816637840644505620/widget.png?style=banner2)](https://discord.gg/GP9DPSgeJq)

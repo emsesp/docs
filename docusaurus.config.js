@@ -213,6 +213,18 @@ const config = {
                 to: 'Commands',
               },
               {
+                label: 'Profiles',
+                to: 'Profiles',
+              },
+              {
+                label: 'Alerts',
+                to: 'Alerts',
+              },
+              {
+                label: 'Spot Price',
+                to: 'Spot-Price',
+              },
+              {
                 label: 'Console',
                 to: 'Console',
               },

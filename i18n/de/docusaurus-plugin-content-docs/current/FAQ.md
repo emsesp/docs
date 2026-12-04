@@ -35,7 +35,7 @@ Den besten Überblick über bekannte Telegramme bieten [Norberts1](https://githu
 
 Bei verschiedenen brands/devices verwendet Bosch manchmal unterschiedliche Bezeichnungen für denselben Wert – vielleicht wechseln die Entwickler oder sie möchten das Reverse Engineering erschweren!
 
-Wenn Sie nach einer Einstellung suchen, protokollieren Sie die Telegramme für das Gerät (alle protokollieren oder &lt;Geräte-ID&gt; überwachen) und ändern Sie die Einstellung am Thermostat auf einen anderen Wert für states/values. Suchen Sie anschließend im Protokoll nach diesen Werten. Wenn Sie nach einem Messwert suchen, protokollieren Sie das Gerät, zeigen Sie den Wert am Thermostat an und warten Sie auf Änderungen; notieren Sie sich die old/new-Werte und die Uhrzeit. Überprüfen Sie anschließend das Protokoll auf diesen Zeitstempel (oder 10 Sekunden / 1 Minute später) und den Wert in einem Telegramm. Am besten sollten Sie mehrere changes/values haben, um sicherzugehen.
+Wenn Sie nach einer Einstellung suchen, protokollieren Sie die Telegramme für das Gerät (alle protokollieren oder &lt;Geräte-ID&gt; beobachten) und ändern Sie die Einstellung am Thermostat auf einen anderen Wert für states/values. Suchen Sie anschließend im Protokoll nach diesen Werten. Wenn Sie nach einem Messwert suchen, protokollieren Sie das Gerät, zeigen Sie den Wert am Thermostat an und warten Sie auf Änderungen; notieren Sie sich die old/new-Werte und die Uhrzeit. Überprüfen Sie anschließend das Protokoll auf diesen Zeitstempel (oder 10 Sekunden / 1 Minute später) und den Wert in einem Telegramm. Am besten sollten Sie mehrere changes/values haben, um sicherzugehen.
 
 ## Kann EMS-ESP einen Thermostat simulieren?
 
@@ -135,14 +135,14 @@ Nach dem Upgrade:
 
 1. **Legen Sie neue Passwörter fest, falls Sie noch die werkseitigen Passwörter verwenden.** Ein Administrator, der sich mit einem werkseitigen Passwort anmeldet, muss ein neues Administratorpasswort festlegen, bevor die Web-Benutzeroberfläche genutzt werden kann, sowie ein neues Passwort für den Zugangspunkt, falls noch kein WLAN-Netzwerk eingerichtet ist.
 2. **Erstellen Sie für jede Integration einen API-Schlüssel** unter „Sicherheit“ > „API-Schlüssel“ und senden Sie diesen als `Authorization: Bearer <key>`. Wählen Sie „Lesen“ für Integrationen, die nur Werte auslesen, und „Lesen und Schreiben“ für solche, die Einstellungen oder Werte ändern. Um einen Wert in einem Browser auszulesen, öffnen Sie die `/api`-Adresse und melden Sie sich an, wenn der Browser Sie dazu auffordert.
-3. **Prüfen Sie, welche Aktionen Gastbenutzer ausführen dürfen.** Nur Administratoren können den Scheduler, Befehle, benutzerdefinierte Entitäten und Module ändern. Befehle, die bereits vor dem Upgrade vorhanden waren, können weiterhin von Gastbenutzern ausgeführt werden; bei neuen Befehlen aktivieren Sie das Kontrollkästchen „Gastbenutzer dürfen diesen Befehl ausführen“, falls dies gewünscht ist.
-4. **Überprüfen Sie den Scheduler und die Befehle auf Einträge, die Sie nicht erstellt haben.** Vor 3.10.0 konnten Gastbenutzer und Aufrufe ohne Token solche Einträge hinzufügen, und diese werden beim Upgrade beibehalten. Planer-Einträge werden mit Administratorrechten ausgeführt. Löschen Sie alle Einträge, die Sie nicht erkennen, und deaktivieren Sie bei Befehlen, die Gäste nicht benötigen, die Option „Gäste dürfen diesen Befehl ausführen“.
+3. **Prüfen Sie, welche Aktionen Gastbenutzer ausführen können.** Nur Administratoren können den Scheduler, Befehle, Profile, Warnmeldungen, den Spotpreis, benutzerdefinierte Entitäten und Module ändern. Befehle und Profile, die bereits vor dem Upgrade vorhanden waren (oder bei denen das Kontrollkästchen „Gäste dürfen ausführen“ aktiviert ist), können weiterhin von Gästen ausgeführt werden; bei neuen Elementen aktivieren Sie diese Option, falls dies gewünscht ist.
+4. **Überprüfen Sie den Scheduler und die Befehle auf Einträge, die Sie nicht erstellt haben.** Vor 3.10.0 konnten Gastbenutzer und Aufrufe ohne Token solche Einträge hinzufügen, und diese bleiben nach dem Upgrade erhalten. Planer-Einträge werden mit Administratorrechten ausgeführt. Löschen Sie alle Einträge, die Sie nicht erkennen, und deaktivieren Sie bei Befehlen, die Gäste nicht benötigen, die Option „Gäste dürfen diesen Befehl ausführen“.
 
 #### Home Assistant
 
-Geräte, die Home Assistant über MQTT Discovery erkennt, funktionieren weiterhin – hier sind keine Änderungen erforderlich. Lediglich die Teile Ihrer Konfiguration, die `/api` direkt aufrufen, wie beispielsweise `rest`-Sensoren und `rest_command`, benötigen einen API-Schlüssel:
+Geräte, die Home Assistant über MQTT Discovery erkennt, funktionieren weiterhin wie bisher; an deren Konfiguration muss nichts geändert werden. Lediglich die Teile Ihrer Konfiguration, die `/api` direkt aufrufen, wie beispielsweise `rest`-Sensoren und `rest_command`, benötigen einen API-Schlüssel:
 
-1. Erstellen Sie unter „Sicherheit > API-Schlüssel“ einen Schlüssel für Home Assistant. Wählen Sie „Lesen“, wenn Sie nur `rest`-Sensoren verwenden, und „Lesen und Schreiben“, wenn Sie auch `rest_command` nutzen, um Werte zu ändern.
+1. Erstellen Sie unter „Sicherheit > API-Schlüssel“ einen Schlüssel für Home Assistant. Wählen Sie „Lesen“, wenn Sie nur `rest`-Sensoren verwenden, und „Lesen und Schreiben“, wenn Sie auch `rest_command` zum Ändern von Werten nutzen.
 2. Fügen Sie den Schlüssel als Header zu jedem `rest`-Sensor und jedem `rest_command` hinzu, der EMS-ESP aufruft, auch zu denen, die nur lesen:
 
    ```yaml
@@ -164,7 +164,7 @@ Der [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp) (7.0.8
 3. Fügen Sie denselben Schlüssel in das Feld „EMS-ESP-Zugriffstoken“ des Adapters ein und ersetzen Sie damit das alte Zugriffstoken. Dadurch kann der Adapter Werte ändern.
 4. Speichern Sie die Änderungen und starten Sie die Adapterinstanz neu.
 
-Sie müssen Ihr Backup nach dem Upgrade nicht hochladen. Bewahren Sie es auf, falls Sie wieder auf 3.8.x oder 3.9.x zurückwechseln möchten. Die vollständige Liste der kompatibilitätsbrechenden Änderungen finden Sie unter [ChangeLog](Version-Release-History.md).
+Sie müssen Ihr Backup nach dem Upgrade nicht hochladen. Bewahren Sie es auf, falls Sie wieder auf 3.8.x oder 3.9.x zurückwechseln möchten. Die vollständige Liste der inkompatiblen Änderungen finden Sie unter [ChangeLog](Version-Release-History.md).
 
 ### Zurück zu einer älteren Version
 
@@ -179,7 +179,7 @@ Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://githu
 **Mit der Systemsicherung, die Sie vor dem Upgrade erstellt haben.** Es muss sich um eine Sicherung handeln, die unter 3.8.x oder 3.9.x erstellt wurde. Eine unter 3.10.0 erstellte Sicherung hilft nicht weiter, da sie keine Passwörter oder nur gehashte Passwörter enthält.
 
 1. Führen Sie einen Werksreset durch. Da Sie sich noch nicht bei der Web-Benutzeroberfläche anmelden können, nutzen Sie eine der folgenden Möglichkeiten:
-   - Bei Version 3.9.x mit dem [Recovery App](#wiederherstellungs-app) (16-MB-Platinen): Die Recovery-App 1.1.0 bleibt installiert, wenn Sie zurückkehren, und akzeptiert weiterhin Ihr übliches Administratorpasswort. Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, um die App zu starten, melden Sie sich an und klicken Sie auf **Werkseinstellungen zurücksetzen**.
+   - Unter 3.9.x mit dem [Recovery App](#wiederherstellungs-app) (16-MB-Platinen): Die Recovery-App 1.1.0 bleibt installiert, wenn Sie zurückkehren, und akzeptiert weiterhin Ihr übliches Administratorpasswort. Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, um die App zu starten, melden Sie sich an und klicken Sie auf **Factory Reset**.
    - Bei Version 3.8.x: Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, wodurch sofort ein Werksreset durchgeführt wird.
    - die serielle Konsole: `su` mit dem Passwort `ems-esp-neo` (siehe unten), dann `call system format`.
 2. Stellen Sie eine Verbindung zum EMS-ESP-Zugangspunkt her, melden Sie sich mit dem werkseitig voreingestellten Benutzernamen `admin` und dem Passwort `admin` an und laden Sie das Backup unter „Einstellungen“ > Download/Upload hoch.
@@ -188,7 +188,7 @@ Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://githu
 
 1. Stellen Sie eine Verbindung zur seriellen Konsole mit 115.200 Baud her, drücken Sie STRG-D und geben Sie `su` ein. Das Passwort lautet `ems-esp-neo`, da 3.10.0 das Superuser-Passwort aus den Einstellungen entfernt hat.
 2. Geben Sie `show users` ein. Das Passwort jedes Benutzers wird als langer Text angezeigt, der mit `$pbkdf2-sha2562. Geben Sie `show users` ein. Das Passwort jedes Benutzers wird als langer Text angezeigt, der mit  beginnt.
-3. Melden Sie sich mit diesem Benutzernamen und dem gesamten Text als Passwort – von `$pbkdf2-sha2563. Melden Sie sich mit diesem Benutzernamen und dem gesamten Text als Passwort – von  bis zum Ende – bei der Web-Benutzeroberfläche an. Kopieren Sie den Text und fügen Sie ihn ein; er umfasst etwa 120 Zeichen.
+3. Melden Sie sich mit diesem Benutzernamen und dem gesamten Text als Passwort – von `$pbkdf2-sha2563. Melden Sie sich mit diesem Benutzernamen und dem gesamten Text als Passwort – von  bis zum Ende – bei der Web-Benutzeroberfläche an. Kopieren Sie den Text und fügen Sie ihn ein; er ist etwa 120 Zeichen lang.
 4. Legen Sie unter „Sicherheit > Benutzer“ für jeden Benutzer ein neues Passwort fest und ändern Sie unter „Sicherheit > Einstellungen“ das Superuser-Passwort, da `ems-esp-neo` öffentlich bekannt ist.
 
 Andernfalls können Sie durch ein Zurücksetzen auf die Werkseinstellungen wieder Zugriff erhalten, dabei werden jedoch alle Einstellungen gelöscht.
@@ -199,7 +199,7 @@ Andernfalls können Sie durch ein Zurücksetzen auf die Werkseinstellungen wiede
 
 :::warning[Ältere Versionen weisen bekannte Sicherheitslücken auf]
 
-In den Versionen vor 3.10.0 wurden die in 3.10.0 behobenen Sicherheitslücken bereits behoben. Weichen Sie nur dann auf eine ältere Version zurück, wenn es unbedingt erforderlich ist, deaktivieren Sie Telnet und führen Sie so bald wie möglich ein Upgrade durch.
+In den Versionen vor 3.10.0 wurden die in 3.10.0 behobenen Sicherheitslücken bereits behoben. Weichen Sie nur dann auf eine ältere Version zurück, wenn es unbedingt erforderlich ist, deaktivieren Sie Telnet und führen Sie so bald wie möglich wieder ein Upgrade durch.
 
 :::
 
@@ -227,7 +227,7 @@ Bei 3.10.0 fordert die Web-Benutzeroberfläche Sie erneut zur Eingabe Ihres Pass
 
 Nach der Eingabe werden Sie in diesem Browser 5 Minuten lang nicht erneut dazu aufgefordert. Eine erneute Anmeldung oder ein Neustart von EMS-ESP beendet diesen Vorgang.
 
-Skripte, die diese Änderungen über eine Web-UI-Anmeldung vornehmen, erhalten den HTTP-Status 428. Sie müssen das Passwort zunächst mit `POST /rest/confirmPassword` und den Hauptteil mit `{"password":"..."}` senden, wobei dasselbe Token verwendet werden muss. Integrationen mit API-Schlüsseln und MQTT sind davon nicht betroffen.
+Skripte, die diese Änderungen über eine Web-UI-Anmeldung vornehmen, erhalten den HTTP-Status 428. Sie müssen das Passwort zunächst mit `POST /rest/confirmPassword` und den Hauptteil `{"password":"..."}` unter Verwendung desselben Tokens senden. Integrationen mit API-Schlüsseln und MQTT sind davon nicht betroffen.
 
 ### Firmware über eine URL installieren
 
@@ -241,8 +241,8 @@ Dies gilt für Firmware, die installiert wird, während EMS-ESP oder die Recover
 
 Jeder Neustart in den ersten 2 Minuten zählt, auch wenn Sie selbst auf „Neustart“ klicken. Warten Sie daher, bis die Firmware bestätigt wurde. Es gibt zwei Ausnahmen:
 
-- Wenn EMS-ESP die Einstellungen aus einer älteren Version übernimmt und neu startet, um sie zu übernehmen, behält es zunächst die neue Firmware bei
-- Wenn du innerhalb der ersten 2 Minuten eine andere Firmware installierst, bleibt die aktuell ausgeführte Firmware zunächst erhalten.
+- Wenn EMS-ESP die Einstellungen aus einer älteren Version übernimmt und neu startet, um sie zu übernehmen, wird zunächst die neue Firmware beibehalten.
+- Wenn Sie innerhalb der ersten 2 Minuten eine andere Firmware installieren, bleibt die aktuell ausgeführte Firmware zunächst erhalten.
 
 Das Systemprotokoll zeigt, was passiert:
 
@@ -254,7 +254,7 @@ Das Systemprotokoll zeigt, was passiert:
 
 Die Überprüfung erfolgt durch den Bootloader, das kleine Programm am Anfang des Flash-Speichers, das auswählt, welche Firmware gestartet werden soll. Bei der Installation der Firmware über die Web-Benutzeroberfläche wird der Bootloader niemals ersetzt, dies geschieht nur beim Flashen über USB. Gateways, die über USB mit 3.9.0 geflasht wurden, verfügen über einen Bootloader ohne Rollback-Funktion. Sie funktionieren weiterhin normal, aber ein fehlgeschlagenes Update wird nicht rückgängig gemacht. Wenn nach der Installation einer neuen Firmware über die Web-Benutzeroberfläche die erste Meldung nicht angezeigt wird, flashen Sie 3.9.1 oder eine neuere Version einmal über USB, um einen Bootloader mit Rollback zu erhalten.
 
-Nachdem die Firmware bestätigt wurde, überwacht EMS-ESP Systemabstürze: Auf Boards mit der Recovery-App startet es die Recovery-App, nachdem es fünfmal hintereinander abgestürzt ist, siehe [When it starts](#wann-es-losgeht).
+Nachdem die Firmware bestätigt wurde, überwacht EMS-ESP Systemabstürze: Auf Boards mit der Recovery-App startet EMS-ESP die Recovery-App, nachdem es fünfmal hintereinander zu einem Systemabsturz gekommen ist (siehe [When it starts](#wann-es-losgeht)).
 
 ## Wiederherstellungs-App
 
@@ -264,18 +264,18 @@ EMS-ESP 3.9.0 wird mit der Wiederherstellungs-App 1.0.0 geliefert, und 3.10.0 mi
 
 ### Was es kann
 
-Nach der Anmeldung zeigt die Recovery-App ein Dashboard an, auf dem Sie folgende Möglichkeiten haben:
+Nach der Anmeldung zeigt die Recovery-App ein Dashboard an, in dem Sie folgende Möglichkeiten haben:
 
 - **Firmware hochladen**: Installieren Sie eine EMS-ESP-Firmware-Datei `.bin` in einer der EMS-ESP-Partitionen. Standardmäßig wird zunächst eine leere Partition ausgewählt, dann eine, auf der die Firmware nicht gestartet werden konnte, und andernfalls die mit der ältesten Firmware, sodass eine funktionierende Firmware als Ausweichlösung erhalten bleibt. Sie können die Partition auch selbst auswählen. Sie können die `.md5`-Datei auch zunächst hochladen, um die Firmware zu überprüfen.
   - **[3.10.0]** Wie in der Web-Benutzeroberfläche wird ein offizieller Build sofort installiert, während bei einem benutzerdefinierten Build zunächst eine Bestätigung abgefragt wird, siehe [Official and custom builds](#offizielle-und-benutzerdefinierte-builds).
-- **Firmware starten**: Neustart mit einer der installierten EMS-ESP-Firmware-Versionen. Die Tabelle zeigt die Version und das Installationsdatum der jeweiligen Firmware an und gibt eine Warnung aus, wenn der Start einer Firmware zuvor fehlgeschlagen ist.
-- **Werkseinstellungen wiederherstellen**: Alle EMS-ESP-Einstellungen werden gelöscht. Diese Option wird nicht angezeigt, wenn die Wiederherstellung der Werkseinstellungen in den EMS-ESP-Einstellungen deaktiviert ist.
+- **Firmware starten**: Neustart mit einer der installierten EMS-ESP-Firmware-Versionen. Die Tabelle zeigt die Version und das Installationsdatum der jeweiligen Firmware an und warnt, wenn der Start einer Firmware zuvor fehlgeschlagen ist.
+- **Auf Werkseinstellungen zurücksetzen**: Alle EMS-ESP-Einstellungen werden gelöscht. Diese Option wird nicht angezeigt, wenn das Zurücksetzen auf die Werkseinstellungen in den EMS-ESP-Einstellungen deaktiviert ist.
   - **[3.10.0]** Die gesamte Dateisystempartition und der Absturz-Dump werden ebenfalls gelöscht, sodass alte Passwörter und Schlüssel nicht mehr aus dem Flash-Speicher ausgelesen werden können.
-- **[3.10.0] Absturz-Dump**: Laden Sie den Dump des letzten Absturzes herunter oder löschen Sie ihn; siehe [Reporting a crash](#einen-absturz-melden). Dieser Abschnitt wird nur angezeigt, wenn ein Dump vorhanden ist.
+- **[3.10.0] Absturz-Dump**: Laden Sie den Dump des letzten Absturzes herunter oder löschen Sie ihn; siehe [Reporting a crash](#einen-absturz-melden). Dieser Abschnitt wird nur angezeigt, wenn ein Dump vorliegt.
 
 Außerdem werden der Grund für den Start, der Chip, das Netzwerk, mit dem er verbunden ist, sowie die installierten Firmware-Versionen angezeigt.
 
-Die Recovery-App liest lediglich die EMS-ESP-Einstellungen aus, ändert diese jedoch niemals – außer bei einem Werksreset. Sie kann weder ein Dateisystem-Image installieren noch ein Backup wiederherstellen.
+Die Recovery-App liest lediglich die EMS-ESP-Einstellungen aus, ändert diese jedoch niemals – außer bei einem Zurücksetzen auf die Werkseinstellungen. Sie kann weder ein Dateisystem-Image installieren noch ein Backup wiederherstellen.
 
 ### Installation und Aktualisierung
 
@@ -285,7 +285,7 @@ Die Recovery-App kann nur über EMS-ESP installiert werden, nicht über die Reco
 
 ### Wann es losgeht
 
-Die Recovery-App wird gestartet:
+Die Recovery-App startet:
 
 - wenn Sie auf der Seite **Einstellungen > Version** auf **„Im Wiederherstellungsmodus neu starten“** klicken
 - wenn Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt halten, sofern die Werksrücksetzung in den EMS-ESP-Einstellungen nicht deaktiviert ist
@@ -307,7 +307,7 @@ Melden Sie sich mit einem bestehenden EMS-ESP-Administrator-Benutzernamen und -P
 
 Durch einen Neustart des Gateways oder durch Aus- und Einschalten bleibt es in der Recovery-App. Um diese zu verlassen, klicken Sie neben einer funktionierenden EMS-ESP-Firmware auf **Firmware starten** oder laden Sie eine neue Firmware hoch, die nach dem Hochladen gestartet wird.
 
-### Was ist neu in 3.10.0?
+### Was ist neu in 3.10.0
 
 Die mit EMS-ESP 3.10.0 veröffentlichte Wiederherstellungs-App 1.1.0 bietet folgende zusätzliche Funktionen:
 
@@ -315,7 +315,7 @@ Die mit EMS-ESP 3.10.0 veröffentlichte Wiederherstellungs-App 1.1.0 bietet folg
 - der Abschnitt **Crash-Dump** mit einer Zusammenfassung des Absturzes und Schaltflächen zum Herunterladen oder Löschen des Dumps
 - Unterstützung für die gehashte Passwörter von 3.10.0
 - eine Begrenzung der fehlgeschlagenen Anmeldeversuche
-- eine Werksrücksetzung, bei der auch die gesamte Dateisystempartition und der Absturz-Dump gelöscht werden
+- ein Werksreset, bei dem auch die gesamte Dateisystempartition und der Absturz-Dump gelöscht werden
 - Firmware-Uploads, die bei einer fehlgeschlagenen Prüfung niemals bootfähig bleiben
 
 :::warning[Aktualisieren Sie die Wiederherstellungs-App nach dem Upgrade auf 3.10.0]
@@ -354,10 +354,10 @@ Löschen Sie anschließend den Speicherauszug, damit der nächste Absturz eindeu
 | Feld    | Bedeutung |
 | -------- | -------------------------------------------------------------------------------- |
 | `task`   | die Aufgabe, bei der es zu einem Absturz kam |
-| `pc`     | die Adresse in der Firmware, an der der Absturz auftrat |
+| `pc`     | die Adresse in der Firmware, an der es abgestürzt ist |
 | `cause`  | die Ursache der Ausnahme auf dem ESP32, z. B. 28 = LoadProhibited, 29 = StoreProhibited |
 | `vaddr`  | die Speicheradresse, auf die zugegriffen wurde; ein Wert nahe 0 bedeutet in der Regel einen Nullzeiger |
-| `bt`     | der Backtrace, wobei die zum Absturz führende Funktion an erster Stelle steht und danach die Funktionen, die sie aufgerufen haben |
+| `bt`     | der Backtrace, wobei die zum Absturz führende Funktion an erster Stelle steht und danach ihre Aufrufer folgen |
 | `sha`    | der Anfang des SHA256-Hashwerts der Firmware, bei der es zu einem Absturz kam |
 | `reason` | der Grund für die Panik, z. B. die `abort()`- oder Watchdog-Meldung |
 
@@ -367,7 +367,7 @@ Bei C3 und C6 gibt es keinen Backtrace, sondern nur `ra` (Rückkehradresse), `mc
 
 Für die Dekodierung wird die Datei `firmware.elf` genau des Builds benötigt, bei dem der Absturz aufgetreten ist. Wenn Sie EMS-ESP selbst kompilieren, wird von jedem Build eine gzip-komprimierte Kopie unter dem Namen `build/elf/<variant>-<sha>.elf.gz` gespeichert, wobei `<sha>` mit dem Eintrag `sha` in der Absturzübersicht übereinstimmt. Entpacken Sie diese mit `gunzip -k`. Diese Dateien sind jeweils etwa 20 MB groß, löschen Sie daher ab und zu alte Dateien.
 
-Wandeln Sie die Adressen aus der Übersicht in Funktions-, Datei- und Zeilenadressen um:
+Wandeln Sie die Adressen aus der Zusammenfassung in Funktions-, Datei- und Zeilenadressen um:
 
 ```bash
 # ESP32, use xtensa-esp32s3-elf-addr2line for the S3 and xtensa-esp32s2-elf-addr2line for the S2
@@ -401,7 +401,7 @@ Oder speichern Sie den Dump über USB in einer Datei und dekodieren Sie diese sp
 
 Verwenden Sie `dbg_corefile` anstelle von `info_corefile`, um den Speicherauszug in GDB zu öffnen. Bei anderen Partitionslayouts ermitteln Sie den Offset der `coredump`-Partition mithilfe von `python gen_esp32part.py .pio/build/<env>/partitions.bin`.
 
-Der Panik-Handler gibt außerdem den Backtrace über den seriellen Port aus. Bei einem schwer reproduzierbaren Absturz sollten Sie einen seriellen Monitor verwenden, der die Daten in eine Datei protokolliert; so können Sie auch nachvollziehen, was unmittelbar vor dem Absturz passiert ist:
+Der Panik-Handler gibt außerdem den Backtrace über den seriellen Port aus. Bei einem schwer reproduzierbaren Absturz sollten Sie einen seriellen Monitor verwenden, der die Daten in eine Datei protokolliert; so können Sie auch nachvollziehen, was unmittelbar vor dem Absturz geschehen ist:
 
 ```bash
 pio device monitor -e s_16M_P -f esp32_exception_decoder -f log2file
