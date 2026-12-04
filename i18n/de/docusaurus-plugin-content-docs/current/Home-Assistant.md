@@ -10,9 +10,11 @@ description: Integrate EMS-ESP with Home Assistant using MQTT Discovery for auto
 
 EMS-ESP lässt sich über das [MQTT Discovery](https://www.home-assistant.io/docs/mqtt/discovery/)-Protokoll automatisch in Home Assistant integrieren. Um diese Funktion zu nutzen, aktivieren Sie einfach die Option „Discovery“ auf der Seite „MQTT-Einstellungen“.
 
-EMS-ESP erstellt für jedes Gerät und dessen Werte (sogenannte Entitäten) gespeicherte MQTT-Nachrichten, denen das Präfix `homeassistant/` vorangestellt wird. Zum Beispiel „`EMS-ESP Thermostat`“. Sie können einsehen, welche Nachrichten erstellt wurden, indem Sie in Home Assistant den Bereich `Configuration->Integrations` aufrufen und dort unter `MQTT` die Geräte auswählen.
+EMS-ESP erstellt für jedes Gerät und dessen Werte (sogenannte Entitäten) gespeicherte MQTT-Nachrichten, denen das Präfix `homeassistant/` vorangestellt ist. Zum Beispiel „`EMS-ESP Thermostat`“. Sie können einsehen, welche Nachrichten erstellt wurden, indem Sie in Home Assistant den Bereich `Configuration->Integrations` aufrufen und dort unter `MQTT` die Geräte auswählen.
 
 Um dieses Gerät und seine Werte zur Benutzeroberfläche von Home Assistant hinzuzufügen, klicken Sie auf die Schaltfläche „ADD TO LOVELACE“.
+
+Von **3.10.0** aus erscheinen [Alerts](Alerts) auch als MQTT-Discovery-**Binärsensoren** (triggered/idle) unter einem Gerät namens `alerts`. [Spot Price](Spot-Price) veröffentlicht `price_data` über MQTT, erstellt jedoch noch keine Discovery-Sensoren – definieren Sie MQTT-Sensoren manuell, falls Sie diese in Home Assistant benötigen. [Profiles](Profiles) werden wie Befehle über das MQTT-Thema `profiles/<name>` ausgeführt.
 
 ![device](/media/screenshot/ha_device.png)
 
@@ -359,12 +361,12 @@ In HA können Sie die Werte nun dynamisch anpassen. Zum Beispiel:
 
 Überprüfen Sie, ob es funktioniert, indem Sie zu `http://ems-esp/api/boiler/dhw.seltemp` wechseln.
 
-### LoveLace-Schnittansicht, Kacheln und Einstellen von Werten über EMS-ESP
+### LoveLace-Querschnittsansicht, Kacheln und Einstellen von Werten über EMS-ESP
 
 _(by oliof)_
 
 Seit HA2024.12 verwendet Lovelace standardmäßig „Sections“-Ansichten und generiert für die meisten Entitäten automatisch „Tiles“.
-Auch wenn „Tiles“ auf den ersten Blick nur einfache Anzeigehilfen zu sein scheinen, lässt sich ihre Funktionalität durch das Hinzufügen von „Features“ umfassend anpassen. Hier finden Sie eine grafische Anleitung, wie Sie in Lovelace ein ähnliches Steuerelement wie oben erstellen können, ohne Änderungen an `configuration.yaml` vornehmen zu müssen.
+Auch wenn „Tiles“ auf den ersten Blick nur einfache Anzeigehilfen zu sein scheinen, lässt sich ihre Funktionalität durch Hinzufügen von Features umfassend anpassen. Hier finden Sie eine grafische Anleitung, wie Sie in Lovelace ein ähnliches Steuerelement wie oben erstellen können, ohne Änderungen an `configuration.yaml` vornehmen zu müssen.
 
 1. Fügen Sie in einer Schnittansicht eine Kachel für einen einstellbaren Wert hinzu, beispielsweise für die ausgewählte Warmwassertemperatur. Bei der Auswahl der Elemente wird die automatische Vervollständigung unterstützt:
 

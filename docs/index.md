@@ -87,7 +87,7 @@ Create your own custom EMS entities for any device or sensor.
 
 Use the powerful scheduler to automate actions.
 
-Use the notification service to send alerts and warnings.
+Use Profiles, Alerts and Spot Price to bundle writes, watch thresholds and react to day-ahead electricity prices.
 
 </div>
 

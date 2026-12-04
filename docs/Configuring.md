@@ -192,9 +192,17 @@ The Customization page shows all registered entities and allows to exclude comma
 
 ![Web](/media/screenshot/web_customizations.png)
 
+## Profiles, Alerts and Spot Price
+
+From **3.10.0** the Modules menu also has:
+
+- [**Profiles**](Profiles) — named multi-write actions (Web UI, API, MQTT, Scheduler)
+- [**Alerts**](Alerts) — threshold notifications (email, MQTT, webhook; not the hardware Alert Module)
+- [**Spot Price**](Spot-Price) — day-ahead electricity prices that apply a Profile from ordered scenarios (off by default)
+
 ## Scheduling Actions
 
-Use the scheduler to call commands at specific intervals. A few examples:
+Use the scheduler to call commands at specific intervals. A schedule can also run a [Profile](Profiles) instead of a Command (`"target": "profile"`). A few examples:
 
 - set the hot water temperature to a higher value in the morning and evening
 - do a periodic system restart each week (although you shouldn't need to!) using `system/restart` in the Command field

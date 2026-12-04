@@ -135,7 +135,7 @@ After the upgrade:
 
 1. **Set new passwords if you still use the factory ones.** An admin who signs in with a factory password must set a new admin password before the Web UI can be used, plus a new access point password if no WiFi network is set.
 2. **Create an API key for each integration** in Security > API Keys and send it as `Authorization: Bearer <key>`. Pick "Read" for integrations that only read values, "Read and Write" for ones that change settings or values. To read a value in a browser, open the `/api` address and sign in when the browser asks.
-3. **Check what guest users can do.** Only admins can change the Scheduler, Commands, Custom Entities and Modules. Commands from before the upgrade can still be run by guests; for new Commands, tick "Guests may run this command" if they should.
+3. **Check what guest users can do.** Only admins can change the Scheduler, Commands, Profiles, Alerts, Spot Price, Custom Entities and Modules. Commands and Profiles from before the upgrade (or with "Guests may run" ticked) can still be run by guests; for new ones, tick that option if they should.
 4. **Check the Scheduler and Commands for entries you didn't create.** Before 3.10.0, guest users and calls without a token could add them, and they are kept by the upgrade. Scheduler entries run with admin rights. Delete anything you don't recognise, and untick "Guests may run this command" on Commands guests don't need.
 
 #### Home Assistant
