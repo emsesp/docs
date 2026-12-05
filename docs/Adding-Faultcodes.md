@@ -8,6 +8,14 @@ description: How the fault code explanations in the EMS-ESP WebUI work, and how 
 
 When a boiler or heat pump shows a fault code, the WebUI can explain it: what the code means, the possible cause and what to do. The explanations are not part of the firmware. They live in their own repository, [emsesp/faultcodes](https://github.com/emsesp/faultcodes), and anyone can add a missing code, correct a text or translate. You do not need to program anything.
 
+:::tip[Your device shows a code that has no explanation, or the explanation is wrong?]
+[Open the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml) on GitHub, fill in the fields and send it. This is the quickest way, you need a free GitHub account and nothing else. See [Report a missing or wrong code](#report-a-missing-or-wrong-code) for what to fill in.
+:::
+
+:::caution
+The explanations come from the manufacturers' documents and are provided without any guarantee that they are correct or complete. Use them at your own risk and follow the documentation of your product.
+:::
+
 ## Installing the explanations
 
 1. Download the pack of your manufacturer and language from the [latest release](https://github.com/emsesp/faultcodes/releases/latest), for example `buderus.en.json`.
@@ -16,9 +24,17 @@ When a boiler or heat pump shows a fault code, the WebUI can explain it: what th
 
 A pack is only accepted if a device of its manufacturer is on the gateway, because the same code can mean something else for another brand. The language of the explanation follows the language of the WebUI, then English, then the language of the manufacturer's document.
 
-:::caution
-The explanations come from the manufacturers' documents and are provided without any guarantee that they are correct or complete. Use them at your own risk and follow the documentation of your product.
-:::
+## Report a missing or wrong code
+
+Open an issue in [emsesp/faultcodes](https://github.com/emsesp/faultcodes) with the form [A code has no explanation](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml). It asks for:
+
+- **Brand** and **Device and product id**, as EMS-ESP shows them on the Devices page. The same code can mean something else for another product, so the maintainers need to know which device the text is for.
+- **Code and additional code**, as shown in the Dashboard, for example `H08` and `1018`.
+- **What the display or the manual says**: the title, the cause and the remedy, copied as text, in the language of the manual.
+- **Where the text comes from**: the title and edition of the document, and the page, or a link to the page of the manufacturer.
+- **What is it**: a code without an explanation, a wrong explanation, or an explanation that is missing in your language.
+
+Only send texts you may share: from the display or the manual of your own device, or from a manual that is publicly available (a link is enough). Please do not send complete PDFs or photos of your home. The maintainers check every suggestion before it is used.
 
 ## The Fault Code Editor
 
@@ -31,8 +47,6 @@ Use the [Fault Code Editor](/faultcode-editor) to improve the lists. It looks an
 - **Send**: shows everything you changed. *Send my changes on GitHub* opens an issue in `emsesp/faultcodes` with everything filled in; you press one more button. You need a free GitHub account, or you copy the text and send it to the maintainers another way.
 
 Your work stays in your browser until you send it, also if you close the page. The maintainers check a suggestion before it is used. Only add texts you may share: from the display or the manual of your own device.
-
-A code without an explanation, and no wish to use the editor? Open an issue in [emsesp/faultcodes](https://github.com/emsesp/faultcodes/issues) with the form "A code has no explanation".
 
 ## For maintainers
 
