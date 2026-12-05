@@ -12,6 +12,10 @@ When a boiler or heat pump shows a fault code, the WebUI can explain it: what th
 [Open the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml) on GitHub, fill in the fields and send it. This is the quickest way, you need a free GitHub account and nothing else. See [Report a missing or wrong code](#report-a-missing-or-wrong-code) for what to fill in.
 :::
 
+:::caution
+The explanations come from the manufacturers' documents and are provided without any guarantee that they are correct or complete. Use them at your own risk and follow the documentation of your product.
+:::
+
 ## Installing the explanations
 
 1. Download the pack of your manufacturer and language from the [latest release](https://github.com/emsesp/faultcodes/releases/latest), for example `buderus.en.json`.
@@ -19,10 +23,6 @@ When a boiler or heat pump shows a fault code, the WebUI can explain it: what th
 3. The explanations then show in the Dashboard menu, on the Dashboard tiles and under **Maintenance & faults**, in every browser and without internet.
 
 A pack is only accepted if a device of its manufacturer is on the gateway, because the same code can mean something else for another brand. The language of the explanation follows the language of the WebUI, then English, then the language of the manufacturer's document.
-
-:::caution
-The explanations come from the manufacturers' documents and are provided without any guarantee that they are correct or complete. Use them at your own risk and follow the documentation of your product.
-:::
 
 ## Report a missing or wrong code
 
