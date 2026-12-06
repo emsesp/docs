@@ -9,7 +9,14 @@ description: How the fault code explanations in the EMS-ESP WebUI work, and how 
 When a boiler or heat pump shows a fault code, the WebUI can explain it: what the code means, the possible cause and what to do. The explanations are not part of the firmware. They live in their own repository, [emsesp/faultcodes](https://github.com/emsesp/faultcodes), and anyone can add a missing code, correct a text or translate. You do not need to program anything.
 
 :::tip[Your device shows a code that has no explanation, or the explanation is wrong?]
-[Open the form "A code has no explanation"](https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml) on GitHub, fill in the fields and send it. This is the quickest way, you need a free GitHub account and nothing else. See [Report a missing or wrong code](#report-a-missing-or-wrong-code) for what to fill in.
+First look the code up. The lookup shows which codes the lists already explain and where each text comes from. Every entry has a button to report a problem with it, and a button to say that the explanation of another brand applies to your device too.
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '0.75rem 0'}}>
+  <a className="button button--primary" href="/faultcode-lookup">Look up a code</a>
+  <a className="button button--secondary" href="https://github.com/emsesp/faultcodes/issues/new?template=missing-code.yml">My code has no explanation</a>
+</div>
+
+The form on GitHub needs a free GitHub account and nothing else. See [Report a missing or wrong code](#report-a-missing-or-wrong-code) for what to fill in.
 :::
 
 :::caution
