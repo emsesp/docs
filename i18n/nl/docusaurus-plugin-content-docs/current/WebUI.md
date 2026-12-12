@@ -1,71 +1,45 @@
 ---
-title: WebUI
+title: Web interface
 id: WebUI
-description: Access and navigate the EMS-ESP web interface
+description: De EMS-ESP-webinterface openen, en wat Status, Apparaten, Instellingen en MQTT laten zien.
 ---
 
-# 🌐 Webinterface
+# Webinterface
 
-Krijg toegang tot je EMS-ESP apparaat via de moderne webinterface.
+Dit is het scherm waarmee u het apparaat bedient. Open het op `http://ems-esp` of `http://ems-esp.local`. Die naam is de hostnaam uit de wifi-instellingen.
 
-## Toegang tot de WebUI
+## Status
 
-Krijg toegang tot de WebUI via `http://ems-esp` of `http://ems-esp.local`. De `ems-esp` is de naam van de WiFi-hostnaam zoals gedefinieerd in de pagina WiFi-instellingen.
+Het systeem, live. Verbinding, versies en wat de bus nu doet.
 
-## 📱 Schermafbeeldingen interface
+![Status. Het systeem, live.](/media/screenshot/web_status.png)
 
-### Statusdashboard
+## Apparaten
 
-Bewaak de status van uw EMS-systeem en realtime gegevens
+Elk apparaat op de bus, en de entiteiten die u kunt lezen of zetten.
 
-![Web Status Dashboard](/media/screenshot/web_status.png)
+![Apparaten. Een gekozen ketel, met zijn entiteiten.](/media/screenshot/web_devices.png)
 
-### Apparaatbeheer
+## Instellingen
 
-Uw EMS-apparaten configureren en beheren
+Board, netwerk en bus.
 
-![Web Devices Management](/media/screenshot/web_devices.png)
+![Instellingen. Board, netwerk en bus.](/media/screenshot/web_settings.png)
 
-### ⚙️ Systeeminstellingen
+## MQTT
 
-Systeemparameters en voorkeuren configureren
+Broker, topics en discovery voor Home Assistant.
 
-![Web Settings Configuration](/media/screenshot/web_settings.png)
+![MQTT. Broker, topics en discovery.](/media/screenshot/web_mqtt.png)
 
-### MQTT-configuratie
+## Wat u hier kunt doen
 
-MQTT brokerverbinding en onderwerpen instellen
+Het systeem lezen terwijl het verandert. Board, netwerk en apparaten instellen. Dezelfde hostnaam openen vanaf een telefoon of een desktop op uw netwerk.
 
-![Web MQTT Configuration](/media/screenshot/web_mqtt.png)
+De interface is er in veertien talen: Engels, Bulgaars, Tsjechisch, Duits, Frans, Hongaars, Italiaans, Nederlands, Noors, Pools, Slowaaks, Zweeds, Turks en Chinees. Elk label kunt u hernoemen.
 
-## WebUI-functies
+## Openen
 
-### Real-time bewaking
-
-- Live gegevensupdates
-- Systeemstatusoverzicht
-- Bewaking van de gezondheid van het apparaat
-
-### Eenvoudige configuratie
-
-- Intuïtieve instellingeninterface
-- Tools voor apparaatbeheer
-- Netwerkconfiguratie
-
-### Ondersteuning voor meerdere talen
-
-- 11 ondersteunde talen
-- Gelokaliseerde interface
-- Aanpasbare labels
-
-### Responsief ontwerp
-
-- Mobiel-vriendelijke interface
-- Tablet optimalisatie
-- Compatibiliteit met desktops
-
-## Snel aan de slag
-
-1. **Verbinden** - Toegang via `http://ems-esp`
-2. **Configure** - Uw apparaten instellen
-3. **Monitor** - Bekijk real-time gegevens
+1. Verbinden op `http://ems-esp`.
+2. Board, netwerk en apparaten instellen.
+3. Het systeem volgen via Status, of een waarde wijzigen via Apparaten.

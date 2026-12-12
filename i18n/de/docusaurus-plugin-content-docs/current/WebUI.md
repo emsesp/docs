@@ -1,71 +1,45 @@
 ---
-title: WebUI
+title: Web interface
 id: WebUI
-description: Access and navigate the EMS-ESP web interface
+description: Die EMS-ESP-Weboberfläche öffnen, und was Status, Geräte, Einstellungen und MQTT zeigen.
 ---
 
-# 🌐 Web-Schnittstelle
+# Weboberfläche
 
-Greifen Sie auf Ihr EMS-ESP-Gerät über die moderne Webschnittstelle zu.
+Damit bedienen Sie das Gerät. Öffnen Sie sie unter `http://ems-esp` oder `http://ems-esp.local`. Der Name ist der Hostname aus den WLAN-Einstellungen.
 
-## 🔗 Zugriff auf die WebUI
+## Status
 
-Greifen Sie über `http://ems-esp` oder `http://ems-esp.local` auf die WebUI zu. `ems-esp` ist der Name des WiFi-Hostnamens, wie er auf der Seite WiFi-Einstellungen definiert ist.
+Das System, live. Verbindung, Versionen und was der Bus gerade tut.
 
-## 📱 Schnittstelle Screenshots
+![Status. Das System, live.](/media/screenshot/web_status.png)
 
-### 📊 Status Dashboard
+## Geräte
 
-Überwachen Sie den Status Ihres EMS-Systems und Echtzeitdaten
+Jedes Gerät am Bus, und die Entitäten, die Sie lesen oder setzen.
 
-![Web Status Dashboard](/media/screenshot/web_status.png)
+![Geräte. Ein ausgewählter Kessel mit seinen Entitäten.](/media/screenshot/web_devices.png)
 
-### 🔧 Geräteverwaltung
+## Einstellungen
 
-Konfigurieren und verwalten Sie Ihre EMS-Geräte
+Board, Netzwerk und Bus.
 
-![Web Devices Management](/media/screenshot/web_devices.png)
+![Einstellungen. Board, Netzwerk und Bus.](/media/screenshot/web_settings.png)
 
-### ⚙️ Systemeinstellungen
+## MQTT
 
-Konfigurieren von Systemparametern und Einstellungen
+Broker, Topics und Discovery für Home Assistant.
 
-![Web Settings Configuration](/media/screenshot/web_settings.png)
+![MQTT. Broker, Topics und Discovery.](/media/screenshot/web_mqtt.png)
 
-### 📡 MQTT Konfiguration
+## Was Sie hier machen können
 
-MQTT-Broker-Verbindung und Themen einrichten
+Das System lesen, während es sich ändert. Board, Netzwerk und Geräte einstellen. Denselben Hostnamen vom Telefon oder vom Desktop im eigenen Netz öffnen.
 
-![Web MQTT Configuration](/media/screenshot/web_mqtt.png)
+Die Oberfläche gibt es in vierzehn Sprachen: Englisch, Bulgarisch, Tschechisch, Deutsch, Französisch, Ungarisch, Italienisch, Niederländisch, Norwegisch, Polnisch, Slowakisch, Schwedisch, Türkisch und Chinesisch. Jede Bezeichnung lässt sich umbenennen.
 
-## ✨ WebUI-Funktionen
+## Öffnen
 
-### 📊 Echtzeit-Überwachung
-
-- Live-Daten-Updates
-- Übersicht über den Systemstatus
-- Überwachung des Gerätezustands
-
-### 🔧 Einfache Konfiguration
-
-- Intuitive Einstellungsoberfläche
-- Tools zur Geräteverwaltung
-- Konfiguration des Netzwerks
-
-### 🌐 Mehrsprachige Unterstützung
-
-- 11 unterstützte Sprachen
-- Lokalisierte Schnittstelle
-- Anpassbare Etiketten
-
-### 📱 Responsive Design
-
-- Mobilfreundliche Schnittstelle
-- Optimierung von Tablets
-- Desktop-Kompatibilität
-
-## 🚀 Schnellstart
-
-1. **Verbindung** - Zugang über `http://ems-esp`
-2. **Konfigurieren** - Einrichten Ihrer Geräte
-3. **Monitor** - Echtzeit-Daten beobachten
+1. Verbinden unter `http://ems-esp`.
+2. Board, Netzwerk und Geräte einstellen.
+3. Das System unter Status beobachten oder einen Wert unter Geräte ändern.

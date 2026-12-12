@@ -3,61 +3,45 @@ title: Getting Started
 id: Getting-Started
 sidebar_label: Getting Started
 sidebar_position: 1
-description: Getting started with EMS-ESP. What you need, how to install and do initial configuration.
+description: What you need to run EMS-ESP. An ESP32, a gateway on the EMS bus, and what the status LED is telling you.
 hide_table_of_contents: true
 ---
 
-# 📦 Getting Started
+# Getting Started
 
-## 🔧 Required Hardware
+EMS-ESP runs on an ESP32, with a gateway that joins the board to the heating bus. This is what you need before you flash.
 
-### 🔌 ESP32 Development Board
+## The board
 
-The EMS-ESP firmware runs on an ESP32 module from [Espressif](https://www.espressif.com/en/products/socs). The chipsets ESP32 S, S2, S3, C3 ans C6 are supported. Firmware binaries are available for the ESP32 S 4MB, 16MB, 16MB with PSRAM and the ESP32 S3 16MB with PSRAM. For other versions you can build the firmware from the source code using PlatformIO.
+The firmware runs on an ESP32 from [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 and C6 are supported. Binaries are published for the ESP32 with 4 MB, 16 MB, and 16 MB with PSRAM, and for the ESP32-S3 with 16 MB and PSRAM. Other boards are built from source with PlatformIO.
 
-See the post [here](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156) on which development boards we have tested against.
+Boards already tested are listed in [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
 
-### 🔗 EMS Interface Board
+## The gateway
 
-EMS-ESP also requires a separate circuit to read and write to the EMS bus. You purchase a EMS Gateway board directly from BBQKees Electronics.
+The ESP32 does not speak EMS on its own. A separate circuit reads and writes the bus. [BBQKees Electronics](https://bbqkees-electronics.nl) sells that gateway, ready to flash.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
   <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
   <img src="/media/images/EMS-Gateway-E32-V2.png" alt="EMS Gateway E32 V2" width="300" />
 </div>
 
-[visit BBQKees Electronics](https://bbqkees-electronics.nl)
+## The status LED
 
-## 💡 LED Status Indicators
+The LED on the board shows what it is doing. You can turn it off in the settings.
 
-When EMS-ESP starts-up and is running, the onboard LED will show the system status.
+### While it boots
 
-### 🔄 During Boot Sequence
+**One blue flash.** The EMS bus is not connected yet. If it stays like this, check the EMS Tx mode and the cable.
 
-**1 Flash (blue)**
+**Two red flashes.** Wi-Fi or Ethernet is still connecting. EMS-ESP uses 2.4 GHz and WPA2 only.
 
-EMS bus is not yet connected. If this takes more than a few seconds check the EMS Tx Mode and the physical connection to the EMS bus.
+**Three flashes, red, red, blue.** The bus and the network are both still connecting. The board profile may be wrong.
 
-**2 Flashes (red)**
+### Once it is running
 
-Network (WiFi or Ethernet) is connecting. If this persists check the EMS-ESP Network settings. EMS-ESP uses 2.4GHz/WPA2 only.
+**Steady light.** The bus is connected and data is coming in.
 
-**3 Flashes (red,red,blue)**
+**Slow pulse.** Wi-Fi or the bus is still connecting.
 
-Both the EMS bus and Network are still trying to connect. This could be due to an incorrect EMS-ESP Board Profile setting.
-
-### ✨ During Normal Operation
-
-Unless the LED has been disabled in the settings, the LED will show the system status.
-
-**Steady Light**
-
-Good connection and EMS data is flowing in.
-
-**Slow Pulse**
-
-Either the WiFi or the EMS bus are still connecting.
-
-**Fast Pulse**
-
-System is booting up and configuring itself.
+**Fast pulse.** The board is booting and configuring itself.

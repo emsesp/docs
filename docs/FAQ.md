@@ -100,6 +100,20 @@ See [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/2025)
 
 That will not work. The Boiler works with `selflowtemp` as target and modulates the burner to hold the `flowtemp`. If `flowtemp` is higher than selected on min burn power, the boiler shut off, waits the min period and `flowtemp` is down to `selflowtemp` - hysteresis and starts again. Raising the `burnminpower` will only result in more on/off cycles in mild conditions.
 
+## Why is `dhwtank` read only on my CS5800i/CS6800i?
+
+`dhwtank` is the installer setting "DHW tank installed" (telegram `0xE6`, offset 11). Some users switch it off during a defrost so the heat pump doesn't take heat from the DHW tank, then switch it back on. EMS-ESP shows it but doesn't change it, because tests on a Compress 5800i ([#3592](https://github.com/emsesp/EMS-ESP32/issues/3592)) showed:
+
+- The heat pump stores it in its own non-volatile memory. It survives a full power cycle, and the UI800 doesn't write it back at startup.
+- When it's switched back on, the controller treats the tank as newly installed: the DHW program is cleared, the legionella settings go back to their defaults and the DHW mode goes back to ECO. The DHW temperatures are kept.
+- This kind of memory only takes a limited number of writes, often somewhere between 10,000 and 1,000,000. Switching it on every defrost can add up to thousands of writes in one winter.
+
+If you still want to switch it, create a [Custom Entity](Configuring#adding-custom-entities) on the boiler (device `0x08`, type `0xE6`, offset 11, `uint8`, writeable), switch it at most a couple of times a day, and have your automation restore the DHW program, mode and legionella settings afterwards.
+
+:::warning
+This is an installer setting. Changing it can affect how your heat pump runs, and you do so at your own risk.
+:::
+
 ## How to conserve energy of the ESP32 chip
 
 If you're concerned about the energy consumption of the ESP32 chip and need to reduce the heat consumption you can apply some of these settings:

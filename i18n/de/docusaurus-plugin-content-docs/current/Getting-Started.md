@@ -1,60 +1,47 @@
 ---
 title: Getting Started
 id: Getting-Started
-sidebar_label: Getting Started
+sidebar_label: Erste Schritte
 sidebar_position: 1
-description: Getting started with EMS-ESP. What you need, how to install and do initial configuration.
+description: Was Sie für EMS-ESP brauchen. Ein ESP32, ein Gateway am EMS-Bus, und was die Status-LED sagt.
 hide_table_of_contents: true
 ---
 
-# 📦 Erste Schritte
+# Erste Schritte
 
-## 🔧 Erforderliche Hardware
+EMS-ESP läuft auf einem ESP32, mit einem Gateway, das das Board mit dem Heizungsbus verbindet. Das brauchen Sie, bevor Sie flashen.
 
-### 🔌 ESP32 Development Board
+## Das Board
 
-Die EMS-ESP-Firmware läuft auf einem ESP32-Modul von [Espressif](https://www.espressif.com/en/products/socs). Es werden die Chipsätze ESP32 S, S2, S3, C3 und C6 unterstützt. Firmware-Binaries sind für den ESP32 S 4MB, 16MB, 16MB mit PSRAM und den ESP32 S3 16MB mit PSRAM verfügbar. Für andere Versionen können Sie die Firmware aus dem Quellcode mit PlatformIO erstellen.
+Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 und C6 werden unterstützt. Binaries gibt es für den ESP32 mit 4 MB, 16 MB und 16 MB mit PSRAM, und für den ESP32-S3 mit 16 MB und PSRAM. Andere Boards bauen Sie aus dem Quellcode mit PlatformIO.
 
-Siehe den Beitrag [here](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156) über die Entwicklungsboards, die wir getestet haben.
+Bereits getestete Boards stehen in [diesem Beitrag](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
 
-### 🔗 EMS-Schnittstellenkarte
+## Das Gateway
 
-EMS-ESP erfordert auch eine separate Schaltung zum Lesen und Schreiben auf dem EMS-Bus. Sie erwerben eine EMS-Gateway-Karte direkt bei BBQKees Electronics.
+Der ESP32 spricht EMS nicht von allein. Eine eigene Schaltung liest und schreibt den Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) verkauft dieses Gateway, fertig zum Flashen.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}> <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" /> <img src="/media/images/EMS-Gateway-E32-V2.png" alt="EMS Gateway E32 V2" width="300" /> </div>
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
+  <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
+  <img src="/media/images/EMS-Gateway-E32-V2.png" alt="EMS Gateway E32 V2" width="300" />
+</div>
 
-[visit BBQKees Electronics](https://bbqkees-electronics.nl)
+## Die Status-LED
 
-## 💡 LED-Statusanzeigen
+Die LED auf dem Board zeigt, was es gerade tut. In den Einstellungen können Sie sie abschalten.
 
-Wenn das EMS-ESP gestartet wird und läuft, zeigt die integrierte LED den Systemstatus an.
+### Beim Start
 
-### 🔄 Während der Boot-Sequenz
+**Ein blaues Blinken.** Der EMS-Bus ist noch nicht verbunden. Bleibt es so, prüfen Sie den EMS-Tx-Modus und das Kabel.
 
-**1 Blitzlicht (blau)**
+**Zwei rote Blinksignale.** WLAN oder Ethernet verbindet sich noch. EMS-ESP nutzt nur 2,4 GHz und WPA2.
 
-Der EMS-Bus ist noch nicht angeschlossen. Wenn dies mehr als ein paar Sekunden dauert, überprüfen Sie den EMS-Tx-Modus und die physikalische Verbindung zum EMS-Bus.
+**Drei Blinksignale, rot, rot, blau.** Bus und Netzwerk verbinden sich beide noch. Das Board-Profil kann falsch sein.
 
-**2 Blinkt (rot)**
+### Im Betrieb
 
-Das Netzwerk (WiFi oder Ethernet) verbindet sich. Wenn das Problem weiterhin besteht, überprüfen Sie die EMS-ESP-Netzwerkeinstellungen. EMS-ESP verwendet nur 2.4GHz/WPA2.
+**Dauerlicht.** Der Bus ist verbunden und Daten kommen an.
 
-**3 Blinksignale (rot, rot, blau)**
+**Langsames Pulsieren.** WLAN oder der Bus verbindet sich noch.
 
-Sowohl der EMS-Bus als auch das Netzwerk versuchen immer noch, eine Verbindung herzustellen. Dies könnte auf eine falsche Einstellung des EMS-ESP-Boardprofils zurückzuführen sein.
-
-### ✨ Im Normalbetrieb
-
-Sofern die LED nicht in den Einstellungen deaktiviert wurde, zeigt die LED den Systemstatus an.
-
-**Steady Light**
-
-Gute Verbindung und EMS-Daten fließen ein.
-
-**Slow Pulse**
-
-Entweder das WiFi oder der EMS-Bus sind noch verbunden.
-
-**Schneller Puls**
-
-Das System wird hochgefahren und konfiguriert sich selbst.
+**Schnelles Pulsieren.** Das Board startet und konfiguriert sich.
