@@ -418,13 +418,9 @@ const config = {
       },
       announcementBar: {
         id: 'support_us',
-        content: `<span class="announcement">⭐️ If you like EMS-ESP, please give us a
-        <a
-          href="https://github.com/emsesp/EMS-ESP32"
-          target="_blank">
-          star on GitHub
-        </a>  to show your support! ⭐️</span>`,
-        backgroundColor: 'rgba(var(--ifm-color-primary-rgb), 0.05)',
+        content: `<span class="announcement">If you like EMS-ESP, please give it a <a href="https://github.com/emsesp/EMS-ESP32" target="_blank" rel="noopener noreferrer">star on GitHub</a>.</span>`,
+        backgroundColor: '#12161a',
+        textColor: '#e7eef0',
       },
       footer: {
         style: 'dark',

@@ -1,71 +1,45 @@
 ---
-title: WebUI
+title: Web interface
 id: WebUI
-description: Access and navigate the EMS-ESP web interface
+description: Open the EMS-ESP web interface, and what Status, Devices, Settings and MQTT show you.
 ---
 
-# 🌐 Web Interface
+# Web interface
 
-Access your EMS-ESP device through the modern web interface.
+This is the screen you use to run the device. Open it at `http://ems-esp` or `http://ems-esp.local`. That name is the hostname from the Wi-Fi settings.
 
-## 🔗 Accessing the WebUI
+## Status
 
-Access the WebUI via `http://ems-esp` or `http://ems-esp.local`. The `ems-esp` is the name of the WiFi hostname as defined in the WiFi Settings page.
+The system, live. Connection, versions, and what the bus is doing right now.
 
-## 📱 Interface Screenshots
+![Status. The system, live.](/media/screenshot/web_status.png)
 
-### 📊 Status Dashboard
+## Devices
 
-Monitor your EMS system status and real-time data
+Every device on the bus, and the entities you can read or set.
 
-![Web Status Dashboard](/media/screenshot/web_status.png)
+![Devices. A boiler selected, with its entities listed.](/media/screenshot/web_devices.png)
 
-### 🔧 Device Management
+## Settings
 
-Configure and manage your EMS devices
+The board, the network, and the bus.
 
-![Web Devices Management](/media/screenshot/web_devices.png)
+![Settings. Board, network, and bus.](/media/screenshot/web_settings.png)
 
-### ⚙️ System Settings
+## MQTT
 
-Configure system parameters and preferences
+The broker, the topics, and discovery for Home Assistant.
 
-![Web Settings Configuration](/media/screenshot/web_settings.png)
+![MQTT. Broker, topics, and discovery.](/media/screenshot/web_mqtt.png)
 
-### 📡 MQTT Configuration
+## What you can do here
 
-Set up MQTT broker connection and topics
+Read the system as it changes. Set the board, the network, and the devices. Open the same hostname from a phone or a desktop on your network.
 
-![Web MQTT Configuration](/media/screenshot/web_mqtt.png)
+The interface is in fourteen languages: English, Bulgarian, Czech, German, French, Hungarian, Italian, Dutch, Norwegian, Polish, Slovak, Swedish, Turkish and Chinese. Any label can be renamed.
 
-## ✨ WebUI Features
+## Open it
 
-### 📊 Real-time Monitoring
-
-- Live data updates
-- System status overview
-- Device health monitoring
-
-### 🔧 Easy Configuration
-
-- Intuitive settings interface
-- Device management tools
-- Network configuration
-
-### 🌐 Multi-language Support
-
-- 11 supported languages
-- Localized interface
-- Customizable labels
-
-### 📱 Responsive Design
-
-- Mobile-friendly interface
-- Tablet optimization
-- Desktop compatibility
-
-## 🚀 Quick Start
-
-1. **Connect** - Access via `http://ems-esp`
-2. **Configure** - Set up your devices
-3. **Monitor** - Watch real-time data
+1. Connect at `http://ems-esp`.
+2. Set the board, the network, and the devices.
+3. Watch the system from Status, or change a value from Devices.

@@ -1,28 +1,28 @@
 ---
 id: Home-Assistant
-title: Home Assistant Integration
-description: Integrate EMS-ESP with Home Assistant using MQTT Discovery for automatic device setup and control
+title: Home Assistant
+description: Home Assistant discovers EMS-ESP devices over MQTT. How to turn that on, and examples for alerts, showers, and writing a value back.
 ---
 
 # Home Assistant
 
-![logo](/media/logo/home-assistant.png)
+![Home Assistant](/media/logo/home-assistant.png)
 
-EMS-ESP has automatic integration with Home Assistant via the [MQTT Discovery](https://www.home-assistant.io/docs/mqtt/discovery/) protocol. To use this feature enable simply enable the Discovery option from the MQTT Settings page.
+Turn on discovery and Home Assistant already knows the names. The boiler, the thermostat and the sensors arrive as entities you can put on a dashboard.
 
-EMS-ESP will create retained MQTT messages prefixed with `homeassistant/` for each device and their values (called entities). For example "`EMS-ESP Thermostat`". You can view which ones have been created by going into Home Assistant's `Configuration->Integrations` and select the devices under `MQTT`.
+Enable Discovery on the MQTT settings page. EMS-ESP publishes a retained message under `homeassistant/` for each device and each entity, for example `EMS-ESP Thermostat`. In Home Assistant, open Settings, then Devices & services, then MQTT, and add the device to a dashboard.
 
-To add this device and its values to a Home Assistant UI click on the "ADD TO LOVELACE" button.
+From 3.10.0, [Alerts](Alerts) also appear as binary sensors, triggered or idle, on a device named `alerts`. [Spot Price](Spot-Price) publishes `price_data` and does not create discovery sensors yet. Add those MQTT sensors yourself if you want them on a dashboard. [Profiles](Profiles) run on the topic `profiles/<name>`, the same way as commands.
 
-From **3.10.0**, [Alerts](Alerts) also appear as MQTT Discovery **binary sensors** (triggered/idle) under a device named `alerts`. [Spot Price](Spot-Price) publishes `price_data` over MQTT but does not create discovery sensors yet — define MQTT sensors by hand if you need them in Home Assistant. [Profiles](Profiles) are run via MQTT topic `profiles/<name>` like Commands.
+![An EMS-ESP device in Home Assistant](/media/screenshot/ha_device.png)
 
-![device](/media/screenshot/ha_device.png)
+Each of those devices can go on its own dashboard view.
 
-You can then add each of these devices to a new lovelace view using the "add to lovelace" button, and get something looking like:
+![A Home Assistant dashboard fed by EMS-ESP](/media/screenshot/ha_lovelace.png)
 
-![lovelace](/media/screenshot/ha_lovelace.png)
+## Automations
 
-## Example Automations
+The examples below watch a boot, a reconnect, a shower, a thermostat change, and a one-time hot water charge. They also show how to read and write a value through MQTT or the API.
 
 ### Alert when EMS-ESP boots
 

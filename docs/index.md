@@ -18,113 +18,113 @@ keywords:
 hide_table_of_contents: true
 hide_title: true
 sidebar_class_name: hidden
-image: /media/screenshot/main-screen.png
+pagination_prev: null
+pagination_next: null
+image: /media/screenshot/web_dashboard.png
 ---
 
+import Link from '@docusaurus/Link';
 import LatestReleases from '@site/src/components/LatestReleases';
 
-<div style={{display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '2rem', flexWrap: 'wrap'}}>
-
-<div style={{flex: '0 0 auto'}}>
-<img src="/media/logo/boiler.svg" alt="EMS-ESP Logo" width="200" />
+<div className="home-hero">
+  <div className="home-hero__copy">
+    <p className="home-kicker">Open source firmware for the ESP32</p>
+    <h1 className="home-title">One screen for the whole heating system.</h1>
+    <p>EMS-ESP is the firmware that speaks to a Bosch EMS heating system and puts the whole of it in your hands. Read every circuit, change a target, schedule the week, and publish the same values to Home Assistant, MQTT and Modbus.</p>
+    <div className="home-actions">
+      <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Try the live demo</Link>
+      <Link className="home-btn home-btn--quiet" to="/Getting-Started">Get started</Link>
+    </div>
+    <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
+  </div>
+  <figure className="home-shot">
+    <img
+      src="/media/screenshot/web_dashboard.png"
+      alt="EMS-ESP Home, showing heating circuit temperatures, hot water, away dates and the boiler"
+      width="1280"
+      height="800"
+    />
+    <figcaption>Home. Move a card, hide one, or open the same value from the menu.</figcaption>
+  </figure>
 </div>
 
-<div style={{flex: '1 1 400px'}}>
+<section className="home-stages" aria-label="From the bus to the house">
+  <div>
+    <span className="home-num">01</span>
+    <h2>A gateway</h2>
+    <p>EMS, EMS+, EMS2 and Heatronic 3 and 4, on one ESP32. BBQKees Electronics sells the gateway that joins the bus to the board, ready to flash.</p>
+  </div>
+  <div>
+    <span className="home-num">02</span>
+    <h2>The devices</h2>
+    <p>Over 130 boilers, thermostats, heat pumps, mixers, solar modules and ventilation units. Every entity has a name and a value you can read, and most of them you can write.</p>
+  </div>
+  <div>
+    <span className="home-num">03</span>
+    <h2>The house</h2>
+    <p>Home Assistant discovers them on its own. MQTT, Modbus, Prometheus and the API carry the same values into anything else you run.</p>
+  </div>
+</section>
 
-EMS-ESP is an open-source firmware for the Espressif ESP32 microcontroller to communicate with EMS (Energy Management System) compatible equipment from manufacturers such as Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc and iVT.
+<section className="home-split">
+  <div>
+    <h2>Every entity the device will give you.</h2>
+    <p>Search it, favorite it, export it, or rename it. A Buderus boiler and a Nefit thermostat sit in one list, each value ready to read or set.</p>
+  </div>
+  <figure className="home-shot">
+    <img
+      src="/media/screenshot/web_devices.png"
+      alt="EMS-ESP Devices, with a Buderus GB125 selected and its entities listed"
+      width="1280"
+      height="800"
+    />
+    <figcaption>Devices. Product, version, and the entities you chose to watch.</figcaption>
+  </figure>
+</section>
 
-EMS-ESP requires a small additional circuit to interface between the EMS bus line an the microcontroller. This circuit is available as a pre-built module from BBQKees Electronics.
+<section className="home-split home-split--flip">
+  <div>
+    <h2>Home Assistant already knows the names.</h2>
+    <p>Turn on discovery and the boiler, the thermostat and the sensors arrive as entities you can put on a dashboard. openHAB, Domoticz, IOBroker, Loxone and openWB use the same MQTT topics.</p>
+  </div>
+  <figure className="home-shot">
+    <div className="home-shot__frame">
+      <img
+        src="/media/screenshot/ha.png"
+        alt="A Home Assistant dashboard fed by EMS-ESP, with boiler, thermostat and shower cards"
+        width="1033"
+        height="1097"
+      />
+    </div>
+    <figcaption>Home Assistant, fed by EMS-ESP.</figcaption>
+  </figure>
+</section>
 
-</div>
+<section className="home-block">
+  <h2>What you can do with it</h2>
+  <div className="home-index">
+    <div>
+      <strong>See the whole system.</strong> Outdoor temperature, every heating circuit, hot water, the heat pump, solar, ventilation and the week ahead. Arrange the cards, or hide the ones you never look at.
+    </div>
+    <div>
+      <strong>Change it from the browser.</strong> Room target, operating mode, flow temperature, a one-time charge, away dates and holidays.
+    </div>
+    <div>
+      <strong>Automate it on the device.</strong> The scheduler fires when a value changes or when the clock says so. Alerts watch a threshold. Profiles write a whole set of settings in one step. Spot price follows the day-ahead market.
+    </div>
+    <div>
+      <strong>Extend it.</strong> Temperature and analog sensors on the ESP32 pins sit beside the EMS devices. Add your own entities, rename anything, and drive it from the web interface, the console, or the API.
+    </div>
+    <div className="home-langs">
+      <strong>Fourteen languages.</strong> English, Bulgarian, Czech, German, French, Hungarian, Italian, Dutch, Norwegian, Polish, Slovak, Swedish, Turkish and Chinese.
+    </div>
+  </div>
+</section>
 
-</div>
-
-## 🚀 Key Features
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', margin: '2rem 0'}}>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🔌 Device Compatibility
-
-Compatible with EMS, EMS+, EMS2, EMS Plus, Logamatic EMS, Junkers 2-wire and Heatronic 3 and 4.
-
-Supporting over 130 EMS compatible devices from thermostats, boilers, heat pumps, mixing units, solar modules, connect modules, ventilation units, switches from brands like Buderus, Nefit, Sieger, Junkers, Bosch, Worcester, elm.leblanc and iVT.
-
-Attach Temperature sensors or any type of Analog sensor and manage it within EMS-ESP.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🌐 User Interface
-
-A versatile web interface to configure and manage your EMS devices, with translations to 10 languages.
-
-A simple to use console, accessible via Serial/USB or Telnet for advanced operations and detailed monitoring.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🔧 Integrations
-
-Native integration with popular home automation systems such as Home Assistant, Domoticz, IOBroker, Loxone, openHAB and openWB.
-
-Support for Modbus and Prometheus.
-
-MQTT and RESTful APIs for deeper integrations with other systems.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### ⚡ Advanced Features
-
-Simulation of remote thermostats for RC100H, RC200 and FB10 devices.
-
-Create your own custom EMS entities for any device or sensor.
-
-Use the powerful scheduler to automate actions.
-
-Use Profiles, Alerts and Spot Price to bundle writes, watch thresholds and react to day-ahead electricity prices.
-
-</div>
-
-</div>
-
-<div style={{flex: '0 0 auto'}}>
-<img src="/media/screenshot/main-screen.png" alt="EMS-ESP Main Screen" width="700" />
-</div>
-
-## 📦 Firmware Versions
-
-[![version](https://img.shields.io/github/release/emsesp/EMS-ESP32.svg?label=Latest%20Release)](https://github.com/emsesp/EMS-ESP32/blob/main/CHANGELOG.md)
-[![release-date](https://img.shields.io/github/release-date/emsesp/EMS-ESP32.svg?label=Released)](https://github.com/emsesp/EMS-ESP32/commits/main)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=emsesp_EMS-ESP32&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=emsesp_EMS-ESP32)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/9441142f49424ef891e8f5251866ee6b)](https://www.codacy.com/gh/emsesp/EMS-ESP32/dashboard?utm_source=github.com&utm_medium=referral&utm_content=emsesp/EMS-ESP32&utm_campaign=Badge_Grade)
-[![downloads](https://img.shields.io/github/downloads/emsesp/EMS-ESP32/total.svg)](https://github.com/emsesp/EMS-ESP32/releases)
-[![chat](https://img.shields.io/discord/816637840644505620.svg?style=flat-square&color=blueviolet)](https://discord.gg/GP9DPSgeJq)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/emsesp/EMS-ESP32)
-
-[![donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://www.paypal.com/paypalme/prderbyshire/2)
-
-<LatestReleases />
-
-## 📱 Live Demo
-
-Try out the live demo at [demo.emsesp.org](https://demo.emsesp.org). (_select your language on the sign-on page and log in with any username and password_)
-
-## 📦 Get Started
-
-Ready to install EMS-ESP? Check out our [Get Started guide](Getting-Started).
-
-## 🆘 Need Help?
-
-Having issues or need support? Check out our [Support page](Support).
-
-## 💬 Join our Community
-
-Connect with other users, get help, and share your experiences.
-
-[![Discord Server](https://discordapp.com/api/guilds/816637840644505620/widget.png?style=banner2)](https://discord.gg/GP9DPSgeJq)
+<section className="home-block">
+  <h2>Firmware</h2>
+  <LatestReleases />
+  <h2>Live demo</h2>
+  <p>The live demo is at <a href="https://demo.emsesp.org">demo.emsesp.org</a>. Choose a language on the sign-in page and sign in with any username and password. The values there are an example.</p>
+  <p>Installing is covered in the <Link to="/Getting-Started">getting started guide</Link>. Questions go to the <Link to="/Support">support page</Link>, and the community is on <a href="https://discord.gg/GP9DPSgeJq">Discord</a>.</p>
+</section>

@@ -1,7 +1,7 @@
 ---
 id: index
 title: EMS-ESP - ESP32 Firmware for EMS Heating Systems
-description: Open-source firmware for the Espressif ESP32 microcontroller that communicates with EMS (Energy Management System) based heating equipment from Bosch, Buderus, Nefit, Junkers, Worcester and more. Control your heating system with Home Assistant, MQTT, and Modbus.
+description: Open-sourcefirmware voor de Espressif ESP32 die praat met EMS-verwarming van Bosch, Buderus, Nefit, Junkers, Worcester en meer. Bedien de verwarming met Home Assistant, MQTT en Modbus.
 keywords:
   - EMS-ESP
   - ESP32 heating control
@@ -18,113 +18,113 @@ keywords:
 hide_table_of_contents: true
 hide_title: true
 sidebar_class_name: hidden
-image: /media/screenshot/main-screen.png
+pagination_prev: null
+pagination_next: null
+image: /media/screenshot/web_dashboard.png
 ---
 
+import Link from '@docusaurus/Link';
 import LatestReleases from '@site/src/components/LatestReleases';
 
-<div style={{display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '2rem', flexWrap: 'wrap'}}>
-
-<div style={{flex: '0 0 auto'}}>
-<img src="/media/logo/boiler.svg" alt="EMS-ESP Logo" width="200" />
+<div className="home-hero">
+  <div className="home-hero__copy">
+    <p className="home-kicker">Open-sourcefirmware voor de ESP32</p>
+    <h1 className="home-title">Eén scherm voor de hele verwarming.</h1>
+    <p>EMS-ESP is de firmware die met een Bosch EMS-verwarming praat en die helemaal in uw handen legt. Elke kring lezen, een streefwaarde wijzigen, de week plannen, en dezelfde waarden publiceren naar Home Assistant, MQTT en Modbus.</p>
+    <div className="home-actions">
+      <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probeer de live demo</Link>
+      <Link className="home-btn home-btn--quiet" to="/Getting-Started">Aan de slag</Link>
+    </div>
+    <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
+  </div>
+  <figure className="home-shot">
+    <img
+      src="/media/screenshot/web_dashboard.png"
+      alt="EMS-ESP Home met verwarmingskringen, warm water, afwezigheid en de ketel"
+      width="1280"
+      height="800"
+    />
+    <figcaption>Home. Verplaats een kaart, verberg er een, of open dezelfde waarde via het menu.</figcaption>
+  </figure>
 </div>
 
-<div style={{flex: '1 1 400px'}}>
+<section className="home-stages" aria-label="Van de bus naar het huis">
+  <div>
+    <span className="home-num">01</span>
+    <h2>Een gateway</h2>
+    <p>EMS, EMS+, EMS2 en Heatronic 3 en 4, op één ESP32. BBQKees Electronics levert de gateway die de bus met het board verbindt, klaar om te flashen.</p>
+  </div>
+  <div>
+    <span className="home-num">02</span>
+    <h2>De apparaten</h2>
+    <p>Meer dan 130 ketels, thermostaten, warmtepompen, mengmodules, zonnecollectoren en ventilatie-units. Elke entiteit heeft een naam en een waarde die u kunt lezen, en de meeste kunt u ook schrijven.</p>
+  </div>
+  <div>
+    <span className="home-num">03</span>
+    <h2>Het huis</h2>
+    <p>Home Assistant ontdekt ze vanzelf. MQTT, Modbus, Prometheus en de API brengen dezelfde waarden naar al het andere dat u draait.</p>
+  </div>
+</section>
 
-EMS-ESP is open-sourcefirmware voor de Espressif ESP32-microcontroller, waarmee communicatie mogelijk is met apparatuur die compatibel is met EMS (Energy Management System) van fabrikanten zoals Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc en iVT.
+<section className="home-split">
+  <div>
+    <h2>Elke entiteit die het apparaat prijsgeeft.</h2>
+    <p>Zoeken, als favoriet markeren, exporteren of hernoemen. Een Buderus-ketel en een Nefit-thermostaat staan in één lijst, elke waarde klaar om te lezen of te zetten.</p>
+  </div>
+  <figure className="home-shot">
+    <img
+      src="/media/screenshot/web_devices.png"
+      alt="EMS-ESP Apparaten, met een geselecteerde Buderus GB125 en zijn entiteiten"
+      width="1280"
+      height="800"
+    />
+    <figcaption>Apparaten. Product, versie en de entiteiten die u volgt.</figcaption>
+  </figure>
+</section>
 
-EMS-ESP heeft een klein extra circuit nodig om de verbinding te maken tussen de EMS-buslijn en de microcontroller. Dit circuit is verkrijgbaar als kant-en-klare module bij BBQKees Electronics.
+<section className="home-split home-split--flip">
+  <div>
+    <h2>Home Assistant kent de namen al.</h2>
+    <p>Zet discovery aan en de ketel, de thermostaat en de sensoren verschijnen als entiteiten voor uw dashboard. openHAB, Domoticz, IOBroker, Loxone en openWB gebruiken dezelfde MQTT-topics.</p>
+  </div>
+  <figure className="home-shot">
+    <div className="home-shot__frame">
+      <img
+        src="/media/screenshot/ha.png"
+        alt="Een Home Assistant-dashboard gevoed door EMS-ESP, met ketel, thermostaat en douche"
+        width="1033"
+        height="1097"
+      />
+    </div>
+    <figcaption>Home Assistant, gevoed door EMS-ESP.</figcaption>
+  </figure>
+</section>
 
-</div>
+<section className="home-block">
+  <h2>Wat u ermee kunt</h2>
+  <div className="home-index">
+    <div>
+      <strong>Het hele systeem zien.</strong> Buitentemperatuur, elke verwarmingskring, warm water, de warmtepomp, zon, ventilatie en de week vooruit. Schik de kaarten, of verberg wat u nooit bekijkt.
+    </div>
+    <div>
+      <strong>Wijzigen vanuit de browser.</strong> Kamertemperatuur, bedrijfstoestand, aanvoertemperatuur, een eenmalige lading, afwezigheid en vakantie.
+    </div>
+    <div>
+      <strong>Automatiseren op het apparaat.</strong> De scheduler start als een waarde verandert of als de klok het zegt. Alerts bewaken een drempel. Profiles schrijven een hele set instellingen in één keer. Spot price volgt de day-aheadmarkt.
+    </div>
+    <div>
+      <strong>Uitbreiden.</strong> Temperatuur- en analoge sensoren op de ESP32-pinnen staan naast de EMS-apparaten. Eigen entiteiten toevoegen, alles hernoemen, en aansturen vanuit de webinterface, de console of de API.
+    </div>
+    <div className="home-langs">
+      <strong>Veertien talen.</strong> Engels, Bulgaars, Tsjechisch, Duits, Frans, Hongaars, Italiaans, Nederlands, Noors, Pools, Slowaaks, Zweeds, Turks en Chinees.
+    </div>
+  </div>
+</section>
 
-</div>
-
-## 🚀 Belangrijkste kenmerken
-
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', margin: '2rem 0'}}>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🔌 Compatibiliteit met apparaten
-
-Compatibel met EMS, EMS+, EMS2, EMS Plus, Logamatic EMS, Junkers 2-draads en Heatronic 3 en 4.
-
-Ondersteunt meer dan 130 EMS-compatibele apparaten, waaronder thermostaten, ketels, warmtepompen, mengunits, zonnepanelen, connect-modules, ventilatie-units en schakelaars van merken als Buderus, Nefit, Sieger, Junkers, Bosch, Worcester, elm.leblanc en iVT.
-
-Sluit temperatuursensoren of andere analoge sensoren aan en beheer deze via EMS-ESP.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🌐 Gebruikersinterface
-
-Een veelzijdige webinterface voor het configureren en beheren van uw EMS-apparaten, met vertalingen in 10 talen.
-
-Een gebruiksvriendelijke console, toegankelijk via Serial/USB of Telnet voor geavanceerde bewerkingen en gedetailleerde monitoring.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### 🔧 Integraties
-
-Inbouwintegratie met populaire domoticasystemen zoals Home Assistant, Domoticz, IOBroker, Loxone, openHAB en openWB.
-
-Ondersteuning voor Modbus en Prometheus.
-
-MQTT en RESTful API’s voor diepere integraties met andere systemen.
-
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', background: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### ⚡ Geavanceerde functies
-
-Simulatie van thermostaten op afstand voor de apparaten RC100H, RC200 en FB10.
-
-Maak je eigen aangepaste EMS-entiteiten voor elk apparaat of elke sensor.
-
-Gebruik de krachtige planner om acties te automatiseren.
-
-Gebruik profielen, waarschuwingen en de spotprijs om verkooptransacties te bundelen, drempelwaarden in de gaten te houden en in te spelen op de dag-vooruit-elektriciteitsprijzen.
-
-</div>
-
-</div>
-
-<div style={{flex: '0 0 auto'}}>
-<img src="/media/screenshot/main-screen.png" alt="EMS-ESP Main Screen" width="700" />
-</div>
-
-## 📦 Firmwareversies
-
-[![version](https://img.shields.io/github/release/emsesp/EMS-ESP32.svg?label=Latest%20Release)](https://github.com/emsesp/EMS-ESP32/blob/main/CHANGELOG.md)
-[![release-date](https://img.shields.io/github/release-date/emsesp/EMS-ESP32.svg?label=Released)](https://github.com/emsesp/EMS-ESP32/commits/main)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=emsesp_EMS-ESP32&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=emsesp_EMS-ESP32)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/9441142f49424ef891e8f5251866ee6b)](https://www.codacy.com/gh/emsesp/EMS-ESP32/dashboard?utm_source=github.com&utm_medium=referral&utm_content=emsesp/EMS-ESP32&utm_campaign=Badge_Grade)
-[![downloads](https://img.shields.io/github/downloads/emsesp/EMS-ESP32/total.svg)](https://github.com/emsesp/EMS-ESP32/releases)
-[![chat](https://img.shields.io/discord/816637840644505620.svg?style=flat-square&color=blueviolet)](https://discord.gg/GP9DPSgeJq)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/emsesp/EMS-ESP32)
-
-[![donate](https://img.shields.io/badge/donate-PayPal-blue.svg)](https://www.paypal.com/paypalme/prderbyshire/2)
-
-<LatestReleases />
-
-## 📱 Live-demo
-
-Probeer de live demo eens uit op [demo.emsesp.org](https://demo.emsesp.org). (_Kies je taal op de aanmeldpagina en log in met een willekeurige gebruikersnaam en wachtwoord_)
-
-## 📦 Aan de slag
-
-Klaar om EMS-ESP te installeren? Bekijk dan onze [Get Started guide](Getting-Started).
-
-## 🆘 Hulp nodig?
-
-Heb je problemen of heb je hulp nodig? Bekijk dan onze [Support page](Support).
-
-## 💬 Word lid van onze community
-
-Kom in contact met andere gebruikers, vraag om hulp en deel je ervaringen.
-
-[![Discord Server](https://discordapp.com/api/guilds/816637840644505620/widget.png?style=banner2)](https://discord.gg/GP9DPSgeJq)
+<section className="home-block">
+  <h2>Firmware</h2>
+  <LatestReleases />
+  <h2>Live demo</h2>
+  <p>De live demo staat op <a href="https://demo.emsesp.org">demo.emsesp.org</a>. Kies een taal op de aanmeldpagina en meld u aan met een willekeurige gebruikersnaam en wachtwoord. De waarden daar zijn een voorbeeld.</p>
+  <p>Installeren staat in de <Link to="/Getting-Started">handleiding om te beginnen</Link>. Vragen gaan naar de <Link to="/Support">supportpagina</Link>, en de gemeenschap zit op <a href="https://discord.gg/GP9DPSgeJq">Discord</a>.</p>
+</section>

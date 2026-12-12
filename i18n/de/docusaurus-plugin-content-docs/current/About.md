@@ -2,28 +2,30 @@
 hide_table_of_contents: true
 id: About
 title: About EMS-ESP
-description: Learn about the EMS-ESP open-source project, its history, developers, and community
+description: EMS-ESP ist Open-Source-Firmware für den ESP32, die Bosch-EMS spricht. Wer sie begonnen hat, die Lizenz, und wie Sie uns erreichen.
 ---
 
 # Über EMS-ESP
 
-![EMS-ESP Logo](/media/logo/boiler_64.png)
+![EMS-ESP](/media/logo/boiler_64.png)
 
-**EMS-ESP** ist eine Open-Source-Firmware für [Espressif](https://www.espressif.com/en/products/socs) ESP32-basierte Chipsätze, die ursprünglich im Jahr 2018 von [@Proddy](https://github.com/proddy) entwickelt wurde und nun von der ems-esp-Entwicklergemeinschaft gepflegt wird.
+EMS-ESP ist Open-Source-Firmware für den [Espressif](https://www.espressif.com/en/products/socs) ESP32. Sie spricht Bosch-EMS und legt die Heizung auf einen Bildschirm: Kessel, Thermostat, Wärmepumpe und dieselben Werte, die Home Assistant, MQTT und Modbus schon nutzen.
+
+[@proddy](https://github.com/proddy) hat sie 2018 begonnen. Die EMS-ESP-Community pflegt sie jetzt.
 
 :::warning
-Wichtiger Haftungsausschluss
+Wichtiger Hinweis
 
-Dieser Code wurde auf der Grundlage von Informationen aus dem Internet und nach vielen Stunden Reverse Engineering der Kommunikation zwischen dem EMS-Bus und realen Geräten entwickelt. Er basiert nicht auf offiziellen Dokumentationen oder unterstützten Bibliotheken von Bosch/Buderus/Junkers/Nefit (und verbundenen Unternehmen), weshalb keinerlei Garantien hinsichtlich der Sicherheit Ihrer Geräte and/or, deren Einstellungen oder der Richtigkeit der bereitgestellten Informationen gegeben werden.
+Diese Firmware entstand aus Informationen im Internet und aus vielen Stunden Reverse Engineering des Verkehrs zwischen dem EMS-Bus und echten Geräten. Sie beruht nicht auf offizieller Dokumentation oder unterstützten Bibliotheken von Bosch, Buderus, Junkers, Nefit oder den verbundenen Unternehmen. Es gibt keine Garantie für die Sicherheit Ihrer Geräte, für ihre Einstellungen oder für die Richtigkeit der angezeigten Werte.
 :::
 
-## 📄 Lizenz
+## Lizenz
 
-Dieses Programm unterliegt der **GPL-3.0**.
+Dieses Programm steht unter der GPL-3.0.
 
-## 📧 Kontakt
+## Kontakt
 
-Bei Fragen und Feedback nutzen Sie bitte [GitHub](https://github.com/emsesp/EMS-ESP32) oder [Discord](https://discord.gg/GP9DPSgeJq). Verwenden Sie das untenstehende Formular ausschließlich für Anfragen zu Marketing, rechtlichen Angelegenheiten oder geschäftlichen Themen. Bitte schreiben Sie auf Englisch; hier eingereichte Support-Anfragen werden nicht beantwortet.
+Fragen und Rückmeldungen gehen an [GitHub](https://github.com/emsesp/EMS-ESP32) oder [Discord](https://discord.gg/GP9DPSgeJq). Das Formular unten ist für Marketing, Recht oder geschäftliche Anfragen. Schreiben Sie auf Englisch. Support-Fragen über das Formular werden nicht beantwortet.
 
 import ContactForm from '@site/src/components/ContactForm';
 

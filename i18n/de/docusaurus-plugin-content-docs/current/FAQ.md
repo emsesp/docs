@@ -35,7 +35,7 @@ Den besten Überblick über bekannte Telegramme bieten [Norberts1](https://githu
 
 Bei verschiedenen brands/devices verwendet Bosch manchmal unterschiedliche Bezeichnungen für denselben Wert – vielleicht wechseln die Entwickler oder sie möchten das Reverse Engineering erschweren!
 
-Wenn Sie nach einer Einstellung suchen, protokollieren Sie die Telegramme für das Gerät (alle protokollieren oder <Geräte-ID> beobachten) und ändern Sie die Einstellung am Thermostat auf einen anderen Wert für states/values. Suchen Sie anschließend im Protokoll nach diesen Werten. Wenn Sie nach einem Messwert suchen, protokollieren Sie das Gerät, zeigen Sie den Wert am Thermostat an und warten Sie auf Änderungen; notieren Sie sich die old/new-Werte und die Uhrzeit. Überprüfen Sie anschließend das Protokoll auf diesen Zeitstempel (oder 10 Sekunden / 1 Minute später) und den Wert in einem Telegramm. Am besten sollten Sie mehrere changes/values haben, um sicherzugehen.
+Wenn Sie nach einer Einstellung suchen, protokollieren Sie die Telegramme für das Gerät (alle protokollieren oder `Geräte-ID` beobachten) und ändern Sie die Einstellung am Thermostat auf einen anderen Wert für states/values. Suchen Sie anschließend im Protokoll nach diesen Werten. Wenn Sie nach einem Messwert suchen, protokollieren Sie das Gerät, zeigen Sie den Wert am Thermostat an und warten Sie auf Änderungen; notieren Sie sich die old/new-Werte und die Uhrzeit. Überprüfen Sie anschließend das Protokoll auf diesen Zeitstempel (oder 10 Sekunden / 1 Minute später) und den Wert in einem Telegramm. Am besten sollten Sie mehrere changes/values haben, um sicherzugehen.
 
 ## Kann EMS-ESP einen Thermostat simulieren?
 
