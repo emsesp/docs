@@ -20,7 +20,7 @@ hide_title: true
 sidebar_class_name: hidden
 pagination_prev: null
 pagination_next: null
-image: /media/screenshot/web_dashboard.png
+image: /media/screenshot/web_home.png
 ---
 
 import Link from '@docusaurus/Link';
@@ -39,10 +39,10 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
   <figure className="home-shot">
     <img
-      src="/media/screenshot/web_dashboard.png"
+      src="/media/screenshot/web_home.png"
       alt="EMS-ESP Home, showing heating circuit temperatures, hot water, away dates and the boiler"
-      width="1280"
-      height="800"
+      width="1024"
+      height="640"
     />
   </figure>
   <p className="home-cloud">Energy history · Weekly program · Fault codes · Home Assistant · Modbus · Scheduler · Alerts · Spot price · Signed firmware · Rollback · Recovery</p>
