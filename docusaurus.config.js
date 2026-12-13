@@ -33,7 +33,7 @@ const config = {
       tagName: 'meta',
       attributes: {
         name: 'author',
-        content: 'EMS-ESP Team',
+        content: 'EMS-ESP',
       },
     },
     {
@@ -424,7 +424,7 @@ const config = {
       },
       footer: {
         style: 'dark',
-        copyright: `Copyright © ${new Date().getFullYear()} EMS-ESP team`,
+        copyright: `Copyright © ${new Date().getFullYear()} EMS-ESP`,
       },
       prism: {
         theme: lightCodeTheme,

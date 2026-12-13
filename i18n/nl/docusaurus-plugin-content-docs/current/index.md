@@ -1,7 +1,7 @@
 ---
 id: index
 title: EMS-ESP - ESP32 Firmware for EMS Heating Systems
-description: Open-sourcefirmware voor de Espressif ESP32 die praat met EMS-verwarming van Bosch, Buderus, Nefit, Junkers, Worcester en meer. Bedien de verwarming met Home Assistant, MQTT en Modbus.
+description: Open-source firmware for the Espressif ESP32 microcontroller that communicates with EMS (Energy Management System) based heating equipment from Bosch, Buderus, Nefit, Junkers, Worcester and more. Control your heating system with Home Assistant, MQTT, and Modbus.
 keywords:
   - EMS-ESP
   - ESP32 heating control
@@ -24,107 +24,79 @@ image: /media/screenshot/web_dashboard.png
 ---
 
 import Link from '@docusaurus/Link';
-import LatestReleases from '@site/src/components/LatestReleases';
+import LatestReleases, { StablePill } from '@site/src/components/LatestReleases';
 
 <div className="home-hero">
-  <div className="home-hero__copy">
-    <p className="home-kicker">Open-sourcefirmware voor de ESP32</p>
-    <h1 className="home-title">Eén scherm voor de hele verwarming.</h1>
-    <p>EMS-ESP is de firmware die met een Bosch EMS-verwarming praat en die helemaal in uw handen legt. Elke kring lezen, een streefwaarde wijzigen, de week plannen, en dezelfde waarden publiceren naar Home Assistant, MQTT en Modbus.</p>
-    <div className="home-actions">
-      <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probeer de live demo</Link>
-      <Link className="home-btn home-btn--quiet" to="/Getting-Started">Aan de slag</Link>
-    </div>
-    <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
+  <StablePill label="Stable" />
+  <p className="home-kicker">Van de bus, naar de apparaten, naar binnen in huis.</p>
+  <h1 className="home-title">Eén scherm voor het <span>gehele</span> verwarmingssysteem.</h1>
+  <p className="home-lead">EMS-ESP communiceert met Bosch EMS. Lees elk circuit uit, wijzig een streefwaarde, bewaar de geschiedenis op de gateway en stuur dezelfde waarden door naar Home Assistant, Modbus en de API.</p>
+  <div className="home-actions">
+    <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probeer de live demo</Link>
+    <Link className="home-btn home-btn--quiet" to="/Getting-Started">Aan de slag</Link>
   </div>
+  <p className="home-facts">Open source · Meer dan 150 apparaten · 14 talen · Bosch EMS</p>
+  <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
   <figure className="home-shot">
     <img
       src="/media/screenshot/web_dashboard.png"
-      alt="EMS-ESP Home met verwarmingskringen, warm water, afwezigheid en de ketel"
+      alt="EMS-ESP Home, showing heating circuit temperatures, hot water, away dates and the boiler"
       width="1280"
       height="800"
     />
-    <figcaption>Home. Verplaats een kaart, verberg er een, of open dezelfde waarde via het menu.</figcaption>
   </figure>
+  <p className="home-cloud">Energieverbruikshistorie · Wekelijks programma · Foutcodes · Home Assistant · Modbus · Planner · Waarschuwingen · Spotprijs · Ondertekende firmware · Rollback · Herstel</p>
+  <p className="home-langs"><strong>Veertien talen.</strong> Engels, Bulgaars, Tsjechisch, Duits, Frans, Hongaars, Italiaans, Nederlands, Noors, Pools, Slowaaks, Zweeds, Turks en Chinees.</p>
 </div>
 
-<section className="home-stages" aria-label="Van de bus naar het huis">
+<section className="home-sums" aria-label="Features">
   <div>
-    <span className="home-num">01</span>
-    <h2>Een gateway</h2>
-    <p>EMS, EMS+, EMS2 en Heatronic 3 en 4, op één ESP32. BBQKees Electronics levert de gateway die de bus met het board verbindt, klaar om te flashen.</p>
+    <h2>Energieoverzicht</h2>
+    <p>Dag, maand en jaar. Een warmtepomp toont elektriciteit, warmte en de dagelijkse COP. Een gasketel toont de gasmeter of het berekende energieverbruik, en het CSV-bestand.</p>
   </div>
   <div>
-    <span className="home-num">02</span>
-    <h2>De apparaten</h2>
-    <p>Meer dan 130 ketels, thermostaten, warmtepompen, mengmodules, zonnecollectoren en ventilatie-units. Elke entiteit heeft een naam en een waarde die u kunt lezen, en de meeste kunt u ook schrijven.</p>
+    <h2>Wekelijks programma</h2>
+    <p>Bewerk het programma van een UI800, RC300/RC310 of BC400, en overschrijf of stop het vervolgens via de verwarmingscircuitkaart.</p>
   </div>
   <div>
-    <span className="home-num">03</span>
-    <h2>Het huis</h2>
-    <p>Home Assistant ontdekt ze vanzelf. MQTT, Modbus, Prometheus en de API brengen dezelfde waarden naar al het andere dat u draait.</p>
+    <h2>Foutcodes</h2>
+    <p>In begrijpelijke taal, met de oorzaak en de oplossing, uit pakketten waarvoor geen internet nodig is.</p>
   </div>
-</section>
-
-<section className="home-split">
   <div>
-    <h2>Elke entiteit die het apparaat prijsgeeft.</h2>
-    <p>Zoeken, als favoriet markeren, exporteren of hernoemen. Een Buderus-ketel en een Nefit-thermostaat staan in één lijst, elke waarde klaar om te lezen of te zetten.</p>
+    <h2>Home Assistant</h2>
+    <p>Discovery detecteert de ketel, de thermostaat en de sensoren, inclusief een melding wanneer de firmware kan worden bijgewerkt. Domoticz en openHAB gebruiken dezelfde MQTT-onderwerpen.</p>
   </div>
-  <figure className="home-shot">
-    <img
-      src="/media/screenshot/web_devices.png"
-      alt="EMS-ESP Apparaten, met een geselecteerde Buderus GB125 en zijn entiteiten"
-      width="1280"
-      height="800"
-    />
-    <figcaption>Apparaten. Product, versie en de entiteiten die u volgt.</figcaption>
-  </figure>
-</section>
-
-<section className="home-split home-split--flip">
   <div>
-    <h2>Home Assistant kent de namen al.</h2>
-    <p>Zet discovery aan en de ketel, de thermostaat en de sensoren verschijnen als entiteiten voor uw dashboard. openHAB, Domoticz, IOBroker, Loxone en openWB gebruiken dezelfde MQTT-topics.</p>
+    <h2>Modbus</h2>
+    <p>Registernummers die hetzelfde blijven, en de API.</p>
   </div>
-  <figure className="home-shot">
-    <div className="home-shot__frame">
-      <img
-        src="/media/screenshot/ha.png"
-        alt="Een Home Assistant-dashboard gevoed door EMS-ESP, met ketel, thermostaat en douche"
-        width="1033"
-        height="1097"
-      />
-    </div>
-    <figcaption>Home Assistant, gevoed door EMS-ESP.</figcaption>
-  </figure>
-</section>
-
-<section className="home-block">
-  <h2>Wat u ermee kunt</h2>
-  <div className="home-index">
-    <div>
-      <strong>Het hele systeem zien.</strong> Buitentemperatuur, elke verwarmingskring, warm water, de warmtepomp, zon, ventilatie en de week vooruit. Schik de kaarten, of verberg wat u nooit bekijkt.
-    </div>
-    <div>
-      <strong>Wijzigen vanuit de browser.</strong> Kamertemperatuur, bedrijfstoestand, aanvoertemperatuur, een eenmalige lading, afwezigheid en vakantie.
-    </div>
-    <div>
-      <strong>Automatiseren op het apparaat.</strong> De scheduler start als een waarde verandert of als de klok het zegt. Alerts bewaken een drempel. Profiles schrijven een hele set instellingen in één keer. Spot price volgt de day-aheadmarkt.
-    </div>
-    <div>
-      <strong>Uitbreiden.</strong> Temperatuur- en analoge sensoren op de ESP32-pinnen staan naast de EMS-apparaten. Eigen entiteiten toevoegen, alles hernoemen, en aansturen vanuit de webinterface, de console of de API.
-    </div>
-    <div className="home-langs">
-      <strong>Veertien talen.</strong> Engels, Bulgaars, Tsjechisch, Duits, Frans, Hongaars, Italiaans, Nederlands, Noors, Pools, Slowaaks, Zweeds, Turks en Chinees.
-    </div>
+  <div>
+    <h2>Planning</h2>
+    <p>Een actie volgens een schema.</p>
+  </div>
+  <div>
+    <h2>Waarschuwingen</h2>
+    <p>Via e-mail, MQTT of webhook.</p>
+  </div>
+  <div>
+    <h2>Spotprijs</h2>
+    <p>Van de day-ahead-markt.</p>
+  </div>
+  <div>
+    <h2>Ondertekende firmware</h2>
+    <p>Ondertekend en geïnstalleerd vanuit de browser.</p>
+  </div>
+  <div>
+    <h2>Terugzetten</h2>
+    <p>Als een update niet blijft staan.</p>
+  </div>
+  <div>
+    <h2>Herstel</h2>
+    <p>Een crashdump en herstel wanneer het apparaat niet opstart.</p>
   </div>
 </section>
 
 <section className="home-block">
   <h2>Firmware</h2>
   <LatestReleases />
-  <h2>Live demo</h2>
-  <p>De live demo staat op <a href="https://demo.emsesp.org">demo.emsesp.org</a>. Kies een taal op de aanmeldpagina en meld u aan met een willekeurige gebruikersnaam en wachtwoord. De waarden daar zijn een voorbeeld.</p>
-  <p>Installeren staat in de <Link to="/Getting-Started">handleiding om te beginnen</Link>. Vragen gaan naar de <Link to="/Support">supportpagina</Link>, en de gemeenschap zit op <a href="https://discord.gg/GP9DPSgeJq">Discord</a>.</p>
 </section>
