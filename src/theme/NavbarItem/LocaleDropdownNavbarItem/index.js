@@ -3,7 +3,6 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
 import {translate} from '@docusaurus/Translate';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
-import IconLanguage from '@theme/Icon/Language';
 
 export default function LocaleDropdownNavbarItem({
   mobile,
@@ -51,12 +50,7 @@ export default function LocaleDropdownNavbarItem({
     <DropdownNavbarItem
       {...props}
       mobile={mobile}
-      label={
-        <>
-          <IconLanguage className="iconLanguage" />
-          {dropdownLabel}
-        </>
-      }
+      label={dropdownLabel}
       items={items}
     />
   );
