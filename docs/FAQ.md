@@ -12,7 +12,7 @@ A factory reset erases all EMS-ESP settings. EMS-ESP then restarts in Access Poi
 
 - In the Web UI, as an admin: click **Factory Reset** on the **Settings > Version** page.
 - In the console, as an admin: type `call system format`.
-- With the GPIO button (enabled by default on all BBQKees boards), on boards with the [Recovery App](#recovery-app) installed: hold the button for about 10 seconds and release it. The gateway restarts into the Recovery App. Sign in there and click **Factory Reset**.
+- With the GPIO button (enabled by default on all BBQKees boards): hold the button for about 10 seconds. The LED flashes yellow for 5 seconds, then the settings are erased. On 3.9.x the button restarts into the [Recovery App](#recovery-app) instead, where you sign in and click **Factory Reset**.
 
 None of these work if factory reset is disabled in the EMS-ESP settings.
 
@@ -79,6 +79,19 @@ Protocol and timing are different things, you pick the tx-mode that works best.
 HT3 is the Junkers electronic and HT3 protocol is the same as EMS, only in first byte (sender) the highest bit is set. Each telegram we send starts with 0B in a Buderus system, but with 8B in Junkers. This makes the devices of the different brands incompatible. EMS-ESP checks the bus on start and select the right protocol automatically. Also Junkers uses different telegram numbers/orders. Bosch labeled modules uses the same telegram numbers as Buderus, but addressing like Junkers, so also incompatible. You can't connect Junkers or Buderus modules to a Bosch heating system.
 
 Tx-mode is the send timing: The client devices send by current modulation, the master by voltage modulation. This allows full duplex (Hardware mode), but depending on line impedance drawing current also influences the voltage. When sending, the master repeats every byte sent by the device to publish it to the other devices. With a Tx-mode of "EMS" we wait for the master byte before sending the next. The older Junkers seems to have a lower timeout so we need to start the next byte before the master echo is completed ("HT3"). "EMS+" is less critical and we can wait a bit longer than one byte to allow voltage to be stabilized after the sending.
+
+## My Buderus boiler stops with error EH258 or shows "--"
+
+A few Buderus boilers, for example the GB072 with an RC310, stop with error EH258 (the display shows "--") some days after EMS-ESP is connected. Restarting the boiler clears it, but it comes back. It seems to happen when EMS-ESP sends on the EMS bus. See [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/2658).
+
+The fix is to stop EMS-ESP from sending anything:
+
+- **From 3.10.0:** in Application Settings, set **Tx mode** to **Off**. This is saved, so it stays off after a restart or a firmware update.
+- **On older versions:** call the `system/txpause` command with `on`. This is lost when EMS-ESP restarts, also after a firmware update, so you have to send it again each time.
+
+Read-only mode isn't enough. It only stops writes: EMS-ESP still sends read requests to fetch values.
+
+With Tx off, EMS-ESP only listens. You see the values the boiler and thermostat broadcast by themselves, but you can't change any settings from EMS-ESP, and values that have to be asked for stay empty.
 
 ## Can you run multiple instances of EMS-ESP?
 
@@ -302,7 +315,7 @@ The Recovery App can only be installed from EMS-ESP, not from the Recovery App i
 The Recovery App starts:
 
 - when you click **Restart into Recovery App** on the **Settings > Version** page
-- when you hold the GPIO button for about 10 seconds, unless factory reset is disabled in the EMS-ESP settings
+- on 3.9.x only, when you hold the GPIO button for about 10 seconds, unless factory reset is disabled in the EMS-ESP settings. From 3.10.0 this does a factory reset straight away
 - automatically, when EMS-ESP crashes 5 times in a row after restarting
 - automatically, when a newly installed firmware crashes or restarts within its first 2 minutes and there is no previous firmware to go back to, see [Firmware rollback](#firmware-rollback)
 
