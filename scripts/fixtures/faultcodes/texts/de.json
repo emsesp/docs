@@ -1,0 +1,9 @@
+{
+  "lang": "de",
+  "classes": {
+    "1": {"title":"Störabschaltung","meaning":"Das Gerät hat abgeschaltet."}
+  },
+  "codes": {
+    "t-0001": {"title":"Keine Flamme","cause":"Gasventil zu","fix":"Ventil öffnen","machine":true}
+  }
+}
