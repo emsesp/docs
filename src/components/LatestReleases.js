@@ -53,15 +53,18 @@ export function useLatestReleases() {
   }
 }
 
-export function StablePill({ label = 'Stable' }) {
-  const { stableVersion, loaded } = useLatestReleases()
+export function StablePill({ label = 'Stable', devLabel = 'Dev' }) {
+  const { stableVersion, devVersion, loaded } = useLatestReleases()
+  const style = { opacity: loaded ? 1 : 0, transition: 'opacity 0.2s' }
   return (
-    <p
-      className="home-pill"
-      style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.2s' }}
-    >
-      {label} · {stableVersion}
-    </p>
+    <>
+      <p className="home-pill" style={style}>
+        {label} · {stableVersion}
+      </p>{' '}
+      <p className="home-pill" style={style}>
+        {devLabel} · {devVersion}
+      </p>
+    </>
   )
 }
 

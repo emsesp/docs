@@ -28,7 +28,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
 
 <div className="home-hero">
   <StablePill label="Stable" />
-  <p className="home-kicker">From the bus, to the devices, into the house.</p>
+  <p className="home-kicker">Open firmware for Bosch EMS heating.</p>
   <h1 className="home-title">One screen for the <span>whole</span> heating system.</h1>
   <p className="home-lead">EMS-ESP speaks Bosch EMS. Read every circuit, change a target, keep the history on the gateway, and publish the same values to Home Assistant, Modbus and the API.</p>
   <div className="home-actions">

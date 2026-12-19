@@ -28,8 +28,8 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
 
 <div className="home-hero">
   <StablePill label="Stable" />
-  <p className="home-kicker">Vom Bus über die Geräte bis ins Haus.</p>
-  <h1 className="home-title">Ein Bildschirm für die <span>gesamte</span> Heizungsanlage.</h1>
+  <p className="home-kicker">Offene Firmware für Bosch EMS-Heizungen.</p>
+  <h1 className="home-title">Ein Bildschirm für das <span>gesamte</span> Heizsystem.</h1>
   <p className="home-lead">EMS-ESP versteht Bosch EMS. Liest jeden Stromkreis aus, ändert einen Sollwert, speichert den Verlauf auf dem Gateway und übermittelt dieselben Werte an Home Assistant, Modbus und die API.</p>
   <div className="home-actions">
     <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probieren Sie die Live-Demo aus</Link>
@@ -40,7 +40,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   <figure className="home-shot">
     <img
       src="/media/screenshot/web_home.png"
-      alt="EMS-ESP Home mit Heizkreisen, Warmwasser, Abwesenheit und dem Kessel"
+      alt="EMS-ESP Home, showing heating circuit temperatures, hot water, away dates and the boiler"
       width="1024"
       height="640"
     />
@@ -92,7 +92,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   </div>
   <div>
     <h2>Wiederherstellung</h2>
-    <p>Ein Absturz-Dump und Wiederherstellung, wenn das Gerät nicht startet.</p>
+    <p>Ein Absturzbericht und Wiederherstellung, wenn das Gerät nicht startet.</p>
   </div>
 </section>
 
