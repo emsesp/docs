@@ -200,7 +200,7 @@ Vanaf **3.10.0** bevat het menu ‘Modules’ ook:
 - [**Alerts**](Alerts) — meldingen bij overschrijding van drempelwaarden (e-mail, MQTT, webhook; niet de hardware-alarmmodule)
 - [**Spot Price**](Spot-Price) — dag-vooruit-elektriciteitsprijzen waarbij een profiel uit de opgegeven scenario’s wordt toegepast (standaard uitgeschakeld)
 
-## Acties plannen
+## Acties plannen \{#scheduling-actions\}
 
 Gebruik de planner om op gezette tijden opdrachten uit te voeren. Een planning kan ook een [Profile](Profiles) uitvoeren in plaats van een opdracht (`"target": "profile"`). Enkele voorbeelden:
 

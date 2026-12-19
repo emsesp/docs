@@ -200,7 +200,7 @@ Ab **3.10.0** enthält das Menü „Module“ außerdem:
 - [**Alerts**](Alerts) — Schwellenwertbenachrichtigungen (E-Mail, MQTT, Webhook; nicht das Hardware-Alarmmodul)
 - [**Spot Price**](Spot-Price) — Day-Ahead-Strompreise unter Anwendung eines Profils aus bestellten Szenarien (standardmäßig deaktiviert)
 
-## Maßnahmen planen
+## Maßnahmen planen \{#scheduling-actions\}
 
 Verwenden Sie den Scheduler, um Befehle in bestimmten Intervallen auszuführen. Ein Zeitplan kann anstelle eines Befehls (`"target": "profile"`) auch ein [Profile](Profiles) ausführen. Hier einige Beispiele:
 

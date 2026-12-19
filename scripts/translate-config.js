@@ -123,6 +123,9 @@ module.exports = {
   //
   // Note: Links and inline code are handled separately
   preservePatterns: [
+    // explicit heading ids ("## Title \{#id\}"): keeps anchors the same in every language
+    /\\?\{#[^}\\]+\\?\}/g,
+
     // JavaScript/MDX import/export statements - NEVER TRANSLATE
     // Matches: import X from 'Y', export { X } from 'Y', etc.
     /^import\s+.*?from\s+['"][^'"]+['"];?\s*$/gm,

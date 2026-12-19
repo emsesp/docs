@@ -200,7 +200,7 @@ From **3.10.0** the Modules menu also has:
 - [**Alerts**](Alerts) — threshold notifications (email, MQTT, webhook; not the hardware Alert Module)
 - [**Spot Price**](Spot-Price) — day-ahead electricity prices that apply a Profile from ordered scenarios (off by default)
 
-## Scheduling Actions
+## Scheduling Actions \{#scheduling-actions\}
 
 Use the scheduler to call commands at specific intervals. A schedule can also run a [Profile](Profiles) instead of a Command (`"target": "profile"`). A few examples:
 
