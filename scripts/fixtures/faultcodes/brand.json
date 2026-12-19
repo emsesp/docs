@@ -1,0 +1,16 @@
+{
+  "brand": "testbrand",
+  "version": "2026-01-01",
+  "default": "en",
+  "source": "Made-up list for the tests",
+  "applies": {
+    "unbranded_with_boiler": true
+  },
+  "scopes": {
+    "series-a": {"name":"Series A","names":["A"],"source":"Made-up"}
+  },
+  "classes": {
+    "1": {"severity":"error"},
+    "2": {"severity":"warn"}
+  }
+}

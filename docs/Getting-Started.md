@@ -28,20 +28,20 @@ The ESP32 does not speak EMS on its own. A separate circuit reads and writes the
 
 ## The status LED
 
-The LED on the board shows what it is doing. You can turn it off in the settings.
+The LED on the board shows how EMS-ESP is doing. Boards with an RGB LED show the colours below. A plain LED lights up instead of showing a colour.
 
-### While it boots
+**Steady green.** All is well: the EMS bus and the network are both connected. If you switch on **Hide LED** in the settings, the LED stays off instead.
 
-**One blue flash.** The EMS bus is not connected yet. If it stays like this, check the EMS Tx mode and the cable.
+If something is not connected, the LED repeats a short set of flashes about once a second, even when **Hide LED** is on:
 
-**Two red flashes.** Wi-Fi or Ethernet is still connecting. EMS-ESP uses 2.4 GHz and WPA2 only.
+**One blue flash.** The EMS bus is not connected. Check the cable, the EMS Tx mode and the board profile.
 
-**Three flashes, red, red, blue.** The bus and the network are both still connecting. The board profile may be wrong.
+**Two red flashes.** Wi-Fi or Ethernet is not connected. EMS-ESP works with 2.4 GHz Wi-Fi and WPA2 only.
 
-### Once it is running
+**Two red flashes and one blue.** Neither the EMS bus nor the network is connected. This is normal for the first few seconds after a restart. If it keeps going, the board profile may be wrong.
 
-**Steady light.** The bus is connected and data is coming in.
+**Steady yellow.** The button is being pressed.
 
-**Slow pulse.** Wi-Fi or the bus is still connecting.
+**Fast yellow flashing.** The button was held down long enough for a factory reset. The LED flashes for 5 seconds, then the settings are erased.
 
-**Fast pulse.** The board is booting and configuring itself.
+You can also flash the LED yourself with the `system/led` command, for example `red:blink2`, to find a board or as a signal from an automation.

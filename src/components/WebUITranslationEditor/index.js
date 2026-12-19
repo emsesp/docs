@@ -15,6 +15,7 @@ import {
   serializeI18nFile,
 } from './parser'
 import { createZip } from './zip'
+import { downloadBlob } from '../download'
 import LanguageFlag from '../LanguageFlag'
 import FlagSelect from '../FlagSelect'
 // same look as the entity translation editor
@@ -426,12 +427,27 @@ export default function WebUITranslationEditor() {
             bom: f.bom,
             count: changes.size,
             fileHandle: f.fileHandle,
+            loaded: f.lines.map((l) => l.raw).join(f.eol),
           })
         }
       }
 
       const encode = (o) => new Blob([(o.bom ? '\uFEFF' : '') + o.text])
       if (canWrite) {
+        // a file may have changed on disk since it was opened (e.g. git pull); writing would undo that
+        const changedOnDisk = []
+        for (const o of outputs) {
+          if ((await readFileText(await o.fileHandle.getFile())).text !== o.loaded) {
+            changedOnDisk.push(o.lang)
+          }
+        }
+        if (
+          changedOnDisk.length &&
+          !window.confirm(`${changedOnDisk.join(', ')} changed on disk since you opened the folder. Saving overwrites those changes. Save anyway?`)
+        ) {
+          setStatus({ type: 'error', text: `Not saved: ${changedOnDisk.join(', ')} changed on disk. Reopen the folder to get the latest version.` })
+          return
+        }
         for (const o of outputs) {
           const w = await o.fileHandle.createWritable()
           await w.write(encode(o))
@@ -449,14 +465,7 @@ export default function WebUITranslationEditor() {
             data: enc.encode((o.bom ? '\uFEFF' : '') + o.text),
           })),
         )
-        const url = URL.createObjectURL(zip)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = 'i18n-translations.zip'
-        document.body.appendChild(a)
-        a.click()
-        a.remove()
-        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        downloadBlob(zip, 'i18n-translations.zip')
         setStatus({
           type: 'ok',
           text: `Downloaded i18n-translations.zip with ${outputs.length} changed file(s) (${outputs.map((o) => o.lang).join(', ')}). Unzip it over your i18n folder's parent folder.`,

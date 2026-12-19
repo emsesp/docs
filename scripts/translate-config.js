@@ -39,8 +39,8 @@ module.exports = {
   // ======================================
   // TECHNICAL TERMS TO PRESERVE
   // ======================================
-  // These terms will NOT be translated by the AI
-  // They will be passed through as-is
+  // shortcut: not used yet: only the removed OpenAI provider read this list. DeepL does not protect
+  // these terms; wire them into protectPatterns (or a DeepL glossary) if a translation mangles one.
   preserveTerms: [
     // Project names
     'EMS-ESP',
@@ -99,40 +99,8 @@ module.exports = {
   ],
 
   // ======================================
-  // TRANSLATION HINTS
-  // ======================================
-  // Additional instructions for the AI translator
-  // These are used with OpenAI provider only
-  translationInstructions: {
-    de: `
-      - Keep all product names and brand names in English
-      - Preserve technical abbreviations (MQTT, GPIO, etc.)
-      - Use "du" form (informal) for user-facing instructions
-      - Technical documentation should be precise and formal
-    `,
-    nl: `
-      - Keep all product names and brand names in English
-      - Preserve technical abbreviations (MQTT, GPIO, etc.)
-      - Use "je" form (informal) for user-facing instructions
-      - Technical documentation should be clear and accessible
-    `,
-  },
-
-  // ======================================
   // CONTENT PRESERVATION RULES
   // ======================================
-
-  // The following are AUTOMATICALLY protected by the script
-  // You don't need to configure these - they just work!
-  preserveMarkdown: {
-    codeBlocks: true, // ```code blocks``` stay as-is ✅
-    inlineCode: true, // `inline code` stays as-is ✅
-    urls: true, // [text](url) - url stays as-is (link text CAN be translated) ✅
-    fileNames: true, // File names like Configuring.md stay as-is ✅
-    frontmatter: true, // YAML frontmatter stays as-is ✅
-    htmlTags: true, // <tag>, <div class="x">, <img src="..." /> stay as-is ✅
-    htmlComments: true, // <!-- comment --> stays as-is ✅
-  },
 
   // Examples of what gets protected:
   // - <div class="highlight">text</div>  → tag stays, "text" gets translated
@@ -155,6 +123,9 @@ module.exports = {
   //
   // Note: Links and inline code are handled separately
   preservePatterns: [
+    // explicit heading ids ("## Title \{#id\}"): keeps anchors the same in every language
+    /\\?\{#[^}\\]+\\?\}/g,
+
     // JavaScript/MDX import/export statements - NEVER TRANSLATE
     // Matches: import X from 'Y', export { X } from 'Y', etc.
     /^import\s+.*?from\s+['"][^'"]+['"];?\s*$/gm,
@@ -210,8 +181,6 @@ module.exports = {
   // DeepL specific settings
   deepl: {
     formality: 'default', // 'default', 'more', or 'less'
-    preserveFormatting: true,
-    splitSentences: 'nonewlines', // 'on', 'off', 'nonewlines'
   },
 
   // ======================================
@@ -220,7 +189,4 @@ module.exports = {
 
   // Delay between API calls (milliseconds)
   delayBetweenCalls: 500, // 500ms = 0.5 seconds
-
-  // Delay between files (milliseconds)
-  delayBetweenFiles: 1000, // 1 second
 }

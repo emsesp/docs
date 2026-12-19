@@ -71,7 +71,7 @@ _Custom board Settings:_
 
 - **Rx GPIO**. This is the GPIO pin the Rx signal is assigned to. By default this is GPIO 23 but it can be almost any free pin. Connect this GPIO pin to the RX port on the EMS interface board.
 - **Tx GPIO**. This is the GPIO pin the Tx signal is assigned to. By default this is GPIO 5 but it can be almost any free pin. Connect this GPIO pin to the TX port on the EMS interface board.
-- **Button GPIO**. This is the GPIO pin the button is assigned to. It's a pull-up. The button is used for different functions. A single-click does nothing, a double-click will do a WiFi reset and reconnect to the AP, a long-press for 10 seconds and release will perform a factory reset and a very long press for at least 20 seconds without a release will reboot the EMS-ESP to the initial boot partition.
+- **Button GPIO**. This is the GPIO pin the button is assigned to. It's a pull-up. The button is used for different functions. A single click does nothing. A double click clears the WiFi settings so EMS-ESP falls back to its Access Point. Holding it for 3 seconds and releasing restarts EMS-ESP. Holding it for 9.5 seconds does a factory reset: the LED flashes yellow for 5 seconds, then all settings are erased and EMS-ESP restarts. Restart and factory reset do nothing if factory reset is disabled in the settings.
 - **Temperature GPIO**. This is the pin where any external temperature sensors are attached. The Dallas chips DS1822, DS18S20, DS18B20, DS1825 are supported including their parasite varieties and can also be daisy-chained onto a single line, up to 100 sensors.
 - **LED GPIO**. This is the pin for the LED, defaulted to the onboard LED on the ESP dev board.
 - **Eth PHY Type**. This is type of Ethernet chip used.
@@ -200,7 +200,7 @@ From **3.10.0** the Modules menu also has:
 - [**Alerts**](Alerts) — threshold notifications (email, MQTT, webhook; not the hardware Alert Module)
 - [**Spot Price**](Spot-Price) — day-ahead electricity prices that apply a Profile from ordered scenarios (off by default)
 
-## Scheduling Actions
+## Scheduling Actions \{#scheduling-actions\}
 
 Use the scheduler to call commands at specific intervals. A schedule can also run a [Profile](Profiles) instead of a Command (`"target": "profile"`). A few examples:
 

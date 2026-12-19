@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "notice": "Made-up notice.",
+  "classes": {
+    "1": {"title":"Lockout","meaning":"The appliance stopped."},
+    "2": {"title":"Warning","meaning":"It still runs."}
+  },
+  "codes": {
+    "t-0001": {"title":"No flame","cause":"Gas valve closed\nIgnition fault","fix":"Open the valve"},
+    "t-0002": {"title":"Sensor","cause":"Cable loose","fix":"Check the cable"}
+  }
+}

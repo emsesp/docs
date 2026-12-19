@@ -15,7 +15,7 @@ Nun können Sie die Einstellungen weiter konfigurieren. Falls Sie noch nicht mit
 Wenn Warnmeldungen angezeigt werden, dass keine Verbindung zum EMS-Bus hergestellt werden konnte, oder wenn Tx- oder Rx-Fehler auftreten, befolgen Sie bitte die Anleitung unter [troubleshooting](Troubleshooting).
 
 :::note
-Wenn im Protokoll „Rx incomplete telegrams“ angezeigt wird, geraten Sie nicht in Panik. Es kann vorkommen, dass einige Telegramme übersehen werden, was in der Regel auf Störsignale auf der Leitung zurückzuführen ist.
+Wenn im Protokoll „Rx incomplete telegrams“ gemeldet wird, geraten Sie nicht in Panik. Es kann vorkommen, dass einige Telegramme verloren gehen, was in der Regel auf Störsignale auf der Leitung zurückzuführen ist.
 :::
 
 Im folgenden Abschnitt werden einige der wichtigsten Einstellungen beschrieben, die über die Web-Benutzeroberfläche im Bereich „Einstellungen“ angepasst werden können. Die meisten sind selbsterklärend, daher werden hier nur die wichtigsten beschrieben.
@@ -25,7 +25,7 @@ Im folgenden Abschnitt werden einige der wichtigsten Einstellungen beschrieben, 
 ### Dienstleistungen
 
 - **Telnet-Konsole aktivieren**. Diese Option ist standardmäßig aktiviert und ermöglicht es Benutzern, eine Verbindung zum ungesicherten Telnet-Server auf Port 23 herzustellen.
-- **Modbus aktivieren**. Diese Option ist standardmäßig deaktiviert und ermöglicht es Benutzern, eine Verbindung zum Modbus-TCP-Server (Standardport 502) herzustellen. Aufgrund von Speicherbeschränkungen ist diese Funktion nur auf Platinen mit zusätzlichem PSRAM verfügbar.
+- **Modbus aktivieren**. Diese Option ist standardmäßig deaktiviert und ermöglicht es Benutzern, eine Verbindung zum Modbus-TCP-Server herzustellen (Standardport 502). Aufgrund von Speicherbeschränkungen ist diese Funktion nur auf Platinen mit zusätzlichem PSRAM verfügbar.
 - **Syslog aktivieren**:
   - **IP** ist die IP-Adresse eines Syslog-Servers zur Erfassung von Remote-Protokollen. Lassen Sie das Feld leer, wenn Sie Syslog nicht verwenden. Hinweis: EMS-ESP verwendet das Standardprotokoll [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Stellen Sie daher sicher, dass Ihr Syslog-Server für die Verarbeitung dieser Nachrichten konfiguriert ist und nicht beispielsweise für RFC3164 (BSD Syslog).
   - **Port**, falls eine andere Portnummer verwendet wird. Der Standardwert ist 514. Es wird UDP (nicht TCP) verwendet.
@@ -35,14 +35,14 @@ Im folgenden Abschnitt werden einige der wichtigsten Einstellungen beschrieben, 
 ### Sensoren
 
 - **Analoge Sensoren aktivieren**. Dadurch kann jeder GPIO-Pin Signale erfassen, egal ob es sich um einen digitalen I/O, einen Impulszähler oder einen ADC zur Messung von mV handelt. Es stehen außerdem noch viele weitere Optionen zur Verfügung. Beachten Sie, dass `Factor` ein Teiler ist.
-- **1-Wire-Parasitenstrom aktivieren**. Wählen Sie diese Option, wenn Sie (Dallas-)Temperatursensoren mit Parasitenstrom verwenden.
+- **1-Wire-Parasitstrom aktivieren**. Wählen Sie diese Option, wenn Sie (Dallas-)Temperatursensoren mit Parasitstrom verwenden.
 
 ### Formatierungsoptionen
 
-- **Sprache**. Hiermit wird die Sprache festgelegt, die für die Namen der EMS-Geräteentitäten verwendet wird, wie sie in der WebUI unter „Geräte“ und im Dashboard angezeigt werden, sowie für die MQTT-Erkennung. Die Standardeinstellung ist Englisch. Wenn Sie Home Assistant verwenden und die Sprache wechseln, müssen Sie möglicherweise die bisherigen EMS-ESP-MQTT-Einträge (unter „Einstellungen“ -> „Geräte & Dienste“ -> „MQTT“ in HA) entfernen und EMS-ESP sicherheitshalber neu starten.
-- **Dashboard zum booleschen Format**. So werden boolesche Werte in der WebUI und in MQTT-Nutzdaten dargestellt.
+- **Sprache**. Hiermit wird die Sprache festgelegt, die für die Namen der EMS-Geräteentitäten verwendet wird, wie sie in der WebUI unter „Geräte“ und im Dashboard angezeigt werden, sowie für die MQTT-Erkennung. Die Standardeinstellung ist Englisch. Wenn Sie Home Assistant verwenden und die Sprache wechseln, müssen Sie möglicherweise die bisherigen EMS-ESP-MQTT-Einträge (unter „Einstellungen“ -> „Geräte & Dienste“ -> „MQTT“ in HA) entfernen und EMS-ESP zur Sicherheit neu starten.
+- **Dashboard zum booleschen Format**. So werden boolesche Werte in der WebUI und in den MQTT-Nutzdaten dargestellt.
 - **Boolesches Format API/MQTT**. So werden boolesche Werte in den MQTT-Nutzdaten und in der JSON-Ausgabe der API dargestellt.
-- **Enum-Format API/MQTT**. So werden Listenwerte in den MQTT-Nutzdaten und im API-JSON dargestellt – entweder anhand ihres Werts oder anhand ihrer Indexposition innerhalb der Liste. Bei Verwendung von Home Assistant werden die Werte jedoch nicht angezeigt, sondern für einige Entitäten Ganzzahlwerte, z. B. wird anstelle von `off, hot, cold` `0, 1, 2` angezeigt.
+- **Enum-Format API/MQTT**. So werden Listenwerte in den MQTT-Nutzdaten und im API-JSON dargestellt – entweder anhand ihres Werts oder anhand ihrer Indexposition innerhalb der Liste. Bei Verwendung von Home Assistant werden die Werte jedoch nicht angezeigt, sondern für einige Entitäten Ganzzahlen, z. B. wird anstelle von `off, hot, cold` `0, 1, 2` angezeigt.
 - **Temperaturwerte in Fahrenheit umrechnen**. Für unsere Freunde in den USA.
 - **EMS-Telegramme im Hexadezimalformat protokollieren** schreibt die Telegramme überall im Rohformat als Hexadezimalwerte.
 
@@ -71,7 +71,7 @@ _Benutzerdefinierte Board-Einstellungen:_
 
 - **Rx GPIO**. Dies ist der GPIO-Pin, dem das Rx-Signal zugewiesen ist. Standardmäßig ist dies GPIO 23, es kann jedoch fast jeder freie Pin sein. Verbinden Sie diesen GPIO-Pin mit dem RX-Anschluss auf der EMS-Schnittstellenplatine.
 - **Tx GPIO**. Dies ist der GPIO-Pin, dem das Tx-Signal zugewiesen ist. Standardmäßig ist dies GPIO 5, es kann jedoch fast jeder freie Pin sein. Verbinden Sie diesen GPIO-Pin mit dem TX-Anschluss auf der EMS-Schnittstellenplatine.
-- **GPIO-Pin der Taste**. Dies ist der GPIO-Pin, dem die Taste zugewiesen ist. Es handelt sich um einen Pull-up-Pin. Die Taste wird für verschiedene Funktionen verwendet. Ein einmaliges Drücken hat keine Auswirkung, ein doppeltes Drücken führt zu einem WLAN-Reset und einer erneuten Verbindung zum AP, ein 10 Sekunden langes Drücken und Loslassen führt zu einem Werksreset und ein sehr langes Drücken von mindestens 20 Sekunden ohne Loslassen führt zu einem Neustart des EMS-ESP auf die anfängliche Boot-Partition.
+- **Taste GPIO**. Dies ist der GPIO-Pin, dem die Taste zugewiesen ist. Es handelt sich um einen Pull-up-Pin. Die Taste wird für verschiedene Funktionen verwendet. Ein einfacher Klick hat keine Auswirkung. Ein Doppelklick löscht die WLAN-Einstellungen, sodass EMS-ESP auf seinen Access Point zurückfällt. Ein 3-sekündiges Gedrückthalten und anschließendes Loslassen führt zu einem Neustart von EMS-ESP. Ein 9,5-sekündiges Gedrückthalten führt zu einem Werksreset: Die LED blinkt 5 Sekunden lang gelb, dann werden alle Einstellungen gelöscht und EMS-ESP startet neu. Der Neustart und der Werksreset haben keine Wirkung, wenn der Werksreset in den Einstellungen deaktiviert ist.
 - **Temperatur-GPIO**. An diesem Pin werden externe Temperatursensoren angeschlossen. Die Dallas-Chips DS1822, DS18S20, DS18B20 und DS1825 werden einschließlich ihrer Parasit-Varianten unterstützt und können zudem in einer Daisy-Chain-Konfiguration an einer einzigen Leitung mit bis zu 100 Sensoren angeschlossen werden.
 - **LED GPIO**. Dies ist der Pin für die LED; standardmäßig ist die integrierte LED auf dem ESP-Entwicklungsboard ausgewählt.
 - **Eth-PHY-Typ**. Dies ist der Typ des verwendeten Ethernet-Chips.
@@ -86,10 +86,10 @@ Auf ESP32-Entwicklungsboards gibt es oft auch Pins mit der Bezeichnung „RX“ 
   - `HT3` für Heatronics3, das vor allem von Junkers verwendet wird.
   - `Hardware` nutzt die interne Hardware des ESP, um das Telegramm zu versenden. Telegramme werden sofort versendet. Dies ist die schnellste und effizienteste Methode, funktioniert jedoch nur auf bestimmten Systemen.
   - `Auto` überprüft die empfangenen Bus-Telegramme, um den optimalen Zeitpunkt für `EMS`, `EMS+` oder `HT3` zu ermitteln.
-- **EMS-Bus-ID**. Das EMS-ESP kann mehrere Geräte simulieren. Behalten Sie die Standardeinstellung `Gateway 2 (0x49)` bei, es sei denn, Sie verwenden mehr als eine EMS-gateways/interface-Karte oder es treten Konflikte mit anderen EMS-Geräten auf. Beachten Sie bitte, dass der Service-Schlüssel (0x0B), der bis zur EMS-ESP-Version 3.8.1 als Standard verwendet wird, auch von zertifizierten service/maintenance-Technikern bei der Wartung Ihrer Heizungsanlagen verwendet wird und zu Konflikten führen könnte. Stellen Sie sicher, dass Sie das EMS-ESP vor jeglichen Wartungsarbeiten ausschalten oder die EMS-Bus-ID ändern, bevor die Techniker eintreffen; andernfalls können diese keine Verbindung herstellen und Ihr Heizungssystem nicht warten.
-- **Schalten Sie den schreibgeschützten Modus ein**. Dadurch werden alle ausgehenden Tx-Schreibbefehle an den EMS-Bus deaktiviert, wodurch der EMS-ESP im Wesentlichen in den Abhörmodus versetzt wird. Tx wird jedoch benötigt, um EMS-Geräte zu erkennen (da es einen Versionsbefehl sendet). Wenn Sie den EMS-ESP explizit in einen Lese-only/sniffer-Modus versetzen möchten, verwenden Sie `set tx_mode 0` über die Konsole.
+- **EMS-Bus-ID**. Das EMS-ESP kann mehrere Geräte simulieren. Behalten Sie die Standardeinstellung `Gateway 2 (0x49)` bei, es sei denn, Sie verwenden mehr als eine EMS-gateways/interface-Karte oder es treten Konflikte mit anderen EMS-Geräten auf. Beachten Sie unbedingt, dass der Service-Schlüssel (0x0B), der bis zur EMS-ESP-Version 3.8.1 als Standard verwendet wird, auch von zertifizierten service/maintenance-Technikern bei der Wartung Ihrer Heizungsanlagen verwendet wird und zu Konflikten führen könnte. Stellen Sie sicher, dass Sie das EMS-ESP vor jeglichen Wartungsarbeiten ausschalten oder die EMS-Bus-ID ändern, bevor die Techniker eintreffen; andernfalls können diese keine Verbindung herstellen und Ihr Heizungssystem nicht warten.
+- **Schalten Sie den schreibgeschützten Modus ein**. Dadurch werden alle ausgehenden Tx-Schreibbefehle an den EMS-Bus deaktiviert, wodurch der EMS-ESP im Wesentlichen in den Abhörmodus versetzt wird. Tx wird jedoch benötigt, um EMS-Geräte zu erkennen (da dabei ein Versionsbefehl gesendet wird). Wenn Sie den EMS-ESP explizit in einen Lese-only/sniffer-Modus versetzen möchten, verwenden Sie `set tx_mode 0` über die Konsole.
 - **LED ausblenden**. Schaltet die LED im normalen Betriebsmodus aus. Die LED leuchtet weiterhin beim Hochfahren oder bei Verbindungsproblemen.
-- **CPU-Taktfrequenz herabsetzen**. Setzt die Taktfrequenz des ESP auf 160 MHz herab, wodurch Strom und Wärme eingespart werden und die Lebensdauer des Chips verlängert wird – allerdings auf Kosten der Leistung und der Reaktionszeit. Ein Neustart von EMS-ESP ist erforderlich.
+- **CPU-Taktfrequenz herabsetzen**. Senkt die Taktfrequenz des ESP auf 160 MHz, wodurch Strom und Wärme eingespart werden und die Lebensdauer des Chips verlängert wird – allerdings auf Kosten der Leistung und der Reaktionszeit. Ein Neustart von EMS-ESP ist erforderlich.
 
 ### Sonderfunktionen
 
@@ -97,7 +97,7 @@ Auf ESP32-Entwicklungsboards gibt es oft auch Pins mit der Bezeichnung „RX“ 
 - **Den Heizkessel bei ausgeschalteter Zwangsheizung starten**.
 - **Fernbedienung bei fehlender Raumtemperatur deaktivieren**. Dies ist eine Sicherheitsfunktion, die verhindert, dass der Heizkessel anspringt, wenn der simulierte Raumtemperatursensor fehlt oder nicht funktioniert.
 - **Dusch-Timer aktivieren**. Aktivieren Sie diese Option, um die Laufzeit des Warmwassers zu messen; daraufhin wird eine MQTT-Nachricht mit der Dauer gesendet. Der Timer startet erst nach einer Mindestlaufzeit von 2 Minuten.
-- **Duschwarnung aktivieren**. Diese Funktion ist noch in der Testphase und funktioniert möglicherweise nicht bei allen Heizkesseln. Nach 7 Minuten (einstellbar) laufendem Warmwasser wird eine Warnung ausgegeben, indem 10 Sekunden lang (ebenfalls einstellbar) kaltes Wasser fließt. Der Heizkessel wechselt für diesen Vorgang in den Testmodus – bitte mit Vorsicht verwenden!
+- **Duschwarnung aktivieren**. Diese Funktion ist noch im Versuchsstadium und funktioniert möglicherweise nicht bei allen Warmwasserbereitern. Nach 7 Minuten (einstellbar) laufendem Warmwasser wird eine Warnung ausgegeben, indem 10 Sekunden lang (ebenfalls einstellbar) kaltes Wasser abgegeben wird. Der Warmwasserbereiter wechselt für diesen Vorgang in den Testmodus – bitte mit Vorsicht verwenden!
 
 ## Netzwerkeinrichtung
 
@@ -105,9 +105,9 @@ Auf der Seite „Netzwerk“ können Sie EMS-ESP mit Ihrem Heimnetzwerk verbinde
 
 ### CORS (Cross-Origin Resource Sharing)
 
-Wenn CORS aktiviert ist, werden jeder Webanfrage neue HTTP-Header hinzugefügt, damit die Web-API `fetch`- und `XMLHttpRequest`-Anfragen über verschiedene Domänen hinweg stellen kann. Dadurch wird die Pre-Flight-Prüfung deaktiviert, die standardmäßig der Same-Origin-Richtlinie folgt. Weitere Informationen finden Sie unter [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Es gibt außerdem ein Browser-Add-on namens „CORS unblock“, das auf die gleiche Weise funktioniert.
+Wenn CORS aktiviert ist, werden jeder Webanfrage neue HTTP-Header hinzugefügt, damit die Web-API `fetch`- und `XMLHttpRequest`-Anfragen domänenübergreifend stellen kann. Dadurch wird die Pre-Flight-Prüfung deaktiviert, die standardmäßig der Same-Origin-Policy folgt. Weitere Informationen finden Sie unter [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Es gibt außerdem ein Browser-Add-on namens „CORS unblock“, das auf dieselbe Weise funktioniert.
 
-Aktivieren Sie diese Funktion, wenn Sie in VPNs arbeiten oder wenn andere Server (wie z. B. Grafana) auf anderen Domänen laufen, die Aufrufe an die EMS-ESP-API senden.
+Aktivieren Sie diese Funktion, wenn Sie in VPNs arbeiten oder wenn andere Server (wie Grafana) auf anderen Domänen laufen, die Aufrufe an die EMS-ESP-API senden.
 
 ## MQTT-Einrichtung
 
@@ -115,30 +115,30 @@ Aktivieren Sie diese Funktion, wenn Sie in VPNs arbeiten oder wenn andere Server
 - **Port**. Die Standardwerte sind 1883 und 8883 für SSL.
 - **TLS aktivieren** verschlüsselt die Verbindung zum Broker. **Überprüfen Sie den Broker anhand** eines CA-Zertifikats oder des SHA-1-Fingerabdrucks des Broker-Zertifikats, damit EMS-ESP nur eine Verbindung zu Ihrem Broker herstellt. Siehe [Securing your gateway](Securing.md#mqtt).
 - **Basis**. Allen Betreffzeilen wird das Präfix `Base` vorangestellt, daher ist dies wichtig. Achten Sie darauf, dass dieses Präfix eindeutig ist, wenn Sie mehr als einen EMS-ESP mit demselben Broker verwenden.
-- **Client-ID**. Diese wird intern verwendet, um EMS-ESP beim Broker zu identifizieren, und ist optional. Hinweis: MQTT-Themen erhalten als Suffix den Hostnamen (Standard: `ems-esp`) und nicht die Client-ID. Verwenden Sie diese Option, wenn Sie mehrere Geräte haben.
+- **Client-ID**. Diese wird intern verwendet, um EMS-ESP beim Broker zu identifizieren, und ist optional. Beachten Sie, dass MQTT-Themen mit dem Hostnamen (Standard: `ems-esp`) und nicht mit der Client-ID ergänzt werden. Verwenden Sie diese Option, wenn Sie mehrere Geräte haben.
 - **Benutzername** und **Passwort** sind optional, werden jedoch aus Sicherheitsgründen empfohlen. Standardmäßig erfordert der Mosquitto-MQTT-Broker ein username/password; achten Sie daher darauf, wenn Sie hier das Home Assistant-Add-on verwenden.
 - **„Clean Session“ aktivieren**. Erzeugt bei Aktivierung eine nicht persistente Sitzung. Die Standardeinstellung und empfohlene Einstellung ist „deaktiviert“, damit diese Option bei der Nutzung von Hausautomationssystemen deaktiviert bleibt.
-- **QoS**. Quality of Service, 0, 1 oder 2. 0 ist die Standardeinstellung und eignet sich für die meisten Anwendungsfälle. Bei einem Wert von 1 wird garantiert, dass die Nachricht gesendet wurde, was jedoch etwas mehr Netzwerkverkehr und Overhead verursacht.
-- **Stellen Sie das „Retain Flag“ immer ein**. Aktivieren Sie diese Option, wenn Sie alle Nachrichten auf dem MQTT-Broker speichern möchten. Standardmäßig ist diese Option deaktiviert.
+- **QoS**. Quality of Service, 0, 1 oder 2. 0 ist die Standardeinstellung und eignet sich für die meisten Szenarien. Der Wert 1 garantiert, dass die Nachricht gesendet wurde, verursacht jedoch etwas mehr Netzwerkverkehr und Overhead.
+- **Stellen Sie das „Retain Flag“ immer ein**. Aktivieren Sie diese Option, wenn Sie alle Nachrichten auf dem MQTT-Broker dauerhaft speichern möchten. Standardmäßig ist diese Option deaktiviert.
 - **Formatierung**. Die Option `Nested` fasst alle Gerätedaten mithilfe eingebetteter JSON-Objekte wie `dhw` in `boiler_data`, `hc1` in `thermostat_data` usw. zu einem einzigen MQTT-Thema zusammen. `As individual topics` teilt diese Daten ohne Gruppierung in separate MQTT-Themen auf, sodass die MQTT-Themen zu `boiler_data` und `boiler_data_dhw`, `thermostat_data` und `thermostat_data_hc1` usw. werden. Das Gleiche gilt für die Analog- und Temperatursensoren. Die Standardeinstellung ist „verschachtelt“.
-- **Befehlsausgabe in einem „response“-Topic veröffentlichen**. Dabei wird die Ausgabe eines API-Befehls entnommen und das Ergebnis in einem Topic namens `response` veröffentlicht.
+- **Befehlsausgabe in einem „response“-Thema veröffentlichen**. Dabei wird die Ausgabe eines API-Befehls in ein Thema namens `response` veröffentlicht.
 - **Einzelwert-Themen bei Änderung veröffentlichen**. Diese Option veröffentlicht das Thema und die Nutzdaten für jeden Vorgang sofort und ist nur verfügbar, wenn MQTT Discovery deaktiviert ist.
-- **MQTT Discovery aktivieren**: Aktiviert die Integration über MQTT Discovery, die von Home Assistant vollständig und von Domoticz teilweise unterstützt wird.
+- **MQTT Discovery aktivieren**: Hiermit wird die Integration über MQTT Discovery aktiviert, die von Home Assistant vollständig und von Domoticz teilweise unterstützt wird.
   - **Erkennungstyp**. Wählen Sie zwischen „Home Assistant“ und zwei Protokollen für „Domoticz“. `Domoticz (latest)` verwendet Zahlen, Schalter, Auswahlfelder und andere moderne Typen, während `Domoticz` für alles lediglich Sensoren verwendet und zudem alle Vorlagenbedingungen entfernt.
-  - **Format der Entitäts-ID**: Es gibt 3 Optionen. Die erste Option `single instance, long names` verwendet das ältere `< v3.5`-Format. Die Standard- und empfohlene Einstellung für alle Neuinstallationen ist die zweite Option namens `Single instance, short name`, die den EMS-ESP-Geräte-Entity-Namen verwendet, der feststeht und auf der Seite `Settings->Customization` eingesehen werden kann. Die letzte Option muss verwendet werden, wenn mehr als eine Version der EMS-ESP-Firmware ausgeführt wird, da sie jede Version eindeutig macht, indem allen MQTT-Themen der Basisname vorangestellt wird.
-  - **Zahlenformat für Eingaben**: (nur HA) Wählen Sie den Modus „Auswahlfeld“ oder „Schieberegler“. Schieberegler werden nur für Zahlenwerte mit einem Bereich unter 100 verwendet.
-- **Sendeintervalle**. Dieser Abschnitt gilt pro Gerät und legt fest, wie oft eine MQTT-Nachricht gesendet wird. Bei der Einstellung 0 sendet EMS-ESP Daten automatisch, sobald eine merkliche Änderung auftritt, was innerhalb weniger Sekunden der Fall sein kann.
+  - **Format der Entitäts-ID**: Es gibt 3 Optionen. Die erste Option `single instance, long names` verwendet das ältere `< v3.5`-Format. Die Standard- und empfohlene Einstellung für alle Neuinstallationen ist die zweite Option namens `Single instance, short name`, die den EMS-ESP-Gerätenamen verwendet, der fest vorgegeben ist und auf der Seite `Settings->Customization` eingesehen werden kann. Die letzte Option muss verwendet werden, wenn mehr als eine Version der EMS-ESP-Firmware ausgeführt wird, da sie jede Version eindeutig macht, indem allen MQTT-Themen der Basisname als Präfix vorangestellt wird.
+  - **Zahlenformat für die Eingabe**: (nur HA) Wählen Sie den Modus „Auswahlfeld“ oder „Schieberegler“. Schieberegler werden nur für Zahlenwerte mit einem Bereich unter 100 verwendet.
+- **Übertragungsintervalle**. Dieser Abschnitt gilt pro Gerät und legt fest, wie oft eine MQTT-Nachricht gesendet wird. Bei der Einstellung 0 sendet EMS-ESP Daten automatisch, sobald eine merkliche Änderung auftritt, was innerhalb weniger Sekunden der Fall sein kann.
 
 ## NTP-Einrichtung
 
-- Der Standard-**NTP-Server** ist `time.google.com`. Dieser kann auf einen lokalen NTP-Server oder einen bestimmten Server, wie beispielsweise `pool.ntp.org`, geändert werden.
+- Der Standard-**NTP-Server** lautet `time.google.com`. Dieser kann auf einen lokalen NTP-Server oder einen bestimmten Server, wie beispielsweise `pool.ntp.org`, geändert werden.
 - Die Standard-**Zeitzone** lautet „Europe/Amsterdam“. Diese kann auf eine beliebige der [IANA Time Zone Database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)-Zeitzonen geändert werden.
 
 ## Benutzer und Rollen verwalten
 
 Auf der Seite „Benutzer“ können Sie zusätzliche Benutzer für die WebUI und die Telnet-Konsole anlegen. Bei einer Neuinstallation ist lediglich der Benutzer `admin` mit dem Passwort `admin` vorhanden. Ab 3.10.0 muss dieses werkseitig voreingestellte Passwort geändert werden, bevor die WebUI genutzt werden kann. Admin-Benutzer können Einstellungen ändern, Gastbenutzer können Werte nur anzeigen.
 
-Integrationen wie Home Assistant, Node-RED oder Skripte, die den `/api` aufrufen, verwenden anstelle eines Benutzers einen API-Schlüssel. Erstellen Sie einen solchen unter **Einstellungen > Sicherheit > API-Schlüssel**: Ein „Lese“-Schlüssel kann Werte auslesen, ein „Lese- und Schreib“-Schlüssel kann darüber hinaus Werte und Einstellungen ändern. Siehe [Securing your gateway](Securing#passwörter-und-konten).
+Integrationen wie Home Assistant, Node-RED oder Skripte, die den `/api` aufrufen, verwenden anstelle eines Benutzers einen API-Schlüssel. Erstellen Sie diesen unter **Einstellungen > Sicherheit > API-Schlüssel**: Ein „Lese“-Schlüssel kann Werte auslesen, ein „Lese- und Schreib“-Schlüssel kann zusätzlich Werte und Einstellungen ändern. Siehe [Securing your gateway](Securing#passwörter-und-konten).
 
 ![Web](/media/screenshot/web_users.png)
 
@@ -153,7 +153,7 @@ Um analoge Sensoren hinzuzufügen, klicken Sie auf `Add` und wählen Sie zwische
 :::warning
 Achten Sie bei der Auswahl eines GPIO-Pins darauf, dass es nicht zu Konflikten mit anderen bereits verwendeten GPIO-Pins kommt (Sie können das Board-Profil „CUSTOM“ auswählen, um Ihre aktuelle Konfiguration anzuzeigen).
 
-    Das EMS-ESP ist an den Niederspannungsbus Ihrer Heizungsanlage angeschlossen. Jede Überspannung kann die EMS-ESP-Platine und möglicherweise auch Ihre Heizgeräte beschädigen. Schließen Sie externe Geräte niemals direkt an die EMS-ESP-Platine an.
+    Das EMS-ESP ist an den Niederspannungsbus Ihrer Heizung angeschlossen. Jede Überspannung kann die EMS-ESP-Platine und möglicherweise auch Ihre Heizgeräte beschädigen. Schließen Sie externe Geräte niemals direkt an die EMS-ESP-Platine an.
 
     ESP32-Entwicklungsboards unterscheiden sich hinsichtlich ihrer verfügbaren Pin-Konfiguration. In der Regel können die Pins 1, 6–11, 12, 14, 15, 20, 24, 28–31 und 40+ nicht verwendet werden. Siehe dazu diese Links [here](https://diyprojects.io/esp32-how-to-use-gpio-digital-io-arduino-code/#.YFpVEq9KhjG) und [here](https://nodemcu.readthedocs.io/en/dev-esp32/modules/gpio/).
 
@@ -167,14 +167,14 @@ Die folgenden GPIOs werden empfohlen:
 - DAC-Ausgang: `25, 26`
 - PWM-Ausgang: `13, 19, 21, 22, 25, 26, 27, 33, 37, 38`
 
-Einschränkungen:
+Grenzwerte:
 
 - ADC: max. Eingangsspannung 3,3 V, wird in Millivolt angezeigt
 - 8-Bit-DAC, Wertebereich 0..255 bei 0 V–3,3 V Ausgang, Konfiguration als `Digital out` an GPIO 25 oder 26 (ESP32), 17, 18 (ESP32S2), nicht verfügbar für ESP32S3, ESP32C3
 - PWM 0–2: maximale Frequenz 5000 Hz, Auflösung 13 Bit. Jeder Kanal kann nur für einen GPIO verwendet werden.
-- „Pulse“ ist ein digitaler Ausgang für einen einzelnen Impuls mit einstellbarer Dauer. Bei der Einstellung auf `on` per Befehl wechselt der Sensor nach Beendigung des Impulses in den Zustand `off`.
+- „Pulse“ ist ein digitaler Ausgang für einen einzelnen Impuls mit einstellbarer Dauer. Bei Einstellung auf `on` per Befehl wechselt der Sensor nach Beendigung des Impulses in den Zustand `off`.
 - Counter/timer/rate-Trigger: `high->low edge with 15 ms debounce. Only for low pulse rates < 30Hz.`
-- Zähler 0–2, Frequenz 0–2: Hochgeschwindigkeitseingänge für Signale von 1 Hz bis 100 kHz, keine Entprellung, bei verrauschten Signalen RC-Filter verwenden. Interruptgesteuert, jeder Kanal kann nur für einen GPIO verwendet werden.
+- Zähler 0–2, Frequenz 0–2: Hochgeschwindigkeits-Eingänge für Signale von 1 Hz bis 100 kHz, keine Entprellung; bei verrauschten Signalen RC-Filter verwenden. Interruptgesteuert; jeder Kanal kann nur für einen GPIO verwendet werden.
 
 Die Zählerstände werden in reboot/update gespeichert und stündlich an nvs übertragen. Bei Systemabstürzen oder Stromausfällen kann der Wert danach niedriger sein.
 
@@ -184,7 +184,7 @@ Ein häufiger Anwendungsfall ist die Steuerung eines Relais zum Ein- und Ausscha
 
 Erstellen Sie einen analogen Sensor vom Typ „Digitalausgang“.
 
-Die professionelle Vorgehensweise besteht darin, eine separate Relaisplatine mit Optokopplung und einer Rückflussdiode zu verwenden. Die Relaisplatine wird dann über ein separates Netzteil mit Strom versorgt, und das Relais wird wie oben beschrieben an den digitalen Ausgang des EMS-ESP angeschlossen. Die Relaisplatine wird anschließend an das Gerät angeschlossen, das Sie steuern möchten. Auf diese Weise ist das Gerät vollständig vom EMS-ESP isoliert, und die Relaisplatine kann die höheren Spannungen und Ströme bewältigen.
+Die professionelle Vorgehensweise besteht darin, eine separate Relaisplatine mit Optokopplung und einer Flyback-Diode zu verwenden. Die Relaisplatine wird dann über ein separates Netzteil mit Strom versorgt, und das Relais wird, wie oben beschrieben, an den digitalen Ausgang des EMS-ESP angeschlossen. Die Relaisplatine wird anschließend an das Gerät angeschlossen, das Sie steuern möchten. Auf diese Weise ist das Gerät vollständig vom EMS-ESP isoliert, und die Relaisplatine kann die höheren Spannungen und Ströme bewältigen.
 
 ## Entitäten anpassen
 
@@ -198,24 +198,24 @@ Ab **3.10.0** enthält das Menü „Module“ außerdem:
 
 - [**Profiles**](Profiles) — benannte Mehrfachschreibvorgänge (Web-UI, API, MQTT, Scheduler)
 - [**Alerts**](Alerts) — Schwellenwertbenachrichtigungen (E-Mail, MQTT, Webhook; nicht das Hardware-Alarmmodul)
-- [**Spot Price**](Spot-Price) — Day-Ahead-Strompreise, bei denen ein Profil aus den angeforderten Szenarien angewendet wird (standardmäßig deaktiviert)
+- [**Spot Price**](Spot-Price) — Day-Ahead-Strompreise unter Anwendung eines Profils aus bestellten Szenarien (standardmäßig deaktiviert)
 
 ## Maßnahmen planen \{#scheduling-actions\}
 
 Verwenden Sie den Scheduler, um Befehle in bestimmten Intervallen auszuführen. Ein Zeitplan kann anstelle eines Befehls (`"target": "profile"`) auch ein [Profile](Profiles) ausführen. Hier einige Beispiele:
 
 - Stellen Sie die Warmwassertemperatur morgens und abends auf einen höheren Wert ein.
-- Führen Sie jede Woche einen Systemneustart durch (auch wenn das eigentlich nicht nötig sein sollte!), indem Sie im Feld „Befehl“ `system/restart` eingeben.
+- Führen Sie jede Woche einen regelmäßigen Systemneustart durch (auch wenn das eigentlich nicht nötig sein sollte!), indem Sie `system/restart` in das Befehlsfeld eingeben.
 - Sende eine Nachricht an das Protokoll und an MQTT mithilfe des Befehls `system/message`
-- in Kombination mit einer benutzerdefinierten „ram“-Entität verwenden, um Daten über eine andere API wie `{"url":"http://server.tld/path/file", "key":"nameofkey"}` abzurufen, und dies als Bedingung im Scheduler nutzen
+- Verwendung in Kombination mit einer benutzerdefinierten „ram“-Entität, um Daten über eine andere API wie `{"url":"http://server.tld/path/file", "key":"nameofkey"}` abzurufen und diese als Bedingung im Scheduler zu verwenden
 - Daten über einen RESTful-HTTP-POST-Befehl an eine externe API senden, zum Beispiel `{"url":"http://192.168.0.100/cm?cmnd=power"} == {"power":"off"}`
-- Wird verwendet, um ein Home Assistant-Skript oder einen Dienst aufzurufen, wenn eine Bedingung ausgelöst wird, z. B. `{ "url":"http://<ha ip>/api/services/script/my_script", "header":{"authorization":"Bearer <ha key>", "Content-Type":"application/json"} }`
+- Dient dazu, ein Home Assistant-Skript oder einen Dienst aufzurufen, wenn eine Bedingung ausgelöst wird, z. B. `{ "url":"http://<ha ip>/api/services/script/my_script", "header":{"authorization":"Bearer <ha key>", "Content-Type":"application/json"} }`
 
 :::warning[Verwendung von HTTPS in Scheduler-Befehlen]
-HTTPS wird nur bei den ESP32- und ESP32-S3-Varianten mit PSRAM unterstützt, wenn `url` für die Kommunikation mit einem externen Endpunkt verwendet wird. In diesem Fall wird von HTTPS auf HTTP zurückgegriffen, was möglicherweise zu einer Fehlermeldung führt.
+HTTPS wird nur bei den ESP32- und ESP32-S3-Varianten mit PSRAM unterstützt, wenn `url` für die Kommunikation mit einem externen Endpunkt verwendet wird. In diesem Fall wird auf HTTP zurückgegriffen, was möglicherweise zu einer Fehlermeldung führt.
 :::
 
-Beim Erstellen eines Scheduler-Eintrags ist das `name` optional, es ist jedoch sinnvoll, einen Namen zu vergeben. So können Sie den Eintrag über einen Befehl (enable/disable) steuern und den Status im MQTT-Thema `scheduler_data` einsehen.
+Beim Anlegen eines Scheduler-Eintrags ist das `name` optional, es ist jedoch sinnvoll, einen Namen zu vergeben. So können Sie den Eintrag über einen Befehl (enable/disable) steuern und den Status im MQTT-Thema `scheduler_data` abrufen.
 
 ![Web](/media/screenshot/web_scheduler.png)
 
@@ -237,7 +237,7 @@ Beachten Sie bitte die folgenden Regeln:
   Der Befehl „schedule“ wird für `3 < 2` und `3 + 2` nicht ausgeführt.
 - Leerzeichen sind nicht erforderlich, machen die Formel aber übersichtlicher
 - Auf EMS-ESP-Werte wird über `<device>/<entity>` oder `<device>/<entity>/value` zugegriffen. Das `<entity>` kann zusätzliche Präfixe wie `<hc2>` enthalten.
-- Bei der Auswertung von booleschen Werten und Aufzählungswerten werden die vom Benutzer festgelegten Einstellungen für das Boolesche Format (`0/1`, `off/on`, `OFF/ON` oder `false/true`) und das Enum-Format (value/index) verwendet. Überprüfen Sie den richtigen Wert, bevor Sie einen Zeitplan festlegen, indem Sie die API direkt abfragen. Gehen Sie beispielsweise zu `http://ems-esp.local/api/thermostat`, um zu sehen, ob der Aufbau „mittel“ ist, und erstellen Sie dann die Regel mit `thermostat/building == medium`.
+- Bei der Auswertung von booleschen Werten und Aufzählungswerten werden die vom Benutzer festgelegten Einstellungen für das boolesche Format (`0/1`, `off/on`, `OFF/ON` oder `false/true`) und das Enum-Format (value/index) verwendet. Überprüfen Sie den richtigen Wert, bevor Sie einen Zeitplan festlegen, indem Sie die API direkt abfragen. Gehen Sie beispielsweise zu `http://ems-esp.local/api/thermostat`, um zu sehen, ob der Aufbau „mittel“ ist, und erstellen Sie dann die Regel mit `thermostat/building == medium`.
 - Zeichenfolgen, die Sonderzeichen enthalten, müssen in Anführungszeichen gesetzt werden, z. B. `boiler/pumpmode == "delta-P2"`, um einen Berechnungsfehler bei „delta minus P2“ zu vermeiden.
 - Alle Zeichenfolgen werden in Kleinbuchstaben umgewandelt (vor v3.7.2)
 - Befehle, auf die ein Trennzeichen folgt (`/`), müssen in Klammern gesetzt werden, z. B. `(boiler/seltemp)/2`
@@ -300,7 +300,7 @@ Wert: `{"url":"http://<tasmota IP>/cm?cmnd=Power", "key":"POWER"}`
 Wert: `{"url":"http://<tasmota IP>/cm?cmnd=power", "key":"power"} == off`
 oder `{"url":"http://<tasmota IP>/cm?cmnd=power"} == {"power":"off"}`
 
-#### Einstellen des Energiezustands eines Tasmota-Steckers (GET)
+#### Den Energiezustand eines Tasmota-Steckers festlegen (GET)
 
 Befehl: `{"url":"http://<tasmota IP>/cm?cmnd=power%20on"}`
 
