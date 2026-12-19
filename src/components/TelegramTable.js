@@ -13,8 +13,8 @@ export default function TelegramTable({ csvFile, title }) {
   useEffect(() => {
     // Load both CSV data and metadata
     Promise.all([
-      fetch(`/data/${csvFile}`).then(res => res.text()),
-      fetch('/data/telegram_metadata.json').then(res => res.json())
+      fetch(`/data/${csvFile}`).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status} for ${r.url}`)))),
+      fetch('/data/telegram_metadata.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status} for ${r.url}`))))
     ])
       .then(([csvData, metadataJson]) => {
         const rows = csvData.trim().split('\n');

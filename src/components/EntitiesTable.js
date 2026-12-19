@@ -12,7 +12,7 @@ export default function EntitiesTable() {
 
   useEffect(() => {
     fetch('/data/dump_entities.csv')
-      .then(response => response.text())
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status} for ${r.url}`))))
       .then(data => {
         const rows = data.trim().split('\n');
         

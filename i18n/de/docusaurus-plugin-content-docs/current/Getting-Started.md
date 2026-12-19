@@ -1,25 +1,25 @@
 ---
 title: Getting Started
 id: Getting-Started
-sidebar_label: Erste Schritte
+sidebar_label: Getting Started
 sidebar_position: 1
-description: Was Sie für EMS-ESP brauchen. Ein ESP32, ein Gateway am EMS-Bus, und was die Status-LED sagt.
+description: What you need to run EMS-ESP. An ESP32, a gateway on the EMS bus, and what the status LED is telling you.
 hide_table_of_contents: true
 ---
 
 # Erste Schritte
 
-EMS-ESP läuft auf einem ESP32, mit einem Gateway, das das Board mit dem Heizungsbus verbindet. Das brauchen Sie, bevor Sie flashen.
+EMS-ESP läuft auf einem ESP32 mit einem Gateway, das die Platine mit dem Heizungsbus verbindet. Das benötigen Sie, bevor Sie das Firmware-Flash durchführen.
 
-## Das Board
+## Der Vorstand
 
-Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 und C6 werden unterstützt. Binaries gibt es für den ESP32 mit 4 MB, 16 MB und 16 MB mit PSRAM, und für den ESP32-S3 mit 16 MB und PSRAM. Andere Boards bauen Sie aus dem Quellcode mit PlatformIO.
+Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). Unterstützt werden ESP32, S2, S3, C3 und C6. Es werden Binärdateien für den ESP32 mit 4 MB, 16 MB und 16 MB mit PSRAM sowie für den ESP32-S3 mit 16 MB und PSRAM bereitgestellt. Andere Boards werden mit PlatformIO aus dem Quellcode kompiliert.
 
-Bereits getestete Boards stehen in [diesem Beitrag](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
+Bereits getestete Platinen sind unter [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156) aufgeführt.
 
-## Das Gateway
+## Das Tor
 
-Der ESP32 spricht EMS nicht von allein. Eine eigene Schaltung liest und schreibt den Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) verkauft dieses Gateway, fertig zum Flashen.
+Der ESP32 unterstützt EMS von sich aus nicht. Ein separater Schaltkreis übernimmt das Lesen und Schreiben auf dem Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) vertreibt dieses Gateway, das sofort zum Flashen bereit ist.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
   <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
@@ -28,20 +28,20 @@ Der ESP32 spricht EMS nicht von allein. Eine eigene Schaltung liest und schreibt
 
 ## Die Status-LED
 
-Die LED auf dem Board zeigt, was es gerade tut. In den Einstellungen können Sie sie abschalten.
+Die LED auf der Platine zeigt den Betriebszustand von EMS-ESP an. Platinen mit einer RGB-LED zeigen die unten aufgeführten Farben an. Eine einfache LED leuchtet, anstatt eine Farbe anzuzeigen.
 
-### Beim Start
+**Dauerhaft grün.** Alles in Ordnung: Der EMS-Bus und das Netzwerk sind beide verbunden. Wenn Sie in den Einstellungen die Option **„LED ausblenden“** aktivieren, bleibt die LED stattdessen ausgeschaltet.
 
-**Ein blaues Blinken.** Der EMS-Bus ist noch nicht verbunden. Bleibt es so, prüfen Sie den EMS-Tx-Modus und das Kabel.
+Wenn kein Gerät angeschlossen ist, blinkt die LED etwa einmal pro Sekunde kurz auf, auch wenn die Option **„LED ausblenden“** aktiviert ist:
 
-**Zwei rote Blinksignale.** WLAN oder Ethernet verbindet sich noch. EMS-ESP nutzt nur 2,4 GHz und WPA2.
+**Ein blauer Lichtblitz.** Der EMS-Bus ist nicht angeschlossen. Überprüfen Sie das Kabel, den EMS-Tx-Modus und das Board-Profil.
 
-**Drei Blinksignale, rot, rot, blau.** Bus und Netzwerk verbinden sich beide noch. Das Board-Profil kann falsch sein.
+**Zwei rote Blinksignale.** Es besteht keine WLAN- oder Ethernet-Verbindung. EMS-ESP funktioniert ausschließlich mit 2,4-GHz-WLAN und WPA2.
 
-### Im Betrieb
+**Zwei rote und ein blaues Blinken.** Weder der EMS-Bus noch das Netzwerk sind verbunden. Dies ist in den ersten Sekunden nach einem Neustart normal. Sollte dieser Zustand anhalten, ist möglicherweise das Board-Profil fehlerhaft.
 
-**Dauerlicht.** Der Bus ist verbunden und Daten kommen an.
+**Dauerhaft gelb.** Die Taste wird gedrückt.
 
-**Langsames Pulsieren.** WLAN oder der Bus verbindet sich noch.
+**Schnelles gelbes Blinken.** Die Taste wurde lange genug gedrückt, um ein Zurücksetzen auf die Werkseinstellungen durchzuführen. Die LED blinkt 5 Sekunden lang, dann werden die Einstellungen gelöscht.
 
-**Schnelles Pulsieren.** Das Board startet und konfiguriert sich.
+Sie können die LED auch selbst mit dem Befehl `system/led` blinken lassen, zum Beispiel `red:blink2`, um eine Platine zu finden oder als Signal aus einer Automatisierung.

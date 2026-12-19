@@ -1,25 +1,25 @@
 ---
 title: Getting Started
 id: Getting-Started
-sidebar_label: Aan de slag
+sidebar_label: Getting Started
 sidebar_position: 1
-description: Wat u nodig hebt voor EMS-ESP. Een ESP32, een gateway op de EMS-bus, en wat de status-LED zegt.
+description: What you need to run EMS-ESP. An ESP32, a gateway on the EMS bus, and what the status LED is telling you.
 hide_table_of_contents: true
 ---
 
 # Aan de slag
 
-EMS-ESP draait op een ESP32, met een gateway die het board met de verwarmingsbus verbindt. Dit hebt u nodig voordat u flasht.
+EMS-ESP draait op een ESP32, met een gateway die het bord met de verwarmingsbus verbindt. Dit heb je nodig voordat je het programma kunt flashen.
 
-## Het board
+## Het bestuur
 
-De firmware draait op een ESP32 van [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 en C6 worden ondersteund. Binaries zijn er voor de ESP32 met 4 MB, 16 MB en 16 MB met PSRAM, en voor de ESP32-S3 met 16 MB en PSRAM. Andere boards bouwt u vanuit de broncode met PlatformIO.
+De firmware draait op een ESP32 van [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 en C6 worden ondersteund. Er zijn binaire bestanden beschikbaar voor de ESP32 met 4 MB, 16 MB en 16 MB met PSRAM, en voor de ESP32-S3 met 16 MB en PSRAM. Andere boards worden vanuit de broncode gebouwd met PlatformIO.
 
-Boards die al getest zijn, staan in [deze discussie](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
+De reeds geteste printplaten staan vermeld in [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
 
-## De gateway
+## De toegangspoort
 
-De ESP32 spreekt EMS niet vanzelf. Een apart circuit leest en schrijft de bus. [BBQKees Electronics](https://bbqkees-electronics.nl) verkoopt die gateway, klaar om te flashen.
+De ESP32 ondersteunt EMS op zichzelf niet. Een apart circuit leest en schrijft naar de bus. [BBQKees Electronics](https://bbqkees-electronics.nl) verkoopt die gateway, klaar om te worden geflashed.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
   <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
@@ -28,20 +28,20 @@ De ESP32 spreekt EMS niet vanzelf. Een apart circuit leest en schrijft de bus. [
 
 ## De status-LED
 
-De LED op het board laat zien wat het doet. U kunt hem uitzetten in de instellingen.
+Het lampje op het bord geeft aan hoe het met EMS-ESP gaat. Borden met een RGB-lampje geven de onderstaande kleuren weer. Een gewoon lampje brandt in plaats van een kleur weer te geven.
 
-### Tijdens het opstarten
+**Constant groen.** Alles is in orde: zowel de EMS-bus als het netwerk zijn aangesloten. Als je in de instellingen **LED verbergen** inschakelt, blijft het lampje uit.
 
-**Eén blauwe flits.** De EMS-bus is nog niet verbonden. Blijft dat zo, controleer dan de EMS Tx-modus en de kabel.
+Als er iets niet is aangesloten, knippert het LED-lampje ongeveer één keer per seconde kort achter elkaar, zelfs als **LED verbergen** is ingeschakeld:
 
-**Twee rode flitsen.** Wifi of ethernet maakt nog verbinding. EMS-ESP gebruikt alleen 2,4 GHz en WPA2.
+**Eén blauwe flits.** De EMS-bus is niet aangesloten. Controleer de kabel, de EMS Tx-modus en het bordprofiel.
 
-**Drie flitsen, rood, rood, blauw.** Bus en netwerk maken allebei nog verbinding. Het boardprofiel kan verkeerd staan.
+**Twee rode knipperlichten.** Er is geen verbinding via wifi of ethernet. EMS-ESP werkt uitsluitend met 2,4 GHz wifi en WPA2.
 
-### Als het draait
+**Twee rode knipperlichten en één blauw.** Noch de EMS-bus, noch het netwerk is aangesloten. Dit is normaal gedurende de eerste paar seconden na een herstart. Als dit blijft aanhouden, is het profiel van de kaart mogelijk onjuist.
 
-**Vast licht.** De bus is verbonden en er komen gegevens binnen.
+**Constant geel.** De knop wordt ingedrukt.
 
-**Langzame puls.** Wifi of de bus maakt nog verbinding.
+**Snel geel knipperen.** De knop is lang genoeg ingedrukt gehouden om een fabrieksreset uit te voeren. Het lampje knippert 5 seconden, waarna de instellingen worden gewist.
 
-**Snelle puls.** Het board start op en configureert zich.
+Je kunt de LED ook zelf laten knipperen met het commando `system/led`, bijvoorbeeld `red:blink2`, om een printplaat te vinden of als signaal vanuit een automatiseringssysteem.

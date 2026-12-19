@@ -10,7 +10,7 @@ export default function TelegramsTable() {
 
   useEffect(() => {
     fetch('/data/dump_telegrams.csv')
-      .then(response => response.text())
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status} for ${r.url}`))))
       .then(data => {
         const rows = data.trim().split('\n');
         const headers = rows[0].split(',');

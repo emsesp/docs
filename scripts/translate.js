@@ -4,13 +4,12 @@
  * Automated Translation Script for Docusaurus Documentation
  * 
  * Translates English markdown files to German (de) and Dutch (nl)
- * using DeepL API or OpenAI GPT API.
+ * using the DeepL API.
  * 
  * Usage:
  *   node scripts/translate.js [options]
  * 
  * Options:
- *   --provider <deepl|openai>  Translation provider (default: deepl)
  *   --file <path>              Translate a specific file
  *   --locale <de|nl>           Translate to specific locale only
  *   --dry-run                  Preview without writing files
@@ -20,6 +19,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 const { existsSync } = require('fs');
+const { deepl, deeplLang } = require('./deepl');
 
 // Load configuration
 const userConfig = require('./translate-config.js');
@@ -31,20 +31,14 @@ const CONFIG = {
   localeNames: userConfig.localeNames,
   skipFiles: userConfig.skipFiles,
   skipDirectories: userConfig.skipDirectories || [],
-  preserveTerms: userConfig.preserveTerms,
-  translationInstructions: userConfig.translationInstructions || {},
-  preserveMarkdown: userConfig.preserveMarkdown || {},
   preservePatterns: userConfig.preservePatterns || [],
   deepl: userConfig.deepl || {},
-  openai: userConfig.openai || {},
   delayBetweenCalls: userConfig.delayBetweenCalls || 500,
-  delayBetweenFiles: userConfig.delayBetweenFiles || 1000,
 };
 
 // Parse command line arguments
 const args = process.argv.slice(2);
 const options = {
-  provider: 'deepl',
   file: null,
   locale: null,
   dryRun: false,
@@ -52,9 +46,7 @@ const options = {
 };
 
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--provider' && args[i + 1]) {
-    options.provider = args[++i];
-  } else if (args[i] === '--file' && args[i + 1]) {
+  if (args[i] === '--file' && args[i + 1]) {
     options.file = args[++i];
   } else if (args[i] === '--locale' && args[i + 1]) {
     options.locale = args[++i];
@@ -65,118 +57,21 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-// Get API keys from environment
 const DEEPL_API_KEY = process.env.DEEPL_API_KEY;
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 /**
  * DeepL API Translation
  */
-async function translateWithDeepL(text, targetLang) {
-  if (!DEEPL_API_KEY) {
-    throw new Error('DEEPL_API_KEY environment variable is not set');
-  }
-
-  const langCode = targetLang === 'de' ? 'DE' : 'NL';
-  
-  const response = await fetch('https://api.deepl.com/v2/translate', {
-    method: 'POST',
-    headers: {
-      'Authorization': `DeepL-Auth-Key ${DEEPL_API_KEY}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: new URLSearchParams({
-      text: text,
-      target_lang: langCode,
-      source_lang: 'EN',
-      preserve_formatting: '1',
-      formality: CONFIG.deepl.formality || 'default',
-      split_sentences: 'nonewlines',
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`DeepL API error: ${response.status} - ${error}`);
-  }
-
-  const data = await response.json();
-  return data.translations[0].text;
-}
-
-/**
- * OpenAI GPT Translation
- */
-async function translateWithOpenAI(text, targetLang) {
-  if (!OPENAI_API_KEY) {
-    throw new Error('OPENAI_API_KEY environment variable is not set');
-  }
-
-  const langName = CONFIG.localeNames[targetLang];
-  
-  const additionalInstructions = CONFIG.translationInstructions[targetLang] || '';
-  
-  const prompt = `You are a technical translator specializing in software documentation. 
-Translate the following English text to ${langName}.
-
-IMPORTANT RULES:
-1. Preserve ALL markdown formatting (headers, links, code blocks, tables, etc.)
-2. Do NOT translate technical terms like: ${CONFIG.preserveTerms.join(', ')}
-3. Keep code blocks, URLs, and file paths unchanged
-4. Maintain the same tone and technical accuracy
-5. Preserve frontmatter (YAML between ---) without translation
-6. Keep HTML tags and attributes unchanged
-${additionalInstructions}
-
-Text to translate:
-
-${text}
-
-Translated text:`;
-
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${OPENAI_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: CONFIG.openai.model || 'gpt-4o',
-      messages: [
-        {
-          role: 'system',
-          content: 'You are a professional technical translator. Preserve all markdown formatting and technical terms.',
-        },
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
-      temperature: CONFIG.openai.temperature || 0.3,
-      max_tokens: CONFIG.openai.maxTokens,
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`OpenAI API error: ${response.status} - ${error}`);
-  }
-
-  const data = await response.json();
-  return data.choices[0].message.content.trim();
-}
-
-/**
- * Translate text using selected provider
- */
 async function translate(text, targetLang) {
-  if (options.provider === 'deepl') {
-    return await translateWithDeepL(text, targetLang);
-  } else if (options.provider === 'openai') {
-    return await translateWithOpenAI(text, targetLang);
-  } else {
-    throw new Error(`Unknown provider: ${options.provider}`);
-  }
+  const [translated] = await deepl(new URLSearchParams({
+    text: text,
+    target_lang: deeplLang(targetLang),
+    source_lang: 'EN',
+    preserve_formatting: '1',
+    formality: CONFIG.deepl.formality || 'default',
+    split_sentences: 'nonewlines',
+  }));
+  return translated;
 }
 
 /**
@@ -292,7 +187,6 @@ function restorePatterns(translatedText, protectedItems) {
   // Go in reverse order to avoid conflicts with indices
   for (let index = protectedItems.length - 1; index >= 0; index--) {
     const item = protectedItems[index];
-    const escapePlaceholder = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     
     // Create placeholders based on type
     let placeholder;
@@ -317,31 +211,16 @@ function restorePatterns(translatedText, protectedItems) {
     }
     
     if (placeholder) {
-      // Try multiple restoration strategies to handle translation API modifications
-      
-      // 1. Exact match (case-insensitive)
-      const regexExact = new RegExp(escapePlaceholder(placeholder), 'gi');
-      restoredText = restoredText.replace(regexExact, item.original);
-      
-      // 2. Match with possible whitespace around placeholder
-      const regexWithSpaces = new RegExp(`\\s*${escapePlaceholder(placeholder)}\\s*`, 'gi');
-      if (restoredText.includes(`<X`)) {
-        restoredText = restoredText.replace(regexWithSpaces, item.original);
-      }
-      
-      // 3. Handle cases where translation API added spaces within placeholder
-      // e.g., "< XADMO0X >" or "<XADMO 0X>"
-      const placeholderWithSpaces = placeholder.replace(/([A-Z]+)(\d+)([A-Z])/g, '< ?$1 ?$2 ?$3');
-      const regexFlexible = new RegExp(placeholderWithSpaces, 'gi');
-      restoredText = restoredText.replace(regexFlexible, item.original);
+      // exact match, or with spaces the translation API added, e.g. "< XADMO0X >" or "<XADMO 0X>"
+      const inner = placeholder.slice(1, -1).replace(/(\d+)/g, ' ?$1 ?');
+      restoredText = restoredText.replace(new RegExp(`< ?${inner} ?>`, 'gi'), () => item.original);
     }
   }
-  
-  // Final safety check: if any placeholders remain, log a warning
-  const remainingPlaceholders = restoredText.match(/<X[A-Z]+\d+X>/gi);
+
+  // a leftover placeholder is read by MDX as an unclosed tag and breaks the build: don't write the file
+  const remainingPlaceholders = restoredText.match(/< ?X[A-Z0-9 ]+X ?>/gi);
   if (remainingPlaceholders) {
-    console.warn(`  ⚠️  Warning: Some placeholders were not restored: ${remainingPlaceholders.join(', ')}`);
-    console.warn(`  This may cause formatting issues. Please review the output.`);
+    throw new Error(`placeholders not restored: ${remainingPlaceholders.join(', ')}`);
   }
 
   // Fix any curly brackets that were incorrectly used instead of underscores
@@ -385,8 +264,11 @@ function extractHeadings(content) {
 
   while ((match = headingRegex.exec(content)) !== null) {
     const level = match[1].length;
-    const text = match[2].trim();
-    const anchorId = generateAnchorId(text);
+    let text = match[2].trim();
+    // an explicit id ("## Title {#id}", escaped as "\{#id\}" in MDX) is the real anchor
+    const explicit = /\s*\\?\{#([^}\\]+)\\?\}$/.exec(text);
+    if (explicit) text = text.slice(0, explicit.index).trim();
+    const anchorId = explicit ? explicit[1] : generateAnchorId(text);
     headings.push({ level, text, anchorId });
   }
 
@@ -419,9 +301,10 @@ function buildAnchorMapping(sourceHeadings, translatedHeadings) {
     if (!mapping.has(source.anchorId)) {
       // Try to find a translated heading with similar text
       const similar = translatedHeadings.find(t => 
-        t.level === source.level && 
-        t.text.toLowerCase().includes(source.text.toLowerCase().substring(0, 10)) ||
-        source.text.toLowerCase().includes(t.text.toLowerCase().substring(0, 10))
+        t.level === source.level && (
+          t.text.toLowerCase().includes(source.text.toLowerCase().substring(0, 10)) ||
+          source.text.toLowerCase().includes(t.text.toLowerCase().substring(0, 10))
+        )
       );
       if (similar) {
         mapping.set(source.anchorId, similar.anchorId);
@@ -820,19 +703,12 @@ async function getMarkdownFiles(dir, baseDir = dir) {
  */
 async function main() {
   console.log('🌍 EMS-ESP Documentation Translation Tool\n');
-  console.log(`Provider: ${options.provider.toUpperCase()}`);
   console.log(`Mode: ${options.dryRun ? 'DRY RUN' : 'LIVE'}\n`);
 
   // Validate API key
-  if (options.provider === 'deepl' && !DEEPL_API_KEY) {
+  if (!DEEPL_API_KEY) {
     console.error('❌ Error: DEEPL_API_KEY environment variable not set');
     console.error('Get your free API key at: https://www.deepl.com/pro-api');
-    process.exit(1);
-  }
-
-  if (options.provider === 'openai' && !OPENAI_API_KEY) {
-    console.error('❌ Error: OPENAI_API_KEY environment variable not set');
-    console.error('Get your API key at: https://platform.openai.com/api-keys');
     process.exit(1);
   }
 
@@ -848,7 +724,11 @@ async function main() {
   }
 
   // Filter locales if specified
-  const targetLocales = options.locale 
+  if (options.locale && !CONFIG.targetLocales.includes(options.locale)) {
+    console.error(`❌ Error: unknown locale "${options.locale}" (available: ${CONFIG.targetLocales.join(', ')})`);
+    process.exit(1);
+  }
+  const targetLocales = options.locale
     ? [options.locale]
     : CONFIG.targetLocales;
 

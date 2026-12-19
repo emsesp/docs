@@ -8,6 +8,7 @@ import React, {
 import clsx from 'clsx'
 import LanguageFlag from '../LanguageFlag'
 import FlagSelect from '../FlagSelect'
+import { downloadBlob } from '../download'
 // same look as the other translation editors
 import base from '../TranslationEditor/styles.module.css'
 import extra from './styles.module.css'
@@ -73,6 +74,13 @@ const readDraft = (name) => {
   }
 }
 
+// short fingerprint of the lists a draft was made from (the full copy would double the stored size)
+const hash = (v) => {
+  let h = 0
+  for (const c of JSON.stringify(v)) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0
+  return h
+}
+
 const fetchJson = async (url) => {
   const r = await fetch(url, { cache: 'no-store' })
   if (!r.ok) {
@@ -95,16 +103,7 @@ const writeFile = async (dir, path, text) => {
   await w.close()
 }
 
-const download = (name, text) => {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+const download = (name, text) => downloadBlob(new Blob([text], { type: 'application/json' }), name)
 
 const clone = (v) => JSON.parse(JSON.stringify(v))
 
@@ -1279,6 +1278,8 @@ function SendView({ S, setS, repo, io, onSaved, setStatus }) {
   const setSend = (patch) => setS((s) => ({ ...s, send: { ...s.send, ...patch } }))
 
   const sendOnGithub = () => {
+    // remember what was sent, so a leftover draft is not shown as "not sent"
+    setSend({ sentHash: hash([S.brand, S.codes, S.texts]) })
     const { url, short } = issueUrl(repo, S)
     if (!url) {
       navigator.clipboard?.writeText(suggestionText(S)).catch(() => {})
@@ -1446,7 +1447,7 @@ export default function FaultCodeEditor() {
       if (dirty) {
         localStorage.setItem(
           draftKey(S.name),
-          JSON.stringify({ t: Date.now(), brand: S.brand, codes: S.codes, texts: S.texts }),
+          JSON.stringify({ t: Date.now(), brand: S.brand, codes: S.codes, texts: S.texts, orig: hash(S.orig), sent: S.send.sentHash === hash([S.brand, S.codes, S.texts]) }),
         )
       } else {
         localStorage.removeItem(draftKey(S.name))
@@ -1480,7 +1481,12 @@ export default function FaultCodeEditor() {
   const start = useCallback((name, brand, codes, texts, keep = {}) => {
     const st = newState(name, brand, codes, texts, undefined, keep)
     const d = readDraft(name)
-    setDraft(d && JSON.stringify([d.brand, d.codes, d.texts]) !== JSON.stringify([brand, codes, texts]) ? d : null)
+    // a draft holds the whole lists; if they changed since, restoring it would undo those newer changes
+    setDraft(
+      d && JSON.stringify([d.brand, d.codes, d.texts]) !== JSON.stringify([brand, codes, texts])
+        ? { ...d, stale: d.orig !== hash(st.orig) }
+        : null,
+    )
     setS(st)
     setTab('codes')
     setFilter({ q: '', cls: '', mode: 'all' })
@@ -1789,8 +1795,16 @@ export default function FaultCodeEditor() {
       {S && (
         <>
           {draft && (
-            <Msg type="info">
-              You have changes from {new Date(draft.t).toLocaleString()} that were not sent.{' '}
+            <Msg type={draft.stale ? 'warning' : 'info'}>
+              {draft.sent
+                ? `You opened a GitHub suggestion with your changes from ${new Date(draft.t).toLocaleString()}. If you submitted it there, forget them here.`
+                : `You have changes from ${new Date(draft.t).toLocaleString()} that were not sent.`}{' '}
+              {draft.stale && (
+                <b>
+                  The lists changed since then: continuing replaces them with your old copy, so newer
+                  changes by others would be undone. Check "Your changes" before you send.{' '}
+                </b>
+              )}
               <button
                 className="button button--sm button--primary"
                 onClick={() => {

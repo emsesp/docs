@@ -26,27 +26,8 @@
 
 const fs = require('fs');
 const path = require('path');
+const {DEEPL_LANG, deepl, sleep} = require('./deepl');
 
-// our language code -> DeepL language code (the same languages as translate-locale.js, plus the editor's)
-const DEEPL_LANG = {
-  de: 'DE',
-  en: 'EN-GB',
-  nl: 'NL',
-  sv: 'SV',
-  pl: 'PL',
-  no: 'NB',
-  fr: 'FR',
-  tr: 'TR',
-  it: 'IT',
-  sk: 'SK',
-  cs: 'CS',
-  hu: 'HU',
-  es: 'ES',
-  pt: 'PT-PT',
-  da: 'DA',
-  ru: 'RU',
-  zh: 'ZH',
-};
 // DeepL wants the plain language for the source
 const DEEPL_SOURCE = (code) => DEEPL_LANG[code].split('-')[0];
 
@@ -110,10 +91,6 @@ function formatTexts(t, order) {
 // ---------------------------------------------------------------------------
 // DeepL
 
-const apiUrl = () =>
-  DEEPL_API_KEY.endsWith(':fx') ? 'https://api-free.deepl.com/v2/translate' : 'https://api.deepl.com/v2/translate';
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const escapeXml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const unescapeXml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
@@ -140,23 +117,7 @@ async function deeplTranslate(texts, source, target) {
   body.set('tag_handling', 'xml');
   body.set('ignore_tags', 'x');
   body.set('context', 'Fault codes and service messages of a heating boiler: short titles, possible causes and remedies for an installer.');
-
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(apiUrl(), {
-      method: 'POST',
-      headers: {Authorization: `DeepL-Auth-Key ${DEEPL_API_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded'},
-      body,
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.translations.map((t) => unprotect(t.text));
-    }
-    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
-      await sleep(1000 * attempt * attempt);
-      continue;
-    }
-    throw new Error(`DeepL API error: ${res.status} - ${await res.text()}`);
-  }
+  return (await deepl(body)).map(unprotect);
 }
 
 // ---------------------------------------------------------------------------

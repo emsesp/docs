@@ -16,27 +16,28 @@ function formatDate(dateStr) {
   })
 }
 
+// one request per page load, shared by every component that shows a version
+let versionsPromise
+const loadVersions = () =>
+  (versionsPromise ??= fetch('https://emsesp.org/versions.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((data) => ({
+      stable: data.stable || FALLBACK.stable,
+      dev: data.dev || FALLBACK.dev,
+    }))
+    .catch(() => FALLBACK))
+
 export function useLatestReleases() {
   const [versions, setVersions] = useState(FALLBACK)
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     let cancelled = false
-    fetch('https://emsesp.org/versions.json', { cache: 'no-cache' })
-      .then((r) =>
-        r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)),
-      )
-      .then((data) => {
-        if (cancelled) return
-        setVersions({
-          stable: data.stable || FALLBACK.stable,
-          dev: data.dev || FALLBACK.dev,
-        })
-        setLoaded(true)
-      })
-      .catch(() => {
-        if (!cancelled) setLoaded(true)
-      })
+    loadVersions().then((v) => {
+      if (cancelled) return
+      setVersions(v)
+      setLoaded(true)
+    })
     return () => {
       cancelled = true
     }

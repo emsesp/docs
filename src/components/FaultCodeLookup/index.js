@@ -199,6 +199,8 @@ export default function FaultCodeLookup() {
       .finally(() => !stop && setLoading(false))
     return () => {
       stop = true
+      // the next run may find everything loaded and not start a load, so it would never clear this
+      setLoading(false)
     }
   }, [toLoad, lang, packs])
 

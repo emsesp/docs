@@ -156,8 +156,9 @@ export function formatEntry(e) {
 
 /**
  * @param {string} text file contents (without BOM)
+ * @param {{includeIgnored?: boolean}} [opts] includeIgnored: also return the entries of ignored blocks as entries
  */
-export function parseLocaleFile(text) {
+export function parseLocaleFile(text, {includeIgnored = false} = {}) {
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   const rawLines = text.split(/\r?\n/);
 
@@ -185,7 +186,7 @@ export function parseLocaleFile(text) {
       if (entry.commented) {
         // commented-out entries are left alone
         lines.push({kind: 'raw', raw});
-      } else if (ignoring) {
+      } else if (ignoring && !includeIgnored) {
         ignoredEntries++;
         lines.push({kind: 'raw', raw});
       } else {

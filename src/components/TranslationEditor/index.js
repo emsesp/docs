@@ -9,6 +9,7 @@ import React, {
 } from 'react'
 import clsx from 'clsx'
 import { parseLocaleFile, serializeLocaleFile } from './parser'
+import { downloadBlob } from '../download'
 import LanguageFlag from '../LanguageFlag'
 import FlagSelect from '../FlagSelect'
 import styles from './styles.module.css'
@@ -273,17 +274,6 @@ export default function TranslationEditor() {
     }
   }, [confirmDiscard, hasFSA, loadFromFile])
 
-  const downloadFile = useCallback((blob, name) => {
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = name
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }, [])
-
   const save = useCallback(async () => {
     if (!doc) {
       return
@@ -296,6 +286,16 @@ export default function TranslationEditor() {
       })
       const name = doc.fileName || 'locale_translations.h'
       if (fileHandle.current) {
+        // the file may have changed on disk since it was opened (e.g. git pull); writing would undo that
+        const loaded = doc.lines.map((l) => l.raw).join(doc.eol)
+        const onDisk = (await readFile(await fileHandle.current.getFile())).text
+        if (
+          onDisk !== loaded &&
+          !window.confirm(`${name} changed on disk since you opened it. Saving overwrites those changes. Save anyway?`)
+        ) {
+          setStatus({ type: 'error', text: `Not saved: ${name} changed on disk. Reopen it to get the latest version.` })
+          return
+        }
         const writable = await fileHandle.current.createWritable()
         await writable.write(blob)
         await writable.close()
@@ -304,7 +304,7 @@ export default function TranslationEditor() {
           text: `Saved ${editedCount} changed entr${editedCount === 1 ? 'y' : 'ies'} to ${name}.`,
         })
       } else {
-        downloadFile(blob, name)
+        downloadBlob(blob, name)
         setStatus({
           type: 'ok',
           text: `Downloaded ${name} with ${editedCount} changed entr${editedCount === 1 ? 'y' : 'ies'}. Copy it over the original file.`,
@@ -317,7 +317,7 @@ export default function TranslationEditor() {
     } finally {
       setBusy(false)
     }
-  }, [doc, editedCount, downloadFile])
+  }, [doc, editedCount])
 
   // Ctrl/Cmd+S
   const saveRef = useRef(save)
