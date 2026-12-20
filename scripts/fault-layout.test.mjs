@@ -2,7 +2,7 @@
 // brands use (see FORMAT.md of the faultcodes repository).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildView, mergeStore, serialize, dirtyFiles} from '../src/components/FaultCodeEditor/model.js';
+import {buildView, mergeStore, serialize, dirtyFiles, entryKey} from '../src/components/FaultCodeEditor/model.js';
 
 const store = () => ({
   rows: [
@@ -62,4 +62,14 @@ test('only the changed files are reported', () => {
   st.texts = JSON.parse(JSON.stringify(st.texts));
   st.texts.de.codes['b-1'].title = 'geändert';
   assert.deepEqual(dirtyFiles(st), ['entries/texts/de.json']);
+});
+
+test('the key of a new entry comes from its code and number', () => {
+  assert.equal(entryKey('A11', 1039, new Set()), 'a11-1039');
+  assert.equal(entryKey('0A', null, new Set()), '0a');
+  assert.equal(entryKey('6.L', '', new Set()), '6_l');
+  const first = entryKey('H06', 1016, new Set());
+  const second = entryKey('H06', 1016, new Set([first]), 'class|another title');
+  assert.match(second, /^h06-1016-v[0-9a-f]{6}$/);
+  assert.notEqual(first, second);
 });

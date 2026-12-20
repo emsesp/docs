@@ -371,17 +371,36 @@ export const changedEntryIds = (S) => {
   return [...out]
 }
 
-export const nextId = (S) => {
-  const prefix = S.codes[0]?.[0].split('-')[0] ?? S.brand.brand.slice(0, 1)
-  const used = [...S.codes.map((r) => r[0]), ...(S.orig.codes ?? []).map((r) => r[0])]
-  let n = 0
-  for (const id of used) {
-    const m = /-(\d+)$/.exec(id)
-    if (m) {
-      n = Math.max(n, Number(m[1]))
-    }
+// The key of an entry comes from its content: the code and the number ("a11-1039", "0a" without number). A second entry
+// with the same code and number gets "-v" and six characters of a hash of its first title and class. The key never
+// changes afterwards. (Same rule as entryKey() in tools/lib.mjs of the lists.)
+export const entryKey = (code, add, taken, seed = '') => {
+  const base = `${String(code).toLowerCase().replace(/[^a-z0-9]/g, '_')}${add === null || add === undefined || add === '' ? '' : `-${add}`}`
+  if (!taken.has(base)) {
+    return base
   }
-  return `${prefix}-${String(n + 1).padStart(4, '0')}`
+  const h = (x) => {
+    let v = 0x811c9dc5
+    for (let i = 0; i < x.length; i++) {
+      v = Math.imul(v ^ x.charCodeAt(i), 0x01000193)
+    }
+    return (v >>> 0).toString(16).padStart(8, '0').slice(0, 6)
+  }
+  let key = `${base}-v${h(seed)}`
+  for (let i = 1; taken.has(key); i++) {
+    key = `${base}-v${h(`${seed}|${i}`)}`
+  }
+  return key
+}
+
+// the key for a new entry of this list: not used by any entry of the lists (all brands when they are loaded)
+export const newKey = (S, code, add, title, cls) => {
+  const taken = new Set([
+    ...S.codes.map((r) => r[0]),
+    ...(S.orig?.codes ?? []).map((r) => r[0]),
+    ...(S.store?.rows ?? []).map((r) => r[0]),
+  ])
+  return entryKey(code, add, taken, `${cls}|${title}`)
 }
 
 // a new type of message: the manufacturer has more than the list offers. Returns [state, id].
@@ -450,7 +469,7 @@ export const saveEntry = (S, { isNew, oldRow, row, texts, keepCheckedFor }) => {
     } else {
       const same = old && old.title === x.title && old.cause === x.cause && old.fix === x.fix
       const keepMachine = same && old.machine && keepCheckedFor !== l
-      next[row[0]] = keepMachine ? { ...x, machine: true } : x
+      next[row[0]] = keepMachine ? { ...x, machine: true, ...(old.from ? { from: old.from } : {}) } : x
     }
     nextTexts[l] = { ...t, codes: next }
   }

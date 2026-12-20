@@ -32,7 +32,7 @@ import {
   issueUrl,
   langName,
   newState,
-  nextId,
+  newKey,
   removeEntry,
   saveEntry,
   scopeFor,
@@ -382,7 +382,7 @@ function EntryDialog({ S, catalog, id, onSave, onRemove, onClose, onAddDevice, o
     () => (isNew ? null : S.codes.find((r) => r[0] === id)),
     [S.codes, id, isNew],
   )
-  const row = oldRow ?? [nextId(S), '', null, '', '']
+  const row = oldRow ?? ['', '', null, '', '']
   const curScope = row[4] ?? ''
   const editLangs = isNew ? [...new Set([def, S.lang])] : [S.lang]
   const [code, setCode] = useState(row[1])
@@ -1714,7 +1714,10 @@ export default function FaultCodeEditor() {
         st = s2
         scope = id
       }
-      const row = [f.row[0], f.c, f.a === '' ? null : Number(f.a), f.cls, ...(scope ? [scope] : [])]
+      const add = f.a === '' ? null : Number(f.a)
+      // a new entry gets its key now, from its code and number (see FORMAT.md of the lists)
+      const id = f.isNew ? newKey(st, f.c, add, f.texts[st.brand.default]?.title ?? '', f.cls) : f.row[0]
+      const row = [id, f.c, add, f.cls, ...(scope ? [scope] : [])]
       return saveEntry(st, { isNew: f.isNew, oldRow: f.oldRow, row, texts: f.texts, keepCheckedFor: f.checkedLang })
     })
     setDialog(null)

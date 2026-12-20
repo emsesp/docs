@@ -25,6 +25,7 @@
  *   --dry-run           show what would be translated, don't call DeepL and don't write files
  */
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const {DEEPL_LANG, deepl, sleep} = require('./deepl');
@@ -115,6 +116,12 @@ function formatBrandTexts(t) {
   return `{\n${lines.join(',\n')}\n}\n`;
 }
 
+// "from" on a machine translation: six characters of a hash of the original text it was made from (same as srcHash() in
+// tools/lib.mjs of the lists). A translation whose original was corrected since is translated again.
+const srcHash = (x) =>
+  crypto.createHash('sha1').update(`${x?.title ?? ''}\n${x?.cause ?? ''}\n${x?.fix ?? ''}`).digest('hex').slice(0, 6);
+const isStale = (own, src) => Boolean(own && own.machine && own.from && src && own.from !== srcHash(src));
+
 // ---------------------------------------------------------------------------
 // DeepL
 
@@ -201,7 +208,9 @@ async function translateBrand(name) {
     const t = loadLang(lang) ?? {lang, classes: {}, codes: {}};
     // what is missing: the class texts and the codes that have no text in this language
     const classTodo = Object.keys(original.classes ?? {}).filter((id) => !t.classes?.[id]);
-    const codeTodo = order.filter((id) => original.codes?.[id] && !t.codes?.[id]);
+    const codeTodo = order.filter(
+      (id) => original.codes?.[id] && (!t.codes?.[id] || isStale(t.codes[id], original.codes[id]))
+    );
     const noticeTodo = t.notice === undefined && original.notice !== undefined;
 
     const units = new Set();
@@ -242,7 +251,7 @@ async function translateBrand(name) {
     });
     codeTodo.forEach((id) => {
       const o = original.codes[id];
-      next.codes[id] = {title: tr(o.title), cause: tr(o.cause), fix: tr(o.fix), machine: true};
+      next.codes[id] = {title: tr(o.title), cause: tr(o.cause), fix: tr(o.fix), machine: true, from: srcHash(o)};
     });
     if (entries) {
       // the translations of shared entries are written once, for every brand that uses them
