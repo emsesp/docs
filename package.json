@@ -18,7 +18,7 @@
     "translate-ui": "node scripts/translate-ui.js",
     "translate-locale": "node scripts/translate-locale.js",
     "translate-faultcodes": "node scripts/translate-faultcodes.js",
-    "test": "node --test scripts/parsers.test.mjs"
+    "test": "node --test scripts/parsers.test.mjs scripts/fault-layout.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

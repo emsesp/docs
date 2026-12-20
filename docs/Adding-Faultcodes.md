@@ -57,7 +57,7 @@ Your work stays in your browser until you send it, also if you close the page. T
 
 ## For maintainers
 
-The lists are in `brands/<brand>/` (`brand.json`, `codes.json` and `texts/<lang>.json`); the packs in `packs/` are built from them. The format is described in `FORMAT.md` of the repository.
+The fault codes are in `entries/` (`codes.json` and `texts/<lang>.json`): every fault code exists only once there, and a brand or a group of devices only points to it. If a code is also valid for another brand or device, the editor adds it to that entry instead of making a copy. The data of a brand (`brand.json`, the class texts and the notice in `texts/<lang>.json`) are in `brands/<brand>/`; the packs in `packs/` are built from them. The format is described in `FORMAT.md` of the repository.
 
 - **Suggestions** arrive as issues titled *Suggestion: ...* with the label `suggestion` and a data block. Copy the text of the issue into a file and run `node tools/apply-suggestion.mjs <file> --dry-run`, then without `--dry-run`. Look at `git diff`, then run `node tools/validate.mjs` and `node tools/build.mjs`, and commit.
 - **Saving without issues**: in the editor choose *Open the lists* with a clone of the repository and use *Save into the folder*, or download the changed files.
