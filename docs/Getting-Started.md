@@ -13,7 +13,7 @@ EMS-ESP runs on an ESP32, with a gateway that joins the board to the heating bus
 
 ## The board
 
-The firmware runs on an ESP32 from [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 and C6 are supported. Binaries are published for the ESP32 with 4 MB, 16 MB, and 16 MB with PSRAM, and for the ESP32-S3 with 16 MB and PSRAM. Other boards are built from source with PlatformIO.
+The firmware runs on an ESP32 from [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 and C6 are supported. Binaries are published for the ESP32 with 4 MB (with [some limitations](Installing#limitations-on-4mb-boards)), 16 MB, and 16 MB with PSRAM, and for the ESP32-S3 with 16 MB and PSRAM. Other boards are built from source with PlatformIO.
 
 Boards already tested are listed in [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
 

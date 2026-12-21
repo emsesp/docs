@@ -57,6 +57,17 @@ If using a [BBQKees Electronics Gateway](https://bbqkees-electronics.nl) board, 
 | Gateway S32 V2        | >02-22 &lt;01-23 | No           | <FirmwareLink variant="ESP32-16MB" />    |
 | Gateway S32 V1        | >02-21 &lt;02-22 | No           | <FirmwareLink variant="ESP32-4MB" />     |
 
+### Limitations on 4MB boards
+
+The 4MB firmware has less room, so some features are left out or reduced:
+
+- **Translations**: only English and German
+- **Energy price**: not available
+- **Email**: no `sendmail` command and no alert emails
+- **Modbus TCP server**: not available
+- **Energy history**: reduced to 32 days and 24 months (about 6 KB instead of 53 KB), with no outdoor temperature history
+- **Recovery App**: not available, as there is no room for the `boot` partition
+
 MD5-Checksums are also available for every release. They have the same filename as the image-file, but end with `.md5`.
 They can be found at the [GitHub-Release-Page](https://github.com/emsesp/EMS-ESP32/releases).
 You can optionally upload them **before** the bin-image-file using the EMS-ESP-web-installer so they will be evaluated before the installation.

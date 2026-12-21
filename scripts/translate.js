@@ -142,6 +142,13 @@ function protectPatterns(text) {
     return placeholder;
   });
 
+  // Protect HTML entities (&lt; &gt; &amp; ...): the API decodes them, and a bare <word> breaks MDX
+  protectedText = protectedText.replace(/&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g, (match) => {
+    const placeholder = `<XENT${protectedItems.length}X>`;
+    protectedItems.push({ original: match, type: 'entity' });
+    return placeholder;
+  });
+
   // Protect HTML tags (including self-closing and with attributes)
   // This handles: <tag>, </tag>, <tag attr="value">, <tag attr="value" />
   protectedText = protectedText.replace(/<\/?[a-zA-Z][^>]*\/?>/g, (match) => {
@@ -202,6 +209,8 @@ function restorePatterns(translatedText, protectedItems) {
       placeholder = `<XCOMMENT${index}X>`;
     } else if (item.type === 'html') {
       placeholder = `<XHTML${index}X>`;
+    } else if (item.type === 'entity') {
+      placeholder = `<XENT${index}X>`;
     } else if (item.type === 'link') {
       placeholder = `<XLINK${index}X>`;
     } else if (item.type === 'emphasis') {

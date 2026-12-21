@@ -13,7 +13,7 @@ EMS-ESP draait op een ESP32, met een gateway die het bord met de verwarmingsbus 
 
 ## Het bestuur
 
-De firmware draait op een ESP32 van [Espressif](https://www.espressif.com/en/products/socs). ESP32, S2, S3, C3 en C6 worden ondersteund. Er zijn binaire bestanden beschikbaar voor de ESP32 met 4 MB, 16 MB en 16 MB met PSRAM, en voor de ESP32-S3 met 16 MB en PSRAM. Andere boards worden vanuit de broncode gebouwd met PlatformIO.
+De firmware draait op een ESP32 van [Espressif](https://www.espressif.com/en/products/socs). De modellen ESP32, S2, S3, C3 en C6 worden ondersteund. Er zijn binaire bestanden beschikbaar voor de ESP32 met 4 MB (met [some limitations](Installing#beperkingen-bij-4-mb-kaarten)), 16 MB en 16 MB met PSRAM, en voor de ESP32-S3 met 16 MB en PSRAM. Andere boards worden vanuit de broncode gebouwd met PlatformIO.
 
 De reeds geteste printplaten staan vermeld in [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156).
 
@@ -42,6 +42,6 @@ Als er iets niet is aangesloten, knippert het LED-lampje ongeveer één keer per
 
 **Constant geel.** De knop wordt ingedrukt.
 
-**Snel geel knipperen.** De knop is lang genoeg ingedrukt gehouden om een fabrieksreset uit te voeren. Het lampje knippert 5 seconden, waarna de instellingen worden gewist.
+**Snel geel knipperen.** De knop is lang genoeg ingedrukt gehouden voor een fabrieksreset. Het LED-lampje knippert 5 seconden, waarna de instellingen worden gewist.
 
 Je kunt de LED ook zelf laten knipperen met het commando `system/led`, bijvoorbeeld `red:blink2`, om een printplaat te vinden of als signaal vanuit een automatiseringssysteem.

@@ -260,7 +260,7 @@ Scripts that make these changes with a Web UI sign-in get HTTP status 428. They 
 
 From 3.10.0, firmware can only be installed from a URL of an EMS-ESP release on GitHub, starting with `https://github.com/emsesp/EMS-ESP32/releases/`. The Web UI's version list always uses these. For any other file, download it and upload it in the Web UI instead.
 
-### Firmware rollback
+### Firmware rollback \{#firmware-rollback\}
 
 From 3.9.1, a newly installed firmware is only kept once it has run for 2 minutes. If it crashes or restarts before then, the gateway goes back to the firmware it ran before. If there is none, boards with the [Recovery App](#recovery-app) start the Recovery App instead. This works on all boards, also the 4MB ones, as EMS-ESP always has two firmware partitions (`app0` and `app1`).
 
@@ -285,7 +285,7 @@ After the firmware is confirmed, EMS-ESP keeps an eye on crashes: on boards with
 
 ## Recovery App
 
-From 3.9.0, boards with 16MB or 32MB flash can have the EMS-ESP Recovery App installed. It's a small, separate firmware that lives in its own part of the flash (the `boot` partition), next to the two partitions that hold EMS-ESP (`app0` and `app1`). If EMS-ESP doesn't start anymore, or a firmware update went wrong, the Recovery App lets you get the gateway working again from a browser, without connecting it over USB. The 4MB boards don't have room for it.
+From 3.9.0, boards with 16MB or 32MB flash can have the EMS-ESP Recovery App installed. It's a small, separate firmware that lives in its own part of the flash (the `boot` partition), next to the two partitions that hold EMS-ESP (`app0` and `app1`). If EMS-ESP doesn't start anymore, or a firmware update went wrong, the Recovery App lets you get the gateway working again from a browser, without connecting it over USB. The 4MB boards don't have room for it, see [Limitations on 4MB boards](Installing#limitations-on-4mb-boards).
 
 EMS-ESP 3.9.0 comes with Recovery App 1.0.0, and 3.10.0 with Recovery App 1.1.0. Features marked **[3.10.0]** need Recovery App 1.1.0, see [What's new in 3.10.0](#whats-new-in-3100).
 
