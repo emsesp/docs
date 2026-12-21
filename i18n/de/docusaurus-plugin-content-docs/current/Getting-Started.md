@@ -13,13 +13,13 @@ EMS-ESP läuft auf einem ESP32 mit einem Gateway, das die Platine mit dem Heizun
 
 ## Der Vorstand
 
-Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). Unterstützt werden ESP32, S2, S3, C3 und C6. Es werden Binärdateien für den ESP32 mit 4 MB, 16 MB und 16 MB mit PSRAM sowie für den ESP32-S3 mit 16 MB und PSRAM bereitgestellt. Andere Boards werden mit PlatformIO aus dem Quellcode kompiliert.
+Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). Unterstützt werden die Modelle ESP32, S2, S3, C3 und C6. Es werden Binärdateien für den ESP32 mit 4 MB (mit [some limitations](Installing#einschränkungen-bei-4-mb-platinen)), 16 MB und 16 MB mit PSRAM sowie für den ESP32-S3 mit 16 MB und PSRAM bereitgestellt. Andere Boards werden mit PlatformIO aus dem Quellcode kompiliert.
 
 Bereits getestete Platinen sind unter [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156) aufgeführt.
 
 ## Das Tor
 
-Der ESP32 unterstützt EMS von sich aus nicht. Ein separater Schaltkreis übernimmt das Lesen und Schreiben auf dem Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) vertreibt dieses Gateway, das sofort zum Flashen bereit ist.
+Der ESP32 unterstützt EMS von sich aus nicht. Ein separater Schaltkreis übernimmt das Lesen und Schreiben auf dem Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) vertreibt dieses Gateway, das bereits zum Flashen bereit ist.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
   <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
@@ -38,7 +38,7 @@ Wenn kein Gerät angeschlossen ist, blinkt die LED etwa einmal pro Sekunde kurz 
 
 **Zwei rote Blinksignale.** Es besteht keine WLAN- oder Ethernet-Verbindung. EMS-ESP funktioniert ausschließlich mit 2,4-GHz-WLAN und WPA2.
 
-**Zwei rote und ein blaues Blinken.** Weder der EMS-Bus noch das Netzwerk sind verbunden. Dies ist in den ersten Sekunden nach einem Neustart normal. Sollte dieser Zustand anhalten, ist möglicherweise das Board-Profil fehlerhaft.
+**Zwei rote Blinksignale und ein blaues.** Weder der EMS-Bus noch das Netzwerk sind verbunden. Dies ist in den ersten Sekunden nach einem Neustart normal. Sollte dieser Zustand anhalten, ist möglicherweise das Board-Profil fehlerhaft.
 
 **Dauerhaft gelb.** Die Taste wird gedrückt.
 
