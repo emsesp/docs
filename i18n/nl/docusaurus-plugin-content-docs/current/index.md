@@ -59,39 +59,39 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Bewerk het programma van een UI800, RC300/RC310 of BC400, en overschrijf of stop het vervolgens via de verwarmingscircuitkaart.</p>
   </div>
   <div>
-    <h2>Foutcodes</h2>
+    <h2><Link to="/faultcode-lookup">Foutcodes</Link></h2>
     <p>In begrijpelijke taal, met de oorzaak en de oplossing, uit pakketten waarvoor geen internet nodig is.</p>
   </div>
   <div>
-    <h2>Home Assistant</h2>
+    <h2><Link to="/Home-Assistant">Home Assistant</Link></h2>
     <p>Discovery detecteert de ketel, de thermostaat en de sensoren, inclusief een melding wanneer de firmware kan worden bijgewerkt. Domoticz en openHAB gebruiken dezelfde MQTT-onderwerpen.</p>
   </div>
   <div>
-    <h2>Modbus</h2>
+    <h2><Link to="/Modbus">Modbus</Link></h2>
     <p>Registernummers die hetzelfde blijven, en de API.</p>
   </div>
   <div>
-    <h2>Planner</h2>
+    <h2><Link to="/Configuring#scheduling-actions">Planner</Link></h2>
     <p>Een actie volgens een schema.</p>
   </div>
   <div>
-    <h2>Waarschuwingen</h2>
+    <h2><Link to="/Alerts">Waarschuwingen</Link></h2>
     <p>Via e-mail, MQTT of webhook.</p>
   </div>
   <div>
-    <h2>Spotprijs</h2>
+    <h2><Link to="/Spot-Price">Spotprijs</Link></h2>
     <p>Van de day-ahead-markt.</p>
   </div>
   <div>
-    <h2>Ondertekende firmware</h2>
+    <h2><Link to="/FAQ#upgrading-the-firmware">Ondertekende firmware</Link></h2>
     <p>Ondertekend en geïnstalleerd vanuit de browser.</p>
   </div>
   <div>
-    <h2>Terugzetten</h2>
+    <h2><Link to="/FAQ#firmware-rollback">Terugzetten</Link></h2>
     <p>Als een update niet blijft werken.</p>
   </div>
   <div>
-    <h2>Herstel</h2>
+    <h2><Link to="/FAQ#recovery-app">Herstel</Link></h2>
     <p>Een crashdump en herstel wanneer het apparaat niet opstart.</p>
   </div>
 </section>

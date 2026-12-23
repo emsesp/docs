@@ -137,7 +137,7 @@ If you're concerned about the energy consumption of the ESP32 chip and need to r
 
 Note this will reduce the performance of the ESP32 chip and may cause stability issues.
 
-## Upgrading the firmware
+## Upgrading the firmware \{#upgrading-the-firmware\}
 
 When upgrading or downgrading between EMS-ESP versions, EMS-ESP will handle any migrations of the settings to maintain compatibility with the new version installed. Going back from 3.10.0 to an older version is the exception, see [Going back to an older version](#going-back-to-an-older-version).
 
@@ -283,7 +283,7 @@ The check is done by the bootloader, the small program at the start of the flash
 
 After the firmware is confirmed, EMS-ESP keeps an eye on crashes: on boards with the Recovery App, it starts the Recovery App after crashing 5 times in a row, see [When it starts](#when-it-starts).
 
-## Recovery App
+## Recovery App \{#recovery-app\}
 
 From 3.9.0, boards with 16MB or 32MB flash can have the EMS-ESP Recovery App installed. It's a small, separate firmware that lives in its own part of the flash (the `boot` partition), next to the two partitions that hold EMS-ESP (`app0` and `app1`). If EMS-ESP doesn't start anymore, or a firmware update went wrong, the Recovery App lets you get the gateway working again from a browser, without connecting it over USB. The 4MB boards don't have room for it, see [Limitations on 4MB boards](Installing#limitations-on-4mb-boards).
 
@@ -353,7 +353,7 @@ If you can't sign in to Recovery App 1.0.0, use the whole stored hash, starting 
 
 :::
 
-## What to do when EMS-ESP crashes
+## What to do when EMS-ESP crashes \{#what-to-do-when-ems-esp-crashes\}
 
 From 3.10.0, when EMS-ESP crashes (a panic, `abort()`, stack overflow or watchdog), the ESP32 saves a crash dump in its flash before it restarts. The dump survives the restart and is kept until the next crash replaces it, or until you erase it.
 

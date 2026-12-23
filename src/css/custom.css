@@ -414,7 +414,7 @@ html[data-theme='light'] .navbar__link:hover {
 
 /* Footer styling - reduce height */
 .footer {
-  padding: 1rem 0;
+  padding: 1.75rem 0 1rem;
 }
 
 .footer__bottom {
@@ -446,6 +446,7 @@ html[data-theme='light'] .navbar__link:hover {
 }
 
 .docs-doc-id-index .theme-doc-breadcrumbs,
+.docs-doc-id-index .theme-doc-footer,
 .docs-doc-id-index .pagination-nav {
   display: none;
 }
@@ -676,6 +677,12 @@ html[data-theme='light'] .navbar__link:hover {
 
 [data-theme='dark'].docs-doc-id-index .theme-doc-markdown .home-sums h2 {
   color: #8fd4e4;
+}
+
+.home-sums h2 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .home-sums p {

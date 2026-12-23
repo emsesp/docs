@@ -18,5 +18,277 @@
   "sidebar.devicesSidebar.doc.All Devices and Entities": {
     "message": "Alle Geräte und Entitäten",
     "description": "The label for the doc item 'All Devices and Entities' in sidebar 'devicesSidebar', linking to the doc All-Entities"
+  },
+  "sidebar.docsSidebar.category.Get started": {
+    "message": "Erste Schritte",
+    "description": "The label for category 'Get started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Features": {
+    "message": "Funktionen",
+    "description": "The label for category 'Features' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Control and API": {
+    "message": "Steuerung und API",
+    "description": "The label for category 'Control and API' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Updates and recovery": {
+    "message": "Updates und Wiederherstellung",
+    "description": "The label for category 'Updates and recovery' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.link.Upgrading the firmware": {
+    "message": "Firmware aktualisieren",
+    "description": "The label for link 'Upgrading the firmware' in sidebar 'docsSidebar', linking to '/FAQ#upgrading-the-firmware'"
+  },
+  "sidebar.docsSidebar.link.Recovery App": {
+    "message": "Wiederherstellungs-App",
+    "description": "The label for link 'Recovery App' in sidebar 'docsSidebar', linking to '/FAQ#recovery-app'"
+  },
+  "sidebar.docsSidebar.link.After a crash": {
+    "message": "Nach einem Absturz",
+    "description": "The label for link 'After a crash' in sidebar 'docsSidebar', linking to '/FAQ#what-to-do-when-ems-esp-crashes'"
+  },
+  "sidebar.docsSidebar.doc.Getting Started": {
+    "message": "Erste Schritte",
+    "description": "The label for the doc item 'Getting Started' in sidebar 'docsSidebar', linking to the doc Getting-Started"
+  },
+  "sidebar.docsSidebar.doc.Installing": {
+    "message": "Installieren",
+    "description": "The label for the doc item 'Installing' in sidebar 'docsSidebar', linking to the doc Installing"
+  },
+  "sidebar.docsSidebar.doc.Configuring": {
+    "message": "Konfiguration",
+    "description": "The label for the doc item 'Configuring' in sidebar 'docsSidebar', linking to the doc Configuring"
+  },
+  "sidebar.docsSidebar.doc.Web interface": {
+    "message": "Weboberfläche",
+    "description": "The label for the doc item 'Web interface' in sidebar 'docsSidebar', linking to the doc WebUI"
+  },
+  "sidebar.docsSidebar.doc.Securing your gateway": {
+    "message": "Gateway absichern",
+    "description": "The label for the doc item 'Securing your gateway' in sidebar 'docsSidebar', linking to the doc Securing"
+  },
+  "sidebar.docsSidebar.doc.Profiles": {
+    "message": "Profile",
+    "description": "The label for the doc item 'Profiles' in sidebar 'docsSidebar', linking to the doc Profiles"
+  },
+  "sidebar.docsSidebar.doc.Alerts": {
+    "message": "Benachrichtigungen",
+    "description": "The label for the doc item 'Alerts' in sidebar 'docsSidebar', linking to the doc Alerts"
+  },
+  "sidebar.docsSidebar.doc.Spot Price": {
+    "message": "Spotpreis",
+    "description": "The label for the doc item 'Spot Price' in sidebar 'docsSidebar', linking to the doc Spot-Price"
+  },
+  "sidebar.docsSidebar.doc.Special Functions": {
+    "message": "Spezielle Funktionen",
+    "description": "The label for the doc item 'Special Functions' in sidebar 'docsSidebar', linking to the doc Special-Functions"
+  },
+  "sidebar.docsSidebar.doc.Commands and API": {
+    "message": "Befehle und API",
+    "description": "The label for the doc item 'Commands and API' in sidebar 'docsSidebar', linking to the doc Commands"
+  },
+  "sidebar.docsSidebar.doc.MQTT": {
+    "message": "MQTT",
+    "description": "The label for the doc item 'MQTT' in sidebar 'docsSidebar', linking to the doc MQTT"
+  },
+  "sidebar.docsSidebar.doc.Console": {
+    "message": "Konsole",
+    "description": "The label for the doc item 'Console' in sidebar 'docsSidebar', linking to the doc Console"
+  },
+  "sidebar.docsSidebar.doc.Release History": {
+    "message": "Versionsverlauf",
+    "description": "The label for the doc item 'Release History' in sidebar 'docsSidebar', linking to the doc Version-Release-History"
+  },
+  "sidebar.devicesSidebar.category.Heating": {
+    "message": "Heizung",
+    "description": "The label for category 'Heating' in sidebar 'devicesSidebar'"
+  },
+  "sidebar.devicesSidebar.category.Modules": {
+    "message": "Module",
+    "description": "The label for category 'Modules' in sidebar 'devicesSidebar'"
+  },
+  "sidebar.devicesSidebar.doc.Boilers": {
+    "message": "Kessel",
+    "description": "The label for the doc item 'Boilers' in sidebar 'devicesSidebar', linking to the doc Boilers"
+  },
+  "sidebar.devicesSidebar.doc.Heat Pumps": {
+    "message": "Wärmepumpen",
+    "description": "The label for the doc item 'Heat Pumps' in sidebar 'devicesSidebar', linking to the doc Heat-Pumps"
+  },
+  "sidebar.devicesSidebar.doc.Thermostats": {
+    "message": "Thermostate",
+    "description": "The label for the doc item 'Thermostats' in sidebar 'devicesSidebar', linking to the doc Thermostats"
+  },
+  "sidebar.devicesSidebar.doc.Controllers": {
+    "message": "Controller-Module",
+    "description": "The label for the doc item 'Controllers' in sidebar 'devicesSidebar', linking to the doc Controllers"
+  },
+  "sidebar.devicesSidebar.doc.Mixer Modules": {
+    "message": "Mischermodule",
+    "description": "The label for the doc item 'Mixer Modules' in sidebar 'devicesSidebar', linking to the doc Mixer-Modules"
+  },
+  "sidebar.devicesSidebar.doc.Solar Modules": {
+    "message": "Solarmodule",
+    "description": "The label for the doc item 'Solar Modules' in sidebar 'devicesSidebar', linking to the doc Solar-Modules"
+  },
+  "sidebar.devicesSidebar.doc.Gateways": {
+    "message": "Gateway-Module",
+    "description": "The label for the doc item 'Gateways' in sidebar 'devicesSidebar', linking to the doc Gateways"
+  },
+  "sidebar.devicesSidebar.doc.Connect Modules": {
+    "message": "Connect-Module",
+    "description": "The label for the doc item 'Connect Modules' in sidebar 'devicesSidebar', linking to the doc Connect"
+  },
+  "sidebar.devicesSidebar.doc.Switch Modules": {
+    "message": "Schaltmodule",
+    "description": "The label for the doc item 'Switch Modules' in sidebar 'devicesSidebar', linking to the doc Switches"
+  },
+  "sidebar.devicesSidebar.doc.Extension Modules": {
+    "message": "Erweiterungsmodule",
+    "description": "The label for the doc item 'Extension Modules' in sidebar 'devicesSidebar', linking to the doc Extension"
+  },
+  "sidebar.devicesSidebar.doc.Alert Modules": {
+    "message": "Alarmmodule",
+    "description": "The label for the doc item 'Alert Modules' in sidebar 'devicesSidebar', linking to the doc Alert"
+  },
+  "sidebar.integrationsSidebar.category.Home automation": {
+    "message": "Hausautomation",
+    "description": "The label for category 'Home automation' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.category.Monitoring": {
+    "message": "Monitoring",
+    "description": "The label for category 'Monitoring' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.category.Modbus": {
+    "message": "Modbus",
+    "description": "The label for category 'Modbus' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.doc.Home Assistant": {
+    "message": "Home Assistant",
+    "description": "The label for the doc item 'Home Assistant' in sidebar 'integrationsSidebar', linking to the doc Home-Assistant"
+  },
+  "sidebar.integrationsSidebar.doc.openHAB": {
+    "message": "openHAB",
+    "description": "The label for the doc item 'openHAB' in sidebar 'integrationsSidebar', linking to the doc openHAB"
+  },
+  "sidebar.integrationsSidebar.doc.Domoticz": {
+    "message": "Domoticz",
+    "description": "The label for the doc item 'Domoticz' in sidebar 'integrationsSidebar', linking to the doc Domoticz"
+  },
+  "sidebar.integrationsSidebar.doc.ioBroker": {
+    "message": "ioBroker",
+    "description": "The label for the doc item 'ioBroker' in sidebar 'integrationsSidebar', linking to the doc IOBroker"
+  },
+  "sidebar.integrationsSidebar.doc.Loxone": {
+    "message": "Loxone",
+    "description": "The label for the doc item 'Loxone' in sidebar 'integrationsSidebar', linking to the doc Loxone"
+  },
+  "sidebar.integrationsSidebar.doc.openWB": {
+    "message": "openWB",
+    "description": "The label for the doc item 'openWB' in sidebar 'integrationsSidebar', linking to the doc openWB"
+  },
+  "sidebar.integrationsSidebar.doc.Grafana": {
+    "message": "Grafana",
+    "description": "The label for the doc item 'Grafana' in sidebar 'integrationsSidebar', linking to the doc Grafana"
+  },
+  "sidebar.integrationsSidebar.doc.Prometheus": {
+    "message": "Prometheus",
+    "description": "The label for the doc item 'Prometheus' in sidebar 'integrationsSidebar', linking to the doc Prometheus"
+  },
+  "sidebar.integrationsSidebar.doc.Settings": {
+    "message": "Einstellungen",
+    "description": "The label for the doc item 'Settings' in sidebar 'integrationsSidebar', linking to the doc Modbus-Settings"
+  },
+  "sidebar.integrationsSidebar.doc.Entity Registers": {
+    "message": "Entitätsregister",
+    "description": "The label for the doc item 'Entity Registers' in sidebar 'integrationsSidebar', linking to the doc Modbus-Entity-Registers"
+  },
+  "sidebar.integrationsSidebar.doc.Register Blocks": {
+    "message": "Registerblöcke",
+    "description": "The label for the doc item 'Register Blocks' in sidebar 'integrationsSidebar', linking to the doc Modbus-Register-Blocks"
+  },
+  "sidebar.integrationsSidebar.doc.Server IDs": {
+    "message": "Server-IDs",
+    "description": "The label for the doc item 'Server IDs' in sidebar 'integrationsSidebar', linking to the doc Modbus-Server-IDs"
+  },
+  "sidebar.integrationsSidebar.doc.System Server": {
+    "message": "Systemserver",
+    "description": "The label for the doc item 'System Server' in sidebar 'integrationsSidebar', linking to the doc Modbus-System-Server"
+  },
+  "sidebar.helpSidebar.link.Fault code lookup": {
+    "message": "Fehlercode nachschlagen",
+    "description": "The label for link 'Fault code lookup' in sidebar 'helpSidebar', linking to '/faultcode-lookup'"
+  },
+  "sidebar.helpSidebar.doc.Getting Support": {
+    "message": "Unterstützung erhalten",
+    "description": "The label for the doc item 'Getting Support' in sidebar 'helpSidebar', linking to the doc Support"
+  },
+  "sidebar.helpSidebar.doc.Troubleshooting": {
+    "message": "Fehlersuche",
+    "description": "The label for the doc item 'Troubleshooting' in sidebar 'helpSidebar', linking to the doc Troubleshooting"
+  },
+  "sidebar.helpSidebar.doc.FAQ": {
+    "message": "FAQ",
+    "description": "The label for the doc item 'FAQ' in sidebar 'helpSidebar', linking to the doc FAQ"
+  },
+  "sidebar.helpSidebar.doc.Tips and Tricks": {
+    "message": "Tipps und Tricks",
+    "description": "The label for the doc item 'Tips and Tricks' in sidebar 'helpSidebar', linking to the doc tips-and-tricks"
+  },
+  "sidebar.helpSidebar.doc.About EMS-ESP": {
+    "message": "Über EMS-ESP",
+    "description": "The label for the doc item 'About EMS-ESP' in sidebar 'helpSidebar', linking to the doc About"
+  },
+  "sidebar.developersSidebar.category.Contribute": {
+    "message": "Mitmachen",
+    "description": "The label for category 'Contribute' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.category.Translations and fault codes": {
+    "message": "Übersetzungen und Fehlercodes",
+    "description": "The label for category 'Translations and fault codes' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.category.EMS protocol": {
+    "message": "EMS-Protokoll",
+    "description": "The label for category 'EMS protocol' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.link.WebUI Translation Editor": {
+    "message": "WebUI-Übersetzungseditor",
+    "description": "The label for link 'WebUI Translation Editor' in sidebar 'developersSidebar', linking to '/webui-translation-editor'"
+  },
+  "sidebar.developersSidebar.link.Entity Translation Editor": {
+    "message": "Entitäten-Übersetzungseditor",
+    "description": "The label for link 'Entity Translation Editor' in sidebar 'developersSidebar', linking to '/entity-translation-editor'"
+  },
+  "sidebar.developersSidebar.link.Fault Code Editor": {
+    "message": "Fehlercode-Editor",
+    "description": "The label for link 'Fault Code Editor' in sidebar 'developersSidebar', linking to '/faultcode-editor'"
+  },
+  "sidebar.developersSidebar.doc.Contributing": {
+    "message": "Mitwirken",
+    "description": "The label for the doc item 'Contributing' in sidebar 'developersSidebar', linking to the doc Contributing"
+  },
+  "sidebar.developersSidebar.doc.Building the firmware": {
+    "message": "Firmware erstellen",
+    "description": "The label for the doc item 'Building the firmware' in sidebar 'developersSidebar', linking to the doc Building"
+  },
+  "sidebar.developersSidebar.doc.Adding Languages": {
+    "message": "Sprachen hinzufügen",
+    "description": "The label for the doc item 'Adding Languages' in sidebar 'developersSidebar', linking to the doc Adding-Languages"
+  },
+  "sidebar.developersSidebar.doc.Adding Fault Codes": {
+    "message": "Fehlercodes hinzufügen",
+    "description": "The label for the doc item 'Adding Fault Codes' in sidebar 'developersSidebar', linking to the doc Adding-Faultcodes"
+  },
+  "sidebar.developersSidebar.doc.The EMS bus explained": {
+    "message": "Der EMS-Bus erklärt",
+    "description": "The label for the doc item 'The EMS bus explained' in sidebar 'developersSidebar', linking to the doc EMS-bus"
+  },
+  "sidebar.developersSidebar.doc.EMS Telegrams": {
+    "message": "EMS-Telegramme",
+    "description": "The label for the doc item 'EMS Telegrams' in sidebar 'developersSidebar', linking to the doc EMS-Telegrams"
+  },
+  "sidebar.developersSidebar.doc.EMS library": {
+    "message": "EMS-Bibliothek",
+    "description": "The label for the doc item 'EMS library' in sidebar 'developersSidebar', linking to the doc ems-library"
   }
 }

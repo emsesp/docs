@@ -121,6 +121,8 @@ const config = {
           routeBasePath: '/',
           // SEO: Breadcrumbs for better navigation
           breadcrumbs: true,
+          // Always the English source: the other locales are generated from it
+          editUrl: 'https://github.com/emsesp/docs/edit/main/',
         },
         blog: false,
         theme: {
@@ -184,219 +186,34 @@ const config = {
         hideOnScroll: false,
         items: [
           {
-            type: 'dropdown',
+            type: 'docSidebar',
+            sidebarId: 'docsSidebar',
             label: 'Docs',
             position: 'left',
-            items: [
-              {
-                label: 'Getting Started',
-                to: 'Getting-Started',
-              },
-              {
-                label: 'Installing',
-                to: 'Installing',
-              },
-              {
-                label: 'Configuring',
-                to: 'Configuring',
-              },
-              {
-                label: 'WebUI',
-                to: 'WebUI',
-              },
-              {
-                label: 'MQTT',
-                to: 'MQTT',
-              },
-              {
-                label: 'Commands',
-                to: 'Commands',
-              },
-              {
-                label: 'Profiles',
-                to: 'Profiles',
-              },
-              {
-                label: 'Alerts',
-                to: 'Alerts',
-              },
-              {
-                label: 'Spot Price',
-                to: 'Spot-Price',
-              },
-              {
-                label: 'Console',
-                to: 'Console',
-              },
-              {
-                label: 'Special Functions',
-                to: 'Special-Functions',
-              },
-            ],
           },
           {
-            type: 'dropdown',
+            type: 'docSidebar',
+            sidebarId: 'devicesSidebar',
             label: 'Devices',
             position: 'left',
-            items: [
-              {
-                label: 'All Devices and Entities',
-                to: 'All-Entities',
-              },
-              {
-                label: 'Boilers',
-                to: 'Boilers',
-              },
-              {
-                label: 'Thermostats',
-                to: 'Thermostats',
-              },
-              {
-                label: 'Controller Modules',
-                to: 'Controllers',
-              },
-              {
-                label: 'Heat Pumps',
-                to: 'Heat-Pumps',
-              },
-              {
-                label: 'Alert Modules',
-                to: 'Alert',
-              },
-              {
-                label: 'Connect Modules',
-                to: 'Connect',
-              },
-              {
-                label: 'Extension Modules',
-                to: 'Extension',
-              },
-              {
-                label: 'Gateway Modules',
-                to: 'Gateways',
-              },
-              {
-                label: 'Mixer Modules',
-                to: 'Mixer-Modules',
-              },
-              {
-                label: 'Solar Modules',
-                to: 'Solar-Modules',
-              },
-              {
-                label: 'Switch Modules',
-                to: 'Switches',
-              },
-            ],
           },
           {
-            type: 'dropdown',
+            type: 'docSidebar',
+            sidebarId: 'integrationsSidebar',
             label: 'Integrations',
             position: 'left',
-            items: [
-              {
-                label: 'Home Assistant',
-                to: 'Home-Assistant',
-              },
-              {
-                label: 'IOBroker',
-                to: 'IOBroker',
-              },
-              {
-                label: 'Domoticz',
-                to: 'Domoticz',
-              },
-              {
-                label: 'openHAB',
-                to: 'openHAB',
-              },
-              {
-                label: 'Loxone',
-                to: 'Loxone',
-              },
-              {
-                label: 'openWB',
-                to: 'openWB',
-              },
-              {
-                label: 'Grafana',
-                to: 'Grafana',
-              },
-              {
-                label: 'Prometheus',
-                to: 'Prometheus',
-              },
-              {
-                label: 'Modbus',
-                to: 'Modbus',
-              },
-            ],
           },
           {
-            type: 'dropdown',
+            type: 'docSidebar',
+            sidebarId: 'helpSidebar',
             label: 'Support',
             position: 'left',
-            items: [
-              {
-                label: 'Getting Support',
-                to: 'Support',
-              },
-              {
-                label: 'Troubleshooting',
-                to: 'Troubleshooting',
-              },
-              {
-                label: 'FAQ',
-                to: 'FAQ',
-              },
-              {
-                label: 'Tips and Tricks',
-                to: 'tips-and-tricks',
-              },
-              {
-                label: 'About EMS-ESP',
-                to: 'About',
-              },
-            ],
           },
           {
-            type: 'dropdown',
+            type: 'docSidebar',
+            sidebarId: 'developersSidebar',
             label: 'Developers',
             position: 'left',
-            items: [
-              {
-                label: 'Building the firmware',
-                to: 'Building',
-              },
-              {
-                label: 'Adding Languages',
-                to: 'Adding-Languages',
-              },
-              {
-                label: 'Adding Fault Codes',
-                to: 'Adding-Faultcodes',
-              },
-              {
-                label: 'EMS Telegrams',
-                to: 'EMS-Telegrams',
-              },
-              {
-                label: 'The EMS bus explained',
-                to: 'EMS-bus',
-              },
-              {
-                label: 'EMS library',
-                to: 'ems-library',
-              },
-              {
-                label: 'Contributing',
-                to: 'Contributing',
-              },
-              {
-                label: 'Release History',
-                to: 'Version-Release-History',
-              },
-            ],
           },
           {
             type: 'localeDropdown',
@@ -424,6 +241,35 @@ const config = {
       },
       footer: {
         style: 'dark',
+        links: [
+          {
+            title: 'Start',
+            items: [
+              { label: 'Getting Started', to: '/Getting-Started' },
+              { label: 'Installing', to: '/Installing' },
+              { label: 'Live demo', href: 'https://demo.emsesp.org' },
+              { label: 'Release History', to: '/Version-Release-History' },
+            ],
+          },
+          {
+            title: 'Look up',
+            items: [
+              { label: 'All Devices and Entities', to: '/All-Entities' },
+              { label: 'Fault code lookup', to: '/faultcode-lookup' },
+              { label: 'Commands and API', to: '/Commands' },
+              { label: 'Troubleshooting', to: '/Troubleshooting' },
+            ],
+          },
+          {
+            title: 'Community',
+            items: [
+              { label: 'Discord', href: 'https://discord.gg/GP9DPSgeJq' },
+              { label: 'Discussions', href: 'https://github.com/emsesp/EMS-ESP32/discussions' },
+              { label: 'Issues', href: 'https://github.com/emsesp/EMS-ESP32/issues' },
+              { label: 'Contributing', to: '/Contributing' },
+            ],
+          },
+        ],
         copyright: `Copyright © ${new Date().getFullYear()} EMS-ESP`,
       },
       prism: {

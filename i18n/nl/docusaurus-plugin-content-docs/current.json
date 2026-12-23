@@ -18,5 +18,277 @@
   "sidebar.devicesSidebar.doc.All Devices and Entities": {
     "message": "Alle apparaten en entiteiten",
     "description": "The label for the doc item 'All Devices and Entities' in sidebar 'devicesSidebar', linking to the doc All-Entities"
+  },
+  "sidebar.docsSidebar.category.Get started": {
+    "message": "Aan de slag",
+    "description": "The label for category 'Get started' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Features": {
+    "message": "Functies",
+    "description": "The label for category 'Features' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Control and API": {
+    "message": "Bediening en API",
+    "description": "The label for category 'Control and API' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Updates and recovery": {
+    "message": "Updates en herstel",
+    "description": "The label for category 'Updates and recovery' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.link.Upgrading the firmware": {
+    "message": "De firmware bijwerken",
+    "description": "The label for link 'Upgrading the firmware' in sidebar 'docsSidebar', linking to '/FAQ#upgrading-the-firmware'"
+  },
+  "sidebar.docsSidebar.link.Recovery App": {
+    "message": "Herstel-app",
+    "description": "The label for link 'Recovery App' in sidebar 'docsSidebar', linking to '/FAQ#recovery-app'"
+  },
+  "sidebar.docsSidebar.link.After a crash": {
+    "message": "Na een crash",
+    "description": "The label for link 'After a crash' in sidebar 'docsSidebar', linking to '/FAQ#what-to-do-when-ems-esp-crashes'"
+  },
+  "sidebar.docsSidebar.doc.Getting Started": {
+    "message": "Aan de slag",
+    "description": "The label for the doc item 'Getting Started' in sidebar 'docsSidebar', linking to the doc Getting-Started"
+  },
+  "sidebar.docsSidebar.doc.Installing": {
+    "message": "Installatie",
+    "description": "The label for the doc item 'Installing' in sidebar 'docsSidebar', linking to the doc Installing"
+  },
+  "sidebar.docsSidebar.doc.Configuring": {
+    "message": "Configureren",
+    "description": "The label for the doc item 'Configuring' in sidebar 'docsSidebar', linking to the doc Configuring"
+  },
+  "sidebar.docsSidebar.doc.Web interface": {
+    "message": "Webinterface",
+    "description": "The label for the doc item 'Web interface' in sidebar 'docsSidebar', linking to the doc WebUI"
+  },
+  "sidebar.docsSidebar.doc.Securing your gateway": {
+    "message": "Je gateway beveiligen",
+    "description": "The label for the doc item 'Securing your gateway' in sidebar 'docsSidebar', linking to the doc Securing"
+  },
+  "sidebar.docsSidebar.doc.Profiles": {
+    "message": "Profielen",
+    "description": "The label for the doc item 'Profiles' in sidebar 'docsSidebar', linking to the doc Profiles"
+  },
+  "sidebar.docsSidebar.doc.Alerts": {
+    "message": "Waarschuwingen",
+    "description": "The label for the doc item 'Alerts' in sidebar 'docsSidebar', linking to the doc Alerts"
+  },
+  "sidebar.docsSidebar.doc.Spot Price": {
+    "message": "Spotprijs",
+    "description": "The label for the doc item 'Spot Price' in sidebar 'docsSidebar', linking to the doc Spot-Price"
+  },
+  "sidebar.docsSidebar.doc.Special Functions": {
+    "message": "Speciale functies",
+    "description": "The label for the doc item 'Special Functions' in sidebar 'docsSidebar', linking to the doc Special-Functions"
+  },
+  "sidebar.docsSidebar.doc.Commands and API": {
+    "message": "Commando's en API",
+    "description": "The label for the doc item 'Commands and API' in sidebar 'docsSidebar', linking to the doc Commands"
+  },
+  "sidebar.docsSidebar.doc.MQTT": {
+    "message": "MQTT",
+    "description": "The label for the doc item 'MQTT' in sidebar 'docsSidebar', linking to the doc MQTT"
+  },
+  "sidebar.docsSidebar.doc.Console": {
+    "message": "Console",
+    "description": "The label for the doc item 'Console' in sidebar 'docsSidebar', linking to the doc Console"
+  },
+  "sidebar.docsSidebar.doc.Release History": {
+    "message": "Versiegeschiedenis",
+    "description": "The label for the doc item 'Release History' in sidebar 'docsSidebar', linking to the doc Version-Release-History"
+  },
+  "sidebar.devicesSidebar.category.Heating": {
+    "message": "Verwarming",
+    "description": "The label for category 'Heating' in sidebar 'devicesSidebar'"
+  },
+  "sidebar.devicesSidebar.category.Modules": {
+    "message": "Modules",
+    "description": "The label for category 'Modules' in sidebar 'devicesSidebar'"
+  },
+  "sidebar.devicesSidebar.doc.Boilers": {
+    "message": "Ketels",
+    "description": "The label for the doc item 'Boilers' in sidebar 'devicesSidebar', linking to the doc Boilers"
+  },
+  "sidebar.devicesSidebar.doc.Heat Pumps": {
+    "message": "Warmtepompen",
+    "description": "The label for the doc item 'Heat Pumps' in sidebar 'devicesSidebar', linking to the doc Heat-Pumps"
+  },
+  "sidebar.devicesSidebar.doc.Thermostats": {
+    "message": "Thermostaten",
+    "description": "The label for the doc item 'Thermostats' in sidebar 'devicesSidebar', linking to the doc Thermostats"
+  },
+  "sidebar.devicesSidebar.doc.Controllers": {
+    "message": "Regelaars",
+    "description": "The label for the doc item 'Controllers' in sidebar 'devicesSidebar', linking to the doc Controllers"
+  },
+  "sidebar.devicesSidebar.doc.Mixer Modules": {
+    "message": "Mengmodules",
+    "description": "The label for the doc item 'Mixer Modules' in sidebar 'devicesSidebar', linking to the doc Mixer-Modules"
+  },
+  "sidebar.devicesSidebar.doc.Solar Modules": {
+    "message": "Zonnemodules",
+    "description": "The label for the doc item 'Solar Modules' in sidebar 'devicesSidebar', linking to the doc Solar-Modules"
+  },
+  "sidebar.devicesSidebar.doc.Gateways": {
+    "message": "Gateways",
+    "description": "The label for the doc item 'Gateways' in sidebar 'devicesSidebar', linking to the doc Gateways"
+  },
+  "sidebar.devicesSidebar.doc.Connect Modules": {
+    "message": "Connect-modules",
+    "description": "The label for the doc item 'Connect Modules' in sidebar 'devicesSidebar', linking to the doc Connect"
+  },
+  "sidebar.devicesSidebar.doc.Switch Modules": {
+    "message": "Schakelmodules",
+    "description": "The label for the doc item 'Switch Modules' in sidebar 'devicesSidebar', linking to the doc Switches"
+  },
+  "sidebar.devicesSidebar.doc.Extension Modules": {
+    "message": "Uitbreidingsmodules",
+    "description": "The label for the doc item 'Extension Modules' in sidebar 'devicesSidebar', linking to the doc Extension"
+  },
+  "sidebar.devicesSidebar.doc.Alert Modules": {
+    "message": "Alarmmodules",
+    "description": "The label for the doc item 'Alert Modules' in sidebar 'devicesSidebar', linking to the doc Alert"
+  },
+  "sidebar.integrationsSidebar.category.Home automation": {
+    "message": "Domotica",
+    "description": "The label for category 'Home automation' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.category.Monitoring": {
+    "message": "Monitoring",
+    "description": "The label for category 'Monitoring' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.category.Modbus": {
+    "message": "Modbus",
+    "description": "The label for category 'Modbus' in sidebar 'integrationsSidebar'"
+  },
+  "sidebar.integrationsSidebar.doc.Home Assistant": {
+    "message": "Home Assistant",
+    "description": "The label for the doc item 'Home Assistant' in sidebar 'integrationsSidebar', linking to the doc Home-Assistant"
+  },
+  "sidebar.integrationsSidebar.doc.openHAB": {
+    "message": "openHAB",
+    "description": "The label for the doc item 'openHAB' in sidebar 'integrationsSidebar', linking to the doc openHAB"
+  },
+  "sidebar.integrationsSidebar.doc.Domoticz": {
+    "message": "Domoticz",
+    "description": "The label for the doc item 'Domoticz' in sidebar 'integrationsSidebar', linking to the doc Domoticz"
+  },
+  "sidebar.integrationsSidebar.doc.ioBroker": {
+    "message": "ioBroker",
+    "description": "The label for the doc item 'ioBroker' in sidebar 'integrationsSidebar', linking to the doc IOBroker"
+  },
+  "sidebar.integrationsSidebar.doc.Loxone": {
+    "message": "Loxone",
+    "description": "The label for the doc item 'Loxone' in sidebar 'integrationsSidebar', linking to the doc Loxone"
+  },
+  "sidebar.integrationsSidebar.doc.openWB": {
+    "message": "openWB",
+    "description": "The label for the doc item 'openWB' in sidebar 'integrationsSidebar', linking to the doc openWB"
+  },
+  "sidebar.integrationsSidebar.doc.Grafana": {
+    "message": "Grafana",
+    "description": "The label for the doc item 'Grafana' in sidebar 'integrationsSidebar', linking to the doc Grafana"
+  },
+  "sidebar.integrationsSidebar.doc.Prometheus": {
+    "message": "Prometheus",
+    "description": "The label for the doc item 'Prometheus' in sidebar 'integrationsSidebar', linking to the doc Prometheus"
+  },
+  "sidebar.integrationsSidebar.doc.Settings": {
+    "message": "Instellingen",
+    "description": "The label for the doc item 'Settings' in sidebar 'integrationsSidebar', linking to the doc Modbus-Settings"
+  },
+  "sidebar.integrationsSidebar.doc.Entity Registers": {
+    "message": "Entiteitregisters",
+    "description": "The label for the doc item 'Entity Registers' in sidebar 'integrationsSidebar', linking to the doc Modbus-Entity-Registers"
+  },
+  "sidebar.integrationsSidebar.doc.Register Blocks": {
+    "message": "Registerblokken",
+    "description": "The label for the doc item 'Register Blocks' in sidebar 'integrationsSidebar', linking to the doc Modbus-Register-Blocks"
+  },
+  "sidebar.integrationsSidebar.doc.Server IDs": {
+    "message": "Server-ID's",
+    "description": "The label for the doc item 'Server IDs' in sidebar 'integrationsSidebar', linking to the doc Modbus-Server-IDs"
+  },
+  "sidebar.integrationsSidebar.doc.System Server": {
+    "message": "Systeemserver",
+    "description": "The label for the doc item 'System Server' in sidebar 'integrationsSidebar', linking to the doc Modbus-System-Server"
+  },
+  "sidebar.helpSidebar.link.Fault code lookup": {
+    "message": "Foutcode opzoeken",
+    "description": "The label for link 'Fault code lookup' in sidebar 'helpSidebar', linking to '/faultcode-lookup'"
+  },
+  "sidebar.helpSidebar.doc.Getting Support": {
+    "message": "Ondersteuning krijgen",
+    "description": "The label for the doc item 'Getting Support' in sidebar 'helpSidebar', linking to the doc Support"
+  },
+  "sidebar.helpSidebar.doc.Troubleshooting": {
+    "message": "Probleemoplossing",
+    "description": "The label for the doc item 'Troubleshooting' in sidebar 'helpSidebar', linking to the doc Troubleshooting"
+  },
+  "sidebar.helpSidebar.doc.FAQ": {
+    "message": "FAQ",
+    "description": "The label for the doc item 'FAQ' in sidebar 'helpSidebar', linking to the doc FAQ"
+  },
+  "sidebar.helpSidebar.doc.Tips and Tricks": {
+    "message": "Tips en trucs",
+    "description": "The label for the doc item 'Tips and Tricks' in sidebar 'helpSidebar', linking to the doc tips-and-tricks"
+  },
+  "sidebar.helpSidebar.doc.About EMS-ESP": {
+    "message": "Over EMS-ESP",
+    "description": "The label for the doc item 'About EMS-ESP' in sidebar 'helpSidebar', linking to the doc About"
+  },
+  "sidebar.developersSidebar.category.Contribute": {
+    "message": "Bijdragen",
+    "description": "The label for category 'Contribute' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.category.Translations and fault codes": {
+    "message": "Vertalingen en foutcodes",
+    "description": "The label for category 'Translations and fault codes' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.category.EMS protocol": {
+    "message": "EMS-protocol",
+    "description": "The label for category 'EMS protocol' in sidebar 'developersSidebar'"
+  },
+  "sidebar.developersSidebar.link.WebUI Translation Editor": {
+    "message": "WebUI-vertaaleditor",
+    "description": "The label for link 'WebUI Translation Editor' in sidebar 'developersSidebar', linking to '/webui-translation-editor'"
+  },
+  "sidebar.developersSidebar.link.Entity Translation Editor": {
+    "message": "Entiteitvertaaleditor",
+    "description": "The label for link 'Entity Translation Editor' in sidebar 'developersSidebar', linking to '/entity-translation-editor'"
+  },
+  "sidebar.developersSidebar.link.Fault Code Editor": {
+    "message": "Foutcode-editor",
+    "description": "The label for link 'Fault Code Editor' in sidebar 'developersSidebar', linking to '/faultcode-editor'"
+  },
+  "sidebar.developersSidebar.doc.Contributing": {
+    "message": "Bijdragen",
+    "description": "The label for the doc item 'Contributing' in sidebar 'developersSidebar', linking to the doc Contributing"
+  },
+  "sidebar.developersSidebar.doc.Building the firmware": {
+    "message": "Firmware bouwen",
+    "description": "The label for the doc item 'Building the firmware' in sidebar 'developersSidebar', linking to the doc Building"
+  },
+  "sidebar.developersSidebar.doc.Adding Languages": {
+    "message": "Talen toevoegen",
+    "description": "The label for the doc item 'Adding Languages' in sidebar 'developersSidebar', linking to the doc Adding-Languages"
+  },
+  "sidebar.developersSidebar.doc.Adding Fault Codes": {
+    "message": "Foutcodes toevoegen",
+    "description": "The label for the doc item 'Adding Fault Codes' in sidebar 'developersSidebar', linking to the doc Adding-Faultcodes"
+  },
+  "sidebar.developersSidebar.doc.The EMS bus explained": {
+    "message": "De EMS-bus uitgelegd",
+    "description": "The label for the doc item 'The EMS bus explained' in sidebar 'developersSidebar', linking to the doc EMS-bus"
+  },
+  "sidebar.developersSidebar.doc.EMS Telegrams": {
+    "message": "EMS-telegrammen",
+    "description": "The label for the doc item 'EMS Telegrams' in sidebar 'developersSidebar', linking to the doc EMS-Telegrams"
+  },
+  "sidebar.developersSidebar.doc.EMS library": {
+    "message": "EMS-bibliotheek",
+    "description": "The label for the doc item 'EMS library' in sidebar 'developersSidebar', linking to the doc ems-library"
   }
 }

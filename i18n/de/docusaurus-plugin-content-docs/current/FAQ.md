@@ -12,7 +12,7 @@ Durch ein Zurücksetzen auf die Werkseinstellungen werden alle EMS-ESP-Einstellu
 
 - Klicken Sie in der Web-Benutzeroberfläche als Administrator auf der Seite **Einstellungen > Version** auf **Werkseinstellungen zurücksetzen**.
 - Geben Sie in der Konsole als Administrator `call system format` ein.
-- Mit der GPIO-Taste (standardmäßig auf allen BBQKees-Boards aktiviert): Halten Sie die Taste etwa 10 Sekunden lang gedrückt. Die LED blinkt 5 Sekunden lang gelb, danach werden die Einstellungen gelöscht. Ab Version 3.9.x startet das Board stattdessen über die Taste neu im Modus [Recovery App](#wiederherstellungs-app), wo Sie sich anmelden und auf **Factory Reset** klicken.
+- Mit der GPIO-Taste (standardmäßig auf allen BBQKees-Boards aktiviert): Halten Sie die Taste etwa 10 Sekunden lang gedrückt. Die LED blinkt 5 Sekunden lang gelb, danach werden die Einstellungen gelöscht. Ab Version 3.9.x startet das Board stattdessen über die Taste neu im Modus [Recovery App](#recovery-app), wo Sie sich anmelden und auf **Factory Reset** klicken.
 
 Keine dieser Methoden funktioniert, wenn die Werksrücksetzung in den EMS-ESP-Einstellungen deaktiviert ist.
 
@@ -137,7 +137,7 @@ Wenn Sie Bedenken hinsichtlich des Energieverbrauchs des ESP32-Chips haben und d
 
 Beachten Sie, dass dies die Leistung des ESP32-Chips beeinträchtigt und zu Stabilitätsproblemen führen kann.
 
-## Aktualisierung der Firmware
+## Aktualisierung der Firmware \{#upgrading-the-firmware\}
 
 Bei einem Upgrade oder Downgrade zwischen verschiedenen EMS-ESP-Versionen übernimmt EMS-ESP die Migration der Einstellungen, um die Kompatibilität mit der neu installierten Version zu gewährleisten. Eine Rückkehr von 3.10.0 zu einer älteren Version bildet hier eine Ausnahme; siehe [Going back to an older version](#zurück-zu-einer-älteren-version).
 
@@ -199,14 +199,14 @@ Ab 3.10.0 werden Passwörter in gehashteter Form gespeichert. Ältere Versionen 
 
 #### 1. Installieren Sie die ältere Version
 
-Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://github.com/emsesp/EMS-ESP32/releases) herunter und laden Sie sie unter „Einstellungen > Version“ oder über den [Recovery App](#wiederherstellungs-app) hoch. Versionen vor 3.10.0 sind nicht signiert, daher meldet EMS-ESP: „Dies ist kein offizieller EMS-ESP-Build“: Klicken Sie auf „Trotzdem installieren“, siehe [Official and custom builds](#offizielle-und-benutzerdefinierte-builds). Sie können die Datei auch über USB mit dem [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) flashen.
+Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://github.com/emsesp/EMS-ESP32/releases) herunter und laden Sie sie unter „Einstellungen > Version“ oder über den [Recovery App](#recovery-app) hoch. Versionen vor 3.10.0 sind nicht signiert, daher meldet EMS-ESP: „Dies ist kein offizieller EMS-ESP-Build“: Klicken Sie auf „Trotzdem installieren“, siehe [Official and custom builds](#offizielle-und-benutzerdefinierte-builds). Sie können die Datei auch über USB mit dem [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) flashen.
 
 #### 2. Melden Sie sich erneut an
 
 **Mit der Systemsicherung, die Sie vor dem Upgrade erstellt haben.** Es muss sich um eine Sicherung handeln, die unter 3.8.x oder 3.9.x erstellt wurde. Eine unter 3.10.0 erstellte Sicherung hilft nicht weiter, da sie keine Passwörter enthält oder nur die gehashte Version davon.
 
 1. Führen Sie einen Werksreset durch. Da Sie sich noch nicht bei der Web-Benutzeroberfläche anmelden können, nutzen Sie eine der folgenden Möglichkeiten:
-   - Unter 3.9.x mit dem [Recovery App](#wiederherstellungs-app) (16-MB-Platinen): Die Recovery-App 1.1.0 bleibt installiert, wenn Sie zurückkehren, und akzeptiert weiterhin Ihr übliches Administratorpasswort. Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, um die App zu starten, melden Sie sich an und klicken Sie auf **Factory Reset**.
+   - Unter 3.9.x mit dem [Recovery App](#recovery-app) (16-MB-Platinen): Die Recovery-App 1.1.0 bleibt installiert, wenn Sie zurückkehren, und akzeptiert weiterhin Ihr übliches Administratorpasswort. Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, um die App zu starten, melden Sie sich an und klicken Sie auf **Factory Reset**.
    - Bei Version 3.8.x: Halten Sie die GPIO-Taste etwa 10 Sekunden lang gedrückt, wodurch sofort ein Werksreset durchgeführt wird.
    - die serielle Konsole: `su` mit dem Passwort `ems-esp-neo` (siehe unten), dann `call system format`.
 2. Stellen Sie eine Verbindung zum EMS-ESP-Zugangspunkt her, melden Sie sich mit dem werkseitig voreingestellten Benutzernamen `admin` und dem Passwort `admin` an und laden Sie das Backup unter „Einstellungen“ > Download/Upload hoch.
@@ -262,7 +262,7 @@ Ab 3.10.0 kann die Firmware nur noch über eine URL einer EMS-ESP-Version auf Gi
 
 ### Firmware-Rollback \{#firmware-rollback\}
 
-Ab 3.9.1 wird eine neu installierte Firmware erst dann beibehalten, wenn sie 2 Minuten lang gelaufen ist. Sollte sie vorher abstürzen oder neu starten, kehrt das Gateway zur zuvor ausgeführten Firmware zurück. Ist keine vorhanden, starten Boards mit dem [Recovery App](#wiederherstellungs-app) stattdessen die Recovery-App. Dies funktioniert auf allen Boards, auch auf den 4-MB-Modellen, da EMS-ESP immer über zwei Firmware-Partitionen verfügt (`app0` und `app1`).
+Ab 3.9.1 wird eine neu installierte Firmware erst dann beibehalten, wenn sie 2 Minuten lang gelaufen ist. Sollte sie vorher abstürzen oder neu starten, kehrt das Gateway zur zuvor ausgeführten Firmware zurück. Ist keine vorhanden, starten Boards mit dem [Recovery App](#recovery-app) stattdessen die Recovery-App. Dies funktioniert auf allen Boards, auch auf den 4-MB-Modellen, da EMS-ESP immer über zwei Firmware-Partitionen verfügt (`app0` und `app1`).
 
 Dies gilt für Firmware, die installiert wird, während EMS-ESP oder die Recovery-App ausgeführt wird: beim Hochladen einer Datei über die Web-Benutzeroberfläche, beim Installieren einer Version aus der Versionsliste der Web-Benutzeroberfläche oder beim Hochladen in der Recovery-App. Das Flashen über USB mit [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) oder esptool wird nicht überprüft; diese Firmware wird sofort beibehalten.
 
@@ -283,7 +283,7 @@ Die Überprüfung erfolgt durch den Bootloader, das kleine Programm am Anfang de
 
 Nachdem die Firmware bestätigt wurde, überwacht EMS-ESP Systemabstürze: Auf Boards mit der Recovery-App startet es diese, nachdem es fünfmal hintereinander zu einem Systemabsturz gekommen ist (siehe [When it starts](#wann-es-losgeht)).
 
-## Wiederherstellungs-App
+## Wiederherstellungs-App \{#recovery-app\}
 
 Ab 3.9.0 kann auf Boards mit 16 MB oder 32 MB Flash die EMS-ESP Recovery App installiert werden. Es handelt sich um eine kleine, separate Firmware, die in einem eigenen Bereich des Flash-Speichers (der `boot`-Partition) neben den beiden Partitionen für EMS-ESP (`app0` und `app1`) gespeichert ist. Falls EMS-ESP nicht mehr startet oder ein Firmware-Update fehlgeschlagen ist, können Sie mit der Recovery-App das Gateway über einen Browser wieder in Betrieb nehmen, ohne es über USB anzuschließen. Die 4-MB-Boards bieten keinen Platz dafür, siehe [Limitations on 4MB boards](Installing#einschränkungen-bei-4-mb-platinen).
 
@@ -353,7 +353,7 @@ Wenn Sie sich nicht bei der Recovery-App 1.0.0 anmelden können, verwenden Sie d
 
 :::
 
-## Was tun, wenn EMS-ESP abstürzt?
+## Was tun, wenn EMS-ESP abstürzt? \{#what-to-do-when-ems-esp-crashes\}
 
 Aus 3.10.0: Wenn EMS-ESP abstürzt (Panik, `abort()`, Stapelüberlauf oder Watchdog), speichert der ESP32 vor dem Neustart einen Absturz-Dump in seinem Flash-Speicher. Der Dump bleibt nach dem Neustart erhalten und wird so lange aufbewahrt, bis er durch den nächsten Absturz ersetzt wird oder bis Sie ihn löschen.
 

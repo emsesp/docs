@@ -59,39 +59,39 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Edit the program of a UI800, RC300/RC310 or BC400, then override it or stop it from the heating circuit card.</p>
   </div>
   <div>
-    <h2>Fault codes</h2>
+    <h2><Link to="/faultcode-lookup">Fault codes</Link></h2>
     <p>In plain words, with the cause and the remedy, from packs that need no internet.</p>
   </div>
   <div>
-    <h2>Home Assistant</h2>
+    <h2><Link to="/Home-Assistant">Home Assistant</Link></h2>
     <p>Discovery brings the boiler, the thermostat and the sensors, including a notice when firmware can be updated. Domoticz and openHAB use the same MQTT topics.</p>
   </div>
   <div>
-    <h2>Modbus</h2>
+    <h2><Link to="/Modbus">Modbus</Link></h2>
     <p>Register numbers that stay the same, and the API.</p>
   </div>
   <div>
-    <h2>Scheduler</h2>
+    <h2><Link to="/Configuring#scheduling-actions">Scheduler</Link></h2>
     <p>An action on a schedule.</p>
   </div>
   <div>
-    <h2>Alerts</h2>
+    <h2><Link to="/Alerts">Alerts</Link></h2>
     <p>By email, MQTT or webhook.</p>
   </div>
   <div>
-    <h2>Spot price</h2>
+    <h2><Link to="/Spot-Price">Spot price</Link></h2>
     <p>From the day-ahead market.</p>
   </div>
   <div>
-    <h2>Signed firmware</h2>
+    <h2><Link to="/FAQ#upgrading-the-firmware">Signed firmware</Link></h2>
     <p>Signed, and installed from the browser.</p>
   </div>
   <div>
-    <h2>Rollback</h2>
+    <h2><Link to="/FAQ#firmware-rollback">Rollback</Link></h2>
     <p>If an update does not stay up.</p>
   </div>
   <div>
-    <h2>Recovery</h2>
+    <h2><Link to="/FAQ#recovery-app">Recovery</Link></h2>
     <p>A crash dump, and Recovery when the device will not start.</p>
   </div>
 </section>

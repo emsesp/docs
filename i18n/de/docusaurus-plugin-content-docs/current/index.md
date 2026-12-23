@@ -59,39 +59,39 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Bearbeiten Sie das Programm eines UI800, RC300/RC310 oder BC400 und überschreiben oder stoppen Sie es anschließend über die Heizkreiskarte.</p>
   </div>
   <div>
-    <h2>Fehlercodes</h2>
+    <h2><Link to="/faultcode-lookup">Fehlercodes</Link></h2>
     <p>In verständlicher Sprache, mit Ursache und Abhilfe, aus Paketen, die kein Internet benötigen.</p>
   </div>
   <div>
-    <h2>Home Assistant</h2>
+    <h2><Link to="/Home-Assistant">Home Assistant</Link></h2>
     <p>Die Erkennung umfasst den Heizkessel, den Thermostat und die Sensoren, einschließlich einer Benachrichtigung, wenn die Firmware aktualisiert werden kann. Domoticz und openHAB verwenden dieselben MQTT-Themen.</p>
   </div>
   <div>
-    <h2>Modbus</h2>
+    <h2><Link to="/Modbus">Modbus</Link></h2>
     <p>Konstante Registernummern und die API.</p>
   </div>
   <div>
-    <h2>Scheduler</h2>
+    <h2><Link to="/Configuring#scheduling-actions">Scheduler</Link></h2>
     <p>Eine Aktion nach Zeitplan.</p>
   </div>
   <div>
-    <h2>Benachrichtigungen</h2>
+    <h2><Link to="/Alerts">Benachrichtigungen</Link></h2>
     <p>Per E-Mail, MQTT oder Webhook.</p>
   </div>
   <div>
-    <h2>Spotpreis</h2>
+    <h2><Link to="/Spot-Price">Spotpreis</Link></h2>
     <p>Aus dem Day-Ahead-Markt.</p>
   </div>
   <div>
-    <h2>Signierte Firmware</h2>
+    <h2><Link to="/FAQ#upgrading-the-firmware">Signierte Firmware</Link></h2>
     <p>Signiert und über den Browser installiert.</p>
   </div>
   <div>
-    <h2>Rollback</h2>
+    <h2><Link to="/FAQ#firmware-rollback">Rollback</Link></h2>
     <p>Falls ein Update nicht bestehen bleibt.</p>
   </div>
   <div>
-    <h2>Wiederherstellung</h2>
+    <h2><Link to="/FAQ#recovery-app">Wiederherstellung</Link></h2>
     <p>Ein Absturzbericht und Wiederherstellung, wenn das Gerät nicht startet.</p>
   </div>
 </section>
