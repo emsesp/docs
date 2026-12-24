@@ -155,8 +155,8 @@ The URL path is `http://<hostname>/api/` followed by the endpoint
 | `commands`         | `GET`           | outputs your Commands and their values                                    | Read and Write |                            |
 | `commands/<name>`  | `GET` or `POST` | **runs** the Command, with its stored value or the value you send         | Read and Write | `<data>`, optional         |
 | `profiles`         | `GET`           | outputs your Profiles and their number of steps                           | Read           |                            |
-| `profiles/<name>`  | `GET`           | outputs the details of the Profile, but doesn't run it                    | Read           |                            |
-| `profiles/<name>`  | `POST`          | runs the Profile. You must send a value, but it doesn't matter which      | Read and Write | `1`                        |
+| `profiles/info`    | `GET`           | outputs the details of your Profiles                                      | Read           |                            |
+| `profiles/<name>`  | `GET` or `POST` | **runs** the Profile                                                      | Read and Write |                            |
 | `scheduler`        | `GET`           | outputs the schedules and if they are active                              | Read           |                            |
 | `scheduler/<name>` | `POST`          | turns a schedule on or off                                                | Read and Write | `<bool>`                   |
 | `price`            | `GET`           | outputs the Spot Price values                                             | Read           |                            |
