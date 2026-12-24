@@ -10,6 +10,8 @@ Verwenden Sie den Tag [Entity Translation Editor](/entity-translation-editor), u
 
 Verwenden Sie den Link [WebUI Translation Editor](/webui-translation-editor), um die Übersetzungen der Web-Benutzeroberfläche selbst zu bearbeiten. Laden Sie den Ordner `i18n` von [here](https://github.com/emsesp/EMS-ESP32/tree/dev/interface/src/i18n) herunter. Alle Sprachen werden nebeneinander in einer Tabelle angezeigt, wobei auf leere Übersetzungen geprüft wird. Nehmen Sie die Änderungen vor, speichern Sie sie und übertragen Sie sie zurück in das GitHub-Repository.
 
+Die Erläuterungen zu den Fehlercodes haben eine eigene Seite und einen eigenen Editor: siehe [Adding Fault Codes](Adding-Faultcodes).
+
 ## Manuelles Hinzufügen
 
 ### So fügen Sie die Sprache XY zur WebUI hinzu
@@ -40,9 +42,9 @@ import { ReactComponent as XYflag } from 'i18n/XY.svg';
   <MenuItem value="xy">NewLanguage (XY)</MenuItem>
   ```
 
-- Bearbeite Zeile 45 von `src/system.cpp` und füge `EMSESP_LOCALE_XY` an das Array `languages[]` an
+- Bearbeite `src/system.cpp` in Zeile 45 und füge `EMSESP_LOCALE_XY` an das Array `languages[]` an
 - Bearbeite `src/local_translations.h` und füge die Definitionen hinzu, indem du  
   `#define EMSESP_LOCALE_XY "xy"` einfügst
-- Fügen Sie Ihre Übersetzung als `, "your text"` am Ende jedes `MAKE_PSTR_LIST()` innerhalb der Klammer ein; das sollte in etwa so aussehen:
+- Füge deine Übersetzung als `, "your text"` am Ende jedes `MAKE_PSTR_LIST()` innerhalb der Klammer ein; es sollte in etwa so aussehen:
   `MAKE_PSTR_LIST(tag, "en", "de", "nl", "se", "pl", "xy")`
 - Kompilieren, flashen, testen

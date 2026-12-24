@@ -11,9 +11,9 @@
     "message": "Home",
     "description": "Navbar item with label Home"
   },
-  "item.label.Docs": {
-    "message": "Docs",
-    "description": "Navbar item with label Docs"
+  "item.label.Guide": {
+    "message": "Guide",
+    "description": "Navbar item with label Guide"
   },
   "item.label.Devices": {
     "message": "Devices",

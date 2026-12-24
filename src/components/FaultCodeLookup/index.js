@@ -80,10 +80,10 @@ const Entry = ({row, brands, presence, needAll}) => {
       <div className={styles.head}>
         <span className={styles.code}>{row.code}</span>
         <span className={styles.muted}>{row.add !== null ? `additional code ${row.add}` : 'no additional code'}</span>
-        <span className="badge badge--secondary">{row.brandName}</span>
-        {severity && <span className="badge badge--secondary">{severity}</span>}
-        {row.flag === 'm' && <span className="badge badge--secondary">machine translated</span>}
-        {row.flag === 'f' && <span className="badge badge--secondary">not translated yet</span>}
+        <span className={`badge ${styles.badge}`}>{row.brandName}</span>
+        {severity && <span className={`badge ${styles.badge}`}>{severity}</span>}
+        {row.flag === 'm' && <span className={`badge ${styles.badge}`}>machine translated</span>}
+        {row.flag === 'f' && <span className={`badge ${styles.badge}`}>not translated yet</span>}
       </div>
       <div className={styles.title}>{row.title}</div>
       {(row.cause || row.fix) && (
@@ -96,10 +96,10 @@ const Entry = ({row, brands, presence, needAll}) => {
       <div className={styles.muted}>Only for: {scope ? scope.name : 'all models of this list'}</div>
       <div className={styles.muted}>Source: <Source text={source} /></div>
       <div className={styles.actions}>
-        <button type="button" className="button button--sm button--secondary" onClick={() => setOpen(!open)}>
+        <button type="button" className="button button--sm button--primary" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Report a problem'}
         </button>{' '}
-        <button type="button" className="button button--sm button--secondary" onClick={() => {
+        <button type="button" className="button button--sm button--primary" onClick={() => {
             if (!also) needAll()
             setAlso(!also)
           }}>
@@ -245,7 +245,7 @@ export default function FaultCodeLookup() {
   if (!index) return <p>Loading the lists…</p>
 
   return (
-    <div>
+    <div className={styles.root}>
       <div className={styles.cards}>
         {index.brands.map((b) => (
           <div key={b.brand} className={styles.card}>
@@ -277,7 +277,7 @@ export default function FaultCodeLookup() {
             <option key={l} value={l}>{l}</option>
           ))}
         </select>
-        <a className="button button--sm button--secondary" href={FORM} target="_blank" rel="noopener noreferrer">
+        <a className="button button--sm button--primary" href={FORM} target="_blank" rel="noopener noreferrer">
           My code is not here
         </a>
       </div>
@@ -290,7 +290,7 @@ export default function FaultCodeLookup() {
         <Entry key={r.key + r.scope} row={r} brands={index.brands.map((b) => cap(b.brand))} presence={presence} needAll={() => setEverything(true)} />
       ))}
       {found.length > limit && (
-        <button type="button" className="button button--secondary" onClick={() => setLimit(limit + PAGE)}>
+        <button type="button" className="button button--primary" onClick={() => setLimit(limit + PAGE)}>
           Show more
         </button>
       )}

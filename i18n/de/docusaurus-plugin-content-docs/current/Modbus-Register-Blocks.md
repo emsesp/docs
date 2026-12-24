@@ -6,10 +6,14 @@ description: Entity tag to Modbus register block offset mapping reference
 
 # Modbus-Registerblöcke
 
-Diese Tabelle zeigt, wie Entity-Tags auf Modbus-Registerblock-Offsets abgebildet werden.
+:::warning
+Diese Datei wurde automatisch generiert. Bitte nicht ändern.
+:::
+
+Diese Tabelle zeigt, wie Entity-Tags den Offsets der Modbus-Registerblöcke zugeordnet sind.
 
 | `Tag` | `Register Offset` |
-| ----------- | --------------- |
+| ----------- | ----------------- |
 | DEVICE_DATA | 0 |
 | HC1 | 1000 |
 | HC2 | 2000 |
@@ -46,3 +50,19 @@ Diese Tabelle zeigt, wie Entity-Tags auf Modbus-Registerblock-Offsets abgebildet
 | HS14 | 33000 |
 | HS15 | 34000 |
 | HS16 | 35000 |
+| SRC1 | 36000 |
+| SRC2 | 37000 |
+| SRC3 | 38000 |
+| SRC4 | 39000 |
+| SRC5 | 40000 |
+| SRC6 | 41000 |
+| SRC7 | 42000 |
+| SRC8 | 43000 |
+| SRC9 | 44000 |
+| SRC10 | 45000 |
+| SRC11 | 46000 |
+| SRC12 | 47000 |
+| SRC13 | 48000 |
+| SRC14 | 49000 |
+| SRC15 | 50000 |
+| SRC16 | 51000 |

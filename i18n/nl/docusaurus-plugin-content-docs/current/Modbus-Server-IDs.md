@@ -4,26 +4,30 @@ title: Modbus Server IDs
 description: Reference table of Modbus unit identifiers for EMS device types
 ---
 
-# Modbus server-ID's
+# Modbus-server-ID's
 
-Deze tabel laat zien hoe apparaattypes worden toegewezen aan identificaties van serverunits.
+:::warning
+Dit bestand is automatisch gegenereerd. Niet wijzigen.
+:::
 
-| Apparaattype     | Eenheidsaanduiding |
-| ---------------- | ------------------ |
-| SYSTEM (EMS-ESP) | 1                  |
-| BOILER           | 5                  |
-| THERMOSTAT       | 6                  |
-| MIXER            | 7                  |
-| SOLAR            | 8                  |
-| HEATPUMP         | 9                  |
-| GATEWAY          | 10                 |
-| SWITCH           | 11                 |
-| CONTROLLER       | 12                 |
-| CONNECT          | 13                 |
-| ALERT            | 14                 |
-| EXTENSION        | 15                 |
-| GENERIC          | 16                 |
-| HEATSOURCE       | 17                 |
-| VENTILATION      | 18                 |
-| WATER            | 19                 |
-| POOL             | 20                 |
+Deze tabel laat zien hoe apparaattypen worden gekoppeld aan de identificatiecodes van de serverunits.
+
+| Type apparaat | Identificatiecode van het apparaat |
+| ---------------- | --------------- |
+| SYSTEEM (EMS-ESP) | 1 |
+| VERWARMINGSKETEL | 6 |
+| THERMOSTAAT | 7 |
+| MIXER | 8 |
+| ZONNE-ENERGIE | 9 |
+| WARMTEPOMP | 10 |
+| GATEWAY | 11 |
+| SWITCH | 12 |
+| CONTROLLER | 13 |
+| CONNECT | 14 |
+| WAARSCHUWING | 15 |
+| UITBREIDING | 16 |
+| ALGEMEEN | 17 |
+| WARMTEBRON | 18 |
+| VENTILATIE | 19 |
+| WATER | 20 |
+| ZWEMBAD | 21 |

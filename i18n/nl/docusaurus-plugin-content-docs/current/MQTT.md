@@ -4,7 +4,7 @@ id: MQTT
 description: Complete guide to MQTT integration with EMS-ESP for home automation systems
 ---
 
-# 📡 MQTT
+# MQTT
 
 Verbind EMS-ESP met je domoticasysteem via MQTT.
 
@@ -12,7 +12,7 @@ Verbind EMS-ESP met je domoticasysteem via MQTT.
 
 Wanneer MQTT is ingeschakeld, zal EMS-ESP MQTT topics publiceren voor elk apparaat. De frequentie kan worden geconfigureerd vanuit de WebUI om te worden verzonden wanneer er gegevenswijzigingen worden gedetecteerd of om te worden ingesteld op een specifieke periode in seconden die vriendelijker is voor het netwerkverkeer.
 
-### 🔍 MQTT-ontdekking
+### MQTT-ontdekking
 
 Wanneer MQTT Discovery is ingeschakeld, zal EMS-ESP automatisch speciale Discovery topics aanmaken (met `/config`) voor elke EMS apparaatentiteit die een geldige waarde heeft ontvangen.
 
@@ -20,7 +20,7 @@ Wanneer MQTT Discovery is ingeschakeld, zal EMS-ESP automatisch speciale Discove
 
 In de onderstaande tabel staan de onderwerpen die gepubliceerd worden. Het getoonde formaat is het MQTT-formaat zoals gedefinieerd in de instellingen van EMS-ESP. Het standaard formaat is `Nested` dat een enkel topic gebruikt om meerdere entries in de payload te tonen.
 
-## 📋 MQTT Onderwerpen Referentie
+## MQTT Onderwerpen Referentie
 
 | Onderwerp | Formaat | Beschrijving | Payload Voorbeeld |
 |-------|--------|-------------|-----------------|
@@ -39,19 +39,19 @@ In de onderstaande tabel staan de onderwerpen die gepubliceerd worden. Het getoo
 | `analogsensor_data` | genest | Externe analoge sensoren | `{"31":{"name":"analog31","value":0}}` |
 | `custom_data` | genest | aangepaste entiteiten | - |
 
-## 📤 MQTT gebruiken om opdrachten te versturen
+## MQTT gebruiken om opdrachten te versturen
 
 Leer hoe je MQTT kunt gebruiken om commando's naar EMS-ESP te sturen om je verwarmingssysteem te regelen.
 
 [View Commands Guide](/Commands#mqtt)
 
-## 📊 MQTT-verkeer monitoren
+## MQTT-verkeer monitoren
 
-### 🔍 MQTT Verkenner
+### MQTT Verkenner
 
 Voor het nauwkeurig monitoren van MQTT verkeer raad ik aan om [MQTT Explorer](http://mqtt-explorer.com/) te gebruiken. Deze tool biedt een visuele interface om alle MQTT onderwerpen en berichten te monitoren.
 
-### 💻 Consoleopdrachten
+### Consoleopdrachten
 
 Gebruik het consolecommando `show mqtt` om de status van de MQTT-service, onderwerpabonnementen en uitgaande publicatiewachtrij weer te geven.
 

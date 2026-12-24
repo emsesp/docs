@@ -71,6 +71,11 @@ html[data-theme='light'] .navbar__link:hover {
   text-decoration: underline;
 }
 
+/* Blue version of the shaded bar on the Ionic docs */
+.theme-announcement-bar {
+  background-image: linear-gradient(90deg, #0f2a4a, #14406f 15%, #000 35% 45%, #14406f 85%, #0f2a4a);
+}
+
 /* Anchor fix for fixed header */
 .cmnd:target {
   display: block;
@@ -414,7 +419,7 @@ html[data-theme='light'] .navbar__link:hover {
 
 /* Footer styling - reduce height */
 .footer {
-  padding: 1rem 0;
+  padding: 1.75rem 0 1rem;
 }
 
 .footer__bottom {
@@ -446,6 +451,7 @@ html[data-theme='light'] .navbar__link:hover {
 }
 
 .docs-doc-id-index .theme-doc-breadcrumbs,
+.docs-doc-id-index .theme-doc-footer,
 .docs-doc-id-index .pagination-nav {
   display: none;
 }
@@ -611,14 +617,12 @@ html[data-theme='light'] .navbar__link:hover {
 
 .theme-doc-markdown img {
   border-radius: 10px;
-  border: 1px solid var(--ifm-color-emphasis-300);
   height: auto;
   max-width: 100%;
 }
 
 .theme-doc-markdown img[src*='/logo/'],
 .theme-doc-markdown img[src*='/flags/'] {
-  border: 0;
   border-radius: 0;
 }
 
@@ -678,6 +682,12 @@ html[data-theme='light'] .navbar__link:hover {
   color: #8fd4e4;
 }
 
+.home-sums h2 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .home-sums p {
   margin: 0;
   line-height: 1.45;
@@ -713,4 +723,138 @@ html[data-theme='light'] .navbar__link:hover {
 
 .home-block h2 + h2 {
   margin-top: 1.75rem;
+}
+
+/*
+ * Sidebar and navbar look adapted from the Ionic docs
+ * (https://github.com/ionic-team/ionic-docs, Apache-2.0):
+ * src/css/theme/DocSidebar.scss and src/css/theme/Navbar.scss.
+ */
+:root {
+  --sidebar-chevron-width: 0.625rem;
+  --sidebar-chevron-gap: 0.688rem;
+  --ifm-menu-link-padding-vertical: 0.4rem;
+  --ifm-menu-color-background-active: rgba(50, 159, 184, 0.1);
+  --ifm-menu-color-background-hover: transparent;
+}
+
+[data-theme='dark'] {
+  --ifm-menu-color-background-active: rgba(50, 159, 184, 0.18);
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  font-size: 0.813rem;
+  font-weight: 500;
+  line-height: 1.25;
+  transition: opacity 0.2s ease-out;
+}
+
+.theme-doc-sidebar-menu .menu__link:not(.menu__link--active):not(.menu__link--sublist):hover {
+  opacity: 0.7;
+}
+
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+/* Chevron on the left of category names */
+.theme-doc-sidebar-menu .menu__link--sublist {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  padding-inline: 0;
+}
+
+.theme-doc-sidebar-menu .menu__link--sublist::after {
+  min-width: auto;
+  width: var(--sidebar-chevron-width);
+  height: var(--sidebar-chevron-width);
+  background-size: var(--sidebar-chevron-width);
+  margin-inline: 0 var(--sidebar-chevron-gap);
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible:hover {
+  background: none;
+}
+
+/* Top-level groups read as headings, with their pages unindented under them */
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible .menu__link {
+  color: var(--ifm-heading-color);
+  font-size: 0.938rem;
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list {
+  padding-inline-start: 0;
+  margin-bottom: 0.75rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list .menu__link {
+  padding-inline-start: calc(var(--sidebar-chevron-width) + var(--sidebar-chevron-gap));
+}
+
+/* Nested groups keep their chevron in the same column as the group above */
+.theme-doc-sidebar-item-category-level-1 > .menu__list .menu__link--sublist {
+  padding-inline-start: 0;
+}
+
+.theme-doc-sidebar-menu .menu__list .menu__list .menu__link--sublist::after {
+  opacity: 0.6;
+}
+
+/* Underline the navbar tab of the current section */
+@media (min-width: 997px) {
+  .navbar__items:not(.navbar__items--right) > .navbar__link {
+    position: relative;
+  }
+
+  .navbar__items:not(.navbar__items--right) > .navbar__link::after {
+    content: '';
+    position: absolute;
+    left: var(--ifm-navbar-item-padding-horizontal);
+    right: var(--ifm-navbar-item-padding-horizontal);
+    bottom: 0;
+    height: 2px;
+    background: transparent;
+    transition: background-color 0.2s ease-out;
+  }
+
+  .navbar__items:not(.navbar__items--right) > .navbar__link--active::after {
+    background: white;
+  }
+}
+
+/* Groups with their own page have a separate caret button: put it on the left too */
+.theme-doc-sidebar-menu .menu__list-item-collapsible:has(> .menu__caret) {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.theme-doc-sidebar-menu .menu__caret {
+  padding: 0;
+  margin-inline-end: var(--sidebar-chevron-gap);
+}
+
+.theme-doc-sidebar-menu .menu__caret::before {
+  width: var(--sidebar-chevron-width);
+  height: var(--sidebar-chevron-width);
+  min-width: auto;
+  background-size: var(--sidebar-chevron-width);
+}
+
+.theme-doc-sidebar-menu .menu__caret + .menu__link,
+.theme-doc-sidebar-menu .menu__list-item-collapsible:has(> .menu__caret) > .menu__link {
+  padding-inline-start: 0;
+}
+
+/*
+ * One arrow for every native select, with room around it: browsers put theirs against the edge.
+ * :not([multiple]) also lifts this above the padding and background set in the CSS modules.
+ */
+:root select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.75rem;
 }

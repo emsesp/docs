@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 id: Getting-Started
-sidebar_label: Getting Started
+sidebar_label: Overview
 sidebar_position: 1
 description: What you need to run EMS-ESP. An ESP32, a gateway on the EMS bus, and what the status LED is telling you.
 hide_table_of_contents: true

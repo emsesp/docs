@@ -12,7 +12,7 @@ Bij een fabrieksreset worden alle EMS-ESP-instellingen gewist. EMS-ESP start ver
 
 - Klik in de webinterface, als beheerder, op **Fabrieksinstellingen herstellen** op de pagina **Instellingen > Versie**.
 - Typ in de console, als beheerder: `call system format`.
-- Met de GPIO-knop (standaard ingeschakeld op alle BBQKees-kaarten): houd de knop ongeveer 10 seconden ingedrukt. Het LED-lampje knippert 5 seconden geel, waarna de instellingen worden gewist. In versie 3.9.x start de knop in plaats daarvan opnieuw op in de [Recovery App](#herstel-app), waar je inlogt en op **Factory Reset** klikt.
+- Met de GPIO-knop (standaard ingeschakeld op alle BBQKees-kaarten): houd de knop ongeveer 10 seconden ingedrukt. Het LED-lampje knippert 5 seconden geel, waarna de instellingen worden gewist. In versie 3.9.x start de knop in plaats daarvan opnieuw op in de [Recovery App](#recovery-app), waar je inlogt en op **Factory Reset** klikt.
 
 Geen van deze opties werkt als de fabrieksreset is uitgeschakeld in de EMS-ESP-instellingen.
 
@@ -137,7 +137,7 @@ Als je je zorgen maakt over het energieverbruik van de ESP32-chip en de warmteon
 
 Let op: dit zal de prestaties van de ESP32-chip verminderen en kan stabiliteitsproblemen veroorzaken.
 
-## De firmware bijwerken
+## De firmware bijwerken \{#upgrading-the-firmware\}
 
 Bij het upgraden of downgraden tussen EMS-ESP-versies zorgt EMS-ESP ervoor dat de instellingen worden gemigreerd om de compatibiliteit met de nieuw geïnstalleerde versie te waarborgen. Het teruggaan van 3.10.0 naar een oudere versie vormt hierop een uitzondering; zie [Going back to an older version](#terugkeren-naar-een-oudere-versie).
 
@@ -199,14 +199,14 @@ Vanaf 3.10.0 worden wachtwoorden in gehasht vorm opgeslagen. Oudere versies inte
 
 #### 1. Installeer de oudere versie
 
-Download de `.bin` voor je bord via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en upload deze via Instellingen > Versie, of via de [Recovery App](#herstel-app). Versies ouder dan 3.10.0 zijn niet ondertekend, dus EMS-ESP geeft de melding „Dit is geen officiële EMS-ESP-build”: klik op „Toch installeren”, zie [Official and custom builds](#standaard--en-aangepaste-configuraties). Je kunt het ook via USB flashen met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
+Download de `.bin` voor je bord via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en upload deze via Instellingen > Versie, of via de [Recovery App](#recovery-app). Versies ouder dan 3.10.0 zijn niet ondertekend, dus EMS-ESP geeft de melding „Dit is geen officiële EMS-ESP-build”: klik op „Toch installeren”, zie [Official and custom builds](#standaard--en-aangepaste-configuraties). Je kunt het ook via USB flashen met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
 
 #### 2. Meld je opnieuw aan
 
 **Met de systeemback-up die je vóór de upgrade hebt gemaakt.** Deze moet zijn gemaakt op versie 3.8.x of 3.9.x. Een back-up die is gemaakt op 3.10.0 helpt niet, omdat deze geen wachtwoorden bevat of alleen de gehashte versies ervan.
 
 1. Voer een fabrieksreset uit. Je kunt nog geen aanmelding uitvoeren via de webinterface, dus gebruik een van de volgende opties:
-   - in versie 3.9.x met de [Recovery App](#herstel-app) (16 MB-kaarten): de Recovery-app 1.1.0 blijft geïnstalleerd wanneer je teruggaat en accepteert nog steeds je gebruikelijke beheerderswachtwoord. Houd de GPIO-knop ongeveer 10 seconden ingedrukt om het programma te starten, log in en klik op **Factory Reset**.
+   - in versie 3.9.x met de [Recovery App](#recovery-app) (16 MB-kaarten): de Recovery-app 1.1.0 blijft geïnstalleerd wanneer je teruggaat en accepteert nog steeds je gebruikelijke beheerderswachtwoord. Houd de GPIO-knop ongeveer 10 seconden ingedrukt om het programma te starten, log in en klik op **Factory Reset**.
    - bij versie 3.8.x: houd de GPIO-knop ongeveer 10 seconden ingedrukt, waarna het apparaat onmiddellijk naar de fabrieksinstellingen wordt teruggezet.
    - de seriële console: `su` met het wachtwoord `ems-esp-neo` (zie hieronder), en vervolgens `call system format`.
 2. Maak verbinding met het EMS-ESP-toegangspunt, log in met de standaardgebruikersnaam `admin` en het standaardwachtwoord `admin`, en upload de back-up via Instellingen > Download/Upload.
@@ -262,7 +262,7 @@ Vanaf 3.10.0 kan firmware alleen worden geïnstalleerd via een URL van een EMS-E
 
 ### Firmware terugzetten \{#firmware-rollback\}
 
-Vanaf 3.9.1 wordt een nieuw geïnstalleerde firmware pas behouden als deze 2 minuten heeft gedraaid. Als de firmware eerder crasht of opnieuw opstart, keert de gateway terug naar de firmware die daarvoor draaide. Als er geen firmware aanwezig is, starten kaarten met de [Recovery App](#herstel-app) in plaats daarvan de Recovery App. Dit werkt op alle kaarten, ook die met 4 MB, aangezien EMS-ESP altijd twee firmwarepartities heeft (`app0` en `app1`).
+Vanaf 3.9.1 wordt een nieuw geïnstalleerde firmware pas behouden als deze 2 minuten heeft gedraaid. Als de firmware eerder crasht of opnieuw opstart, keert de gateway terug naar de firmware die daarvoor draaide. Als er geen firmware aanwezig is, starten kaarten met de [Recovery App](#recovery-app) in plaats daarvan de Recovery App. Dit werkt op alle kaarten, ook die met 4 MB, aangezien EMS-ESP altijd twee firmwarepartities heeft (`app0` en `app1`).
 
 Dit geldt voor firmware die wordt geïnstalleerd terwijl EMS-ESP of de Recovery App actief is: het uploaden van een bestand via de webinterface, het installeren van een versie uit de versielijst van de webinterface of het uploaden via de Recovery App. Het flashen via USB met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) of esptool wordt niet gecontroleerd; die firmware wordt direct behouden.
 
@@ -283,7 +283,7 @@ De controle wordt uitgevoerd door de bootloader, het kleine programmaatje aan he
 
 Nadat de firmware is geverifieerd, houdt EMS-ESP crashes in de gaten: op kaarten met de Recovery App wordt deze gestart nadat er vijf keer achter elkaar een crash is opgetreden, zie [When it starts](#wanneer-het-begint).
 
-## Herstel-app
+## Herstel-app \{#recovery-app\}
 
 Vanaf 3.9.0 kan op printplaten met 16 MB of 32 MB flashgeheugen de EMS-ESP Recovery App worden geïnstalleerd. Het is een kleine, afzonderlijke firmware die in een eigen deel van het flashgeheugen staat (de `boot`-partitie), naast de twee partities die EMS-ESP bevatten (`app0` en `app1`). Als EMS-ESP niet meer opstart of als een firmware-update mislukt is, kun je met de Recovery App de gateway via een browser weer aan de praat krijgen, zonder deze via USB aan te sluiten. De 4 MB-kaarten hebben hier geen ruimte voor, zie [Limitations on 4MB boards](Installing#beperkingen-bij-4-mb-kaarten).
 
@@ -353,7 +353,7 @@ Als je niet kunt inloggen op de Recovery App 1.0.0, gebruik dan de volledige opg
 
 :::
 
-## Wat te doen als EMS-ESP vastloopt
+## Wat te doen als EMS-ESP vastloopt \{#what-to-do-when-ems-esp-crashes\}
 
 Vanaf 3.10.0 slaat de ESP32, wanneer EMS-ESP crasht (een paniekfout, `abort()`, stackoverflow of watchdog), een crashdump op in het flashgeheugen voordat het apparaat opnieuw opstart. De dump blijft na de herstart behouden en wordt bewaard totdat deze bij de volgende crash wordt vervangen, of totdat je deze wist.
 

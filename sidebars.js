@@ -1,90 +1,121 @@
 /**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
-
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
+ * The sidebars are the only place where pages are listed. The navbar tabs open
+ * the first page of a sidebar, so a new page only has to be added here.
+ *
+ * After adding or renaming a label, run `pnpm write-translations --locale de`
+ * (and nl) and translate the new key in i18n/<locale>/.../current.json.
  */
+
+const doc = (id, label) => ({ type: 'doc', id, label })
+const link = (label, href) => ({ type: 'link', label, href })
+const group = (label, items, options = {}) => ({
+  type: 'category',
+  label,
+  collapsed: false,
+  items,
+  ...options,
+})
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
-  // Docs sidebar
   docsSidebar: [
-    'Getting-Started',
-    'Installing',
-    'Configuring',
-    'Securing',
-    'WebUI',
-    'MQTT',
-    'Commands',
-    'Profiles',
-    'Alerts',
-    'Spot-Price',
-    'Console',
-    'Special-Functions',
+    group('Getting Started', [
+      doc('Getting-Started', 'Overview'),
+      doc('Installing', 'Installing'),
+      doc('Configuring', 'Configuring'),
+      doc('WebUI', 'Web interface'),
+      doc('Securing', 'Securing your gateway'),
+    ]),
+    group('Features', [
+      doc('Profiles', 'Profiles'),
+      doc('Alerts', 'Alerts'),
+      doc('Spot-Price', 'Spot Price'),
+      doc('Special-Functions', 'Special Functions'),
+    ]),
+    group('Control and API', [
+      doc('Commands', 'Commands and API'),
+      doc('MQTT', 'MQTT'),
+      doc('Console', 'Console'),
+    ]),
+    group('Updates and recovery', [
+      link('Upgrading the firmware', '/FAQ#upgrading-the-firmware'),
+      link('Recovery App', '/FAQ#recovery-app'),
+      link('After a crash', '/FAQ#what-to-do-when-ems-esp-crashes'),
+      doc('Version-Release-History', 'Release History'),
+    ]),
   ],
 
-  // Devices sidebar
   devicesSidebar: [
-    'All-Entities',
-    'Boilers',
-    'Thermostats',
-    'Controllers',
-    'Heat-Pumps',
-    'Alert',
-    'Connect',
-    'Extension',
-    'Gateways',
-    'Mixer-Modules',
-    'Solar-Modules',
-    'Switches',
+    doc('All-Entities', 'All Devices and Entities'),
+    group('Heating', [
+      doc('Boilers', 'Boilers'),
+      doc('Heat-Pumps', 'Heat Pumps'),
+      doc('Thermostats', 'Thermostats'),
+    ]),
+    group('Modules', [
+      doc('Controllers', 'Controllers'),
+      doc('Mixer-Modules', 'Mixer Modules'),
+      doc('Solar-Modules', 'Solar Modules'),
+      doc('Gateways', 'Gateways'),
+      doc('Connect', 'Connect Modules'),
+      doc('Switches', 'Switch Modules'),
+      doc('Extension', 'Extension Modules'),
+      doc('Alert', 'Alert Modules'),
+    ]),
   ],
 
-  // Integrations sidebar
   integrationsSidebar: [
-    'Home-Assistant',
-    'IOBroker',
-    'Domoticz',
-    'openHAB',
-    'Loxone',
-    'openWB',
-    'Grafana',
-    'Prometheus',
-    'Modbus',
+    group('Home Automation', [
+      doc('Home-Assistant', 'Home Assistant'),
+      doc('openHAB', 'openHAB'),
+      doc('Domoticz', 'Domoticz'),
+      doc('IOBroker', 'ioBroker'),
+      doc('Loxone', 'Loxone'),
+      doc('openWB', 'openWB'),
+    ]),
+    group('Monitoring', [
+      doc('Grafana', 'Grafana'),
+      doc('Prometheus', 'Prometheus'),
+    ]),
+    group(
+      'Modbus',
+      [
+        doc('Modbus-Settings', 'Settings'),
+        doc('Modbus-Entity-Registers', 'Entity Registers'),
+        doc('Modbus-Register-Blocks', 'Register Blocks'),
+        doc('Modbus-Server-IDs', 'Server IDs'),
+        doc('Modbus-System-Server', 'System Server'),
+      ],
+      { link: { type: 'doc', id: 'Modbus' } },
+    ),
   ],
 
-  // Modbus sidebar
-  modbusSidebar: [
-    'Modbus',
-    'Modbus-Settings',
-    'Modbus-Entity-Registers',
-    'Modbus-Register-Blocks',
-    'Modbus-Server-IDs',
-    'Modbus-System-Server',
-  ],
-
-  // Help sidebar
   helpSidebar: [
-    'Support',
-    'Troubleshooting',
-    'FAQ',
-    'tips-and-tricks',
-    'About',
+    doc('Support', 'Getting Support'),
+    doc('Troubleshooting', 'Troubleshooting'),
+    link('Fault code lookup', '/faultcode-lookup'),
+    doc('FAQ', 'FAQ'),
+    doc('tips-and-tricks', 'Tips and Tricks'),
+    doc('About', 'About EMS-ESP'),
   ],
 
-  // Developers sidebar
   developersSidebar: [
-    'Building',
-    'Adding-Languages',
-    'Adding-Faultcodes',
-    'EMS-Telegrams',
-    'EMS-bus',
-    'ems-library',
-    'Contributing',
-    'Version-Release-History',
+    group('Contribute', [
+      doc('Contributing', 'Contributing'),
+      doc('Building', 'Building the firmware'),
+    ]),
+    group('Translations and fault codes', [
+      doc('Adding-Languages', 'Adding Languages'),
+      link('WebUI Translation Editor', '/webui-translation-editor'),
+      link('Entity Translation Editor', '/entity-translation-editor'),
+      doc('Adding-Faultcodes', 'Adding Fault Codes'),
+      link('Fault Code Editor', '/faultcode-editor'),
+    ]),
+    group('EMS protocol', [
+      doc('EMS-bus', 'The EMS bus explained'),
+      doc('EMS-Telegrams', 'EMS Telegrams'),
+      doc('ems-library', 'EMS library'),
+    ]),
   ],
 }
 

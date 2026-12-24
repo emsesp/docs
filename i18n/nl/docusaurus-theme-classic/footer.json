@@ -2,5 +2,65 @@
   "copyright": {
     "message": "Copyright © 2026 emsesp.org",
     "description": "The footer copyright"
+  },
+  "link.title.Start": {
+    "message": "Start",
+    "description": "The title of the footer links column with title=Start in the footer"
+  },
+  "link.title.Look up": {
+    "message": "Opzoeken",
+    "description": "The title of the footer links column with title=Look up in the footer"
+  },
+  "link.title.Community": {
+    "message": "Community",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.item.label.Getting Started": {
+    "message": "Aan de slag",
+    "description": "The label of footer link with label=Getting Started linking to /Getting-Started"
+  },
+  "link.item.label.Installing": {
+    "message": "Installatie",
+    "description": "The label of footer link with label=Installing linking to /Installing"
+  },
+  "link.item.label.Live demo": {
+    "message": "Livedemo",
+    "description": "The label of footer link with label=Live demo linking to https://demo.emsesp.org"
+  },
+  "link.item.label.Release History": {
+    "message": "Versiegeschiedenis",
+    "description": "The label of footer link with label=Release History linking to /Version-Release-History"
+  },
+  "link.item.label.All Devices and Entities": {
+    "message": "Alle apparaten en entiteiten",
+    "description": "The label of footer link with label=All Devices and Entities linking to /All-Entities"
+  },
+  "link.item.label.Fault code lookup": {
+    "message": "Foutcode opzoeken",
+    "description": "The label of footer link with label=Fault code lookup linking to /faultcode-lookup"
+  },
+  "link.item.label.Commands and API": {
+    "message": "Commando's en API",
+    "description": "The label of footer link with label=Commands and API linking to /Commands"
+  },
+  "link.item.label.Troubleshooting": {
+    "message": "Probleemoplossing",
+    "description": "The label of footer link with label=Troubleshooting linking to /Troubleshooting"
+  },
+  "link.item.label.Discord": {
+    "message": "Discord",
+    "description": "The label of footer link with label=Discord linking to https://discord.gg/GP9DPSgeJq"
+  },
+  "link.item.label.Discussions": {
+    "message": "Discussies",
+    "description": "The label of footer link with label=Discussions linking to https://github.com/emsesp/EMS-ESP32/discussions"
+  },
+  "link.item.label.Issues": {
+    "message": "Issues",
+    "description": "The label of footer link with label=Issues linking to https://github.com/emsesp/EMS-ESP32/issues"
+  },
+  "link.item.label.Contributing": {
+    "message": "Bijdragen",
+    "description": "The label of footer link with label=Contributing linking to /Contributing"
   }
 }

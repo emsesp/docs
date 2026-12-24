@@ -149,13 +149,30 @@ pnpm translate-ui --force
 pnpm build && pnpm serve
 ```
 
+### Updating outdated translations
+
+Finds the pages that changed after their German or Dutch translation did:
+
+```sh
+# List them, without calling DeepL
+pnpm translate-changed --list
+
+# Translate them again. This overwrites the whole file, so check the result with git diff
+pnpm translate-changed --write
+
+# Only some pages or one language
+pnpm translate-changed --write --file Support.md --file EMS-bus.md --locale de
+```
+
+If a listed page needs no new translation, edit and commit its translation to take it off the list.
+
 ### Handling specific languages
 
 Use `--locale [de|nl]` to translate to a specific language only.
 
 ```sh
 # Translate using node directly, example: translate Commands.md to German
-node scripts/translate.js --file docs/Commands.md --locale de
+node scripts/translate.js --force --file docs/Commands.md --locale de
 
 # Test German translations only
 pnpm build && pnpm serve --locale de

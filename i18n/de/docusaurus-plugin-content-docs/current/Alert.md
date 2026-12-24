@@ -1,6 +1,6 @@
 ---
 id: Alert
-title: Supported Alert Modules
+title: Alert Modules
 description: List of supported EMS alert modules including EM10
 ---
 
