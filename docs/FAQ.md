@@ -8,9 +8,9 @@ description: Common questions and answers about EMS-ESP including factory reset,
 
 ## How to Factory Reset EMS-ESP?
 
-A factory reset erases all EMS-ESP settings. EMS-ESP then restarts in Access Point mode, where you sign in with the factory `admin` user.
+A factory reset erases all EMS-ESP settings. EMS-ESP then restarts in Access Point mode, or on your network if an Ethernet cable is connected. Sign in with the factory `admin` user.
 
-- In the Web UI, as an admin: click **Factory Reset** on the **Settings > Version** page.
+- In the Web UI, as an admin: click **Factory Reset** in **Settings > EMS-ESP Firmware** (**Settings > Version** before 3.10.0). From 3.10.0 it asks for your password again.
 - In the console, as an admin: type `call system format`.
 - With the GPIO button (enabled by default on all BBQKees boards): hold the button for about 10 seconds. The LED flashes yellow for 5 seconds, then the settings are erased. On 3.9.x the button restarts into the [Recovery App](Recovery-App.md) instead, where you sign in and click **Factory Reset**.
 
@@ -39,7 +39,9 @@ If you search a setting, log the telegrams for the device (log all or watch &lt;
 
 ## Can EMS-ESP simulate a Thermostat?
 
-Partially. As the folks over at [OpenTherm Gateway (OTGW)](https://otgw.tclcode.com/standalone.html#intro) nicely put it:
+Partially. EMS-ESP can simulate a *remote* room thermostat, which passes the temperature of a room on to your main thermostat. See [Remote Thermostats](Special-Functions#remote-thermostats).
+
+It doesn't replace the main thermostat. As the folks over at [OpenTherm Gateway (OTGW)](https://otgw.tclcode.com/standalone.html#intro) nicely put it:
 
 :::tip[Why use a Thermostat?]
 
@@ -74,9 +76,9 @@ For further reading, check out these discussions:
 
 ## What are Bus protocols and Tx modes?
 
-Protocol and timing are different things, you pick the tx-mode that works best.
+Protocol and timing are different things. The default Tx mode is `Auto`, which chooses between `EMS`, `EMS+` and `HT3` from the telegrams it receives. If that doesn't work well, pick the Tx mode that works best.
 
-HT3 is the Junkers electronic and HT3 protocol is the same as EMS, only in first byte (sender) the highest bit is set. Each telegram we send starts with 0B in a Buderus system, but with 8B in Junkers. This makes the devices of the different brands incompatible. EMS-ESP checks the bus on start and select the right protocol automatically. Also Junkers uses different telegram numbers/orders. Bosch labeled modules uses the same telegram numbers as Buderus, but addressing like Junkers, so also incompatible. You can't connect Junkers or Buderus modules to a Bosch heating system.
+HT3 is the Junkers electronic and HT3 protocol is the same as EMS, only in first byte (sender) the highest bit is set. Each telegram we send starts with our bus ID, for example 49 in a Buderus system, but C9 in Junkers (0B and 8B with the old default bus ID). This makes the devices of the different brands incompatible. EMS-ESP checks the bus on start and select the right protocol automatically. Also Junkers uses different telegram numbers/orders. Bosch labeled modules uses the same telegram numbers as Buderus, but addressing like Junkers, so also incompatible. You can't connect Junkers or Buderus modules to a Bosch heating system.
 
 Tx-mode is the send timing: The client devices send by current modulation, the master by voltage modulation. This allows full duplex (Hardware mode), but depending on line impedance drawing current also influences the voltage. When sending, the master repeats every byte sent by the device to publish it to the other devices. With a Tx-mode of "EMS" we wait for the master byte before sending the next. The older Junkers seems to have a lower timeout so we need to start the next byte before the master echo is completed ("HT3"). "EMS+" is less critical and we can wait a bit longer than one byte to allow voltage to be stabilized after the sending.
 
@@ -86,26 +88,32 @@ A few Buderus boilers, for example the GB072 with an RC310, stop with error EH25
 
 The fix is to stop EMS-ESP from sending anything:
 
-- **From 3.10.0:** in Application Settings, set **Tx mode** to **Off**. This is saved, so it stays off after a restart or a firmware update.
+- **From 3.10.0:** in **Settings > Application**, set **EMS Tx Mode** to **Off**. This is saved, so it stays off after a restart or a firmware update.
 - **On older versions:** call the `system/txpause` command with `on`. This is lost when EMS-ESP restarts, also after a firmware update, so you have to send it again each time.
 
 Read-only mode isn't enough. It only stops writes: EMS-ESP still sends read requests to fetch values.
 
-With Tx off, EMS-ESP only listens. You see the values the boiler and thermostat broadcast by themselves, but you can't change any settings from EMS-ESP, and values that have to be asked for stay empty.
+With Tx off, EMS-ESP only listens:
+
+- You can't change any settings from EMS-ESP.
+- Values that EMS-ESP has to ask for are no longer updated. You only get the values that the boiler and thermostat broadcast by themselves.
+- After a restart you may see no devices or values at all. EMS-ESP has to ask each device what it is before it can show its values, and it can't do that with Tx off.
 
 ## Can you run multiple instances of EMS-ESP?
 
 Yes you can. Keep in mind the following settings:
 
-- (Settings->MQTT Settings) MQTT `Entity ID format` is set to "Multiple instances, short name"
-- (Settings->MQTT Settings) MQTT `Client ID` must be unique to avoid conflicts in the MQTT broker
-- (Settings->MQTT Settings) MQTT `Base` is unique (just be sure). Usually set this to the hostname.
-- (Settings->Network Settings) `Hostname` is unique, to avoid network conflicts
-- (Settings->Application Settings) `EMS BUS ID` are different (not both 0x0B)
+- **Settings > MQTT**: set **Entity ID Format** to `Multiple Instances, Short Name`
+- **Settings > MQTT**: the **Client ID** must be unique, to avoid conflicts in the MQTT broker
+- **Settings > MQTT**: the **Base** must be unique. Usually this is the hostname
+- **Settings > Network**: the **Hostname** must be unique, to avoid network conflicts
+- **Settings > Application**: if they are on the same EMS bus, each needs a different **EMS Bus ID**. The default is `Gateway 2 (0x49)` for all of them, so change it on the others, for example to `Gateway 3 (0x4A)`
 
 ## Why do EMS telegram's in `raw watch` mode have a type 0x100 higher then in `raw` mode?
 
-See [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/2025)
+EMS+ telegrams have a longer type ID. In the raw bytes it is stored 0x100 lower than the type ID that EMS-ESP shows. When EMS-ESP decodes the telegram, it adds the 0x100. For example, `01 A5` in the raw bytes is type `0x2A5`.
+
+See also [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/2025).
 
 ## Should I raise the minBurnPower to between 10-20% in cold winters, so there's always a baseline thermal supply?
 
@@ -115,7 +123,7 @@ That will not work. The Boiler works with `selflowtemp` as target and modulates 
 
 ## Why is `dhwtank` read only on my CS5800i/CS6800i?
 
-`dhwtank` is the installer setting "DHW tank installed" (telegram `0xE6`, offset 11). Some users switch it off during a defrost so the heat pump doesn't take heat from the DHW tank, then switch it back on. EMS-ESP shows it but doesn't change it, because tests on a Compress 5800i ([#3592](https://github.com/emsesp/EMS-ESP32/issues/3592)) showed:
+`dhwtank` is new in 3.10.0. It is the installer setting "DHW tank installed" (telegram `0xE6`, offset 11). Some users switch it off during a defrost so the heat pump doesn't take heat from the DHW tank, then switch it back on. EMS-ESP shows it but doesn't change it, because tests on a Compress 5800i ([#3592](https://github.com/emsesp/EMS-ESP32/issues/3592)) showed:
 
 - The heat pump stores it in its own non-volatile memory. It survives a full power cycle, and the UI800 doesn't write it back at startup.
 - When it's switched back on, the controller treats the tank as newly installed: the DHW program is cleared, the legionella settings go back to their defaults and the DHW mode goes back to ECO. The DHW temperatures are kept.
@@ -131,9 +139,9 @@ This is an installer setting. Changing it can affect how your heat pump runs, an
 
 If you're concerned about the energy consumption of the ESP32 chip and need to reduce the heat consumption you can apply some of these settings:
 
-- `Underclock CPU speed` in the **Application Settings/Hardware section**
-- If you're using WiFi enable `WiFi Sleep Mode`, select `use lower WiFi bandwidth` and lower the transmit `Tx power` to around 8.5 dBm in the **Network Settings/WiFi section**
-- If you're using Ethernet enable `Force 10Mbit half-duplex` in the **Network Settings/Ethernet section**
+- Turn on **Underclock CPU Speed** in **Settings > Application**, under Advanced
+- If you're using WiFi, go to **Settings > Network**. Turn off **Disable Wi-Fi Sleep Mode**, turn on **Use Lower Wi-Fi Bandwidth** and lower the **Tx Power** to around 8.5 dBm
+- If you're using Ethernet, turn on **Force 10 Mbit half duplex** in **Settings > Network**
 
 Note this will reduce the performance of the ESP32 chip and may cause stability issues.
 

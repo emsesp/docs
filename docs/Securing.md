@@ -72,7 +72,7 @@ Writes from the Web UI, the API, MQTT, Modbus, the Scheduler and Commands all co
 
 ## Firmware
 
-- Install official builds from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), from the Web UI's version list, or with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). The Version page shows "Official build" for these.
+- Install official builds from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), from the Web UI's version list, or with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). The EMS-ESP Firmware page shows "Official build" for these.
 - Only click "Install anyway" for a custom build if you trust where it came from. See [Official and custom builds](Upgrading.md#official-and-custom-builds).
 - Keep EMS-ESP up to date, because security fixes come in new versions.
 
@@ -80,7 +80,7 @@ Writes from the Web UI, the API, MQTT, Modbus, the Scheduler and Commands all co
 
 Anyone who can reach the gateway's USB port can read its flash, flash other firmware or use the serial console. Gateways ship without secure boot or flash encryption, so that you can always install any firmware you want. Keep the gateway somewhere other people can't easily get to it.
 
-Before you sell or give away a gateway, do a factory reset (Factory Reset on the Version page, the `system/format` command, or a long press of the button). From 3.10.0 this erases all settings, including passwords and keys, from the flash.
+Before you sell or give away a gateway, do a factory reset (**Factory Reset** in **Settings > EMS-ESP Firmware**, the `system/format` command, or holding the button for about 10 seconds). From 3.10.0 this erases all settings, including passwords and keys, from the flash.
 
 ## Reporting a security problem
 

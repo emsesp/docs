@@ -10,7 +10,7 @@ import { StableVersion, DevVersion, FirmwareLink } from '@site/src/components/La
 
 There are a number of ways to install and update the firmware on your ESP32 device:
 
-- If you have EMS-ESP already running, go to the Settings->Version page in the WebUI and you can either choose to download and automatically upgrade to the latest firmware version, or manually install a version by drag-and-dropping the .bin file into the upload box.
+- If you have EMS-ESP already running, go to **Settings > EMS-ESP Firmware** (**Settings > Version** before 3.10.0) in the WebUI and you can either choose to download and automatically upgrade to the latest firmware version, or manually install a version by drag-and-dropping the .bin file into the upload box.
 - Using the [EMS-ESP Flash Tool](https://github.com/emsesp/EMS-ESP-Flasher/releases). This is a native application for Windows, MacOS and Linux. Your ESP32 device needs to be physically connected to your computer via the USB or Serial port. This method is useful if you want a clean install and reset all the configuration settings.
 - Using the [EMS-ESP Web Installer](https://install.emsesp.org/) which is an online installer that requires the EMS-ESP device to be connected via the USB/Serial port.
 - Using the [EMS-ESP Flasher CLI](https://github.com/emsesp/EMS-ESP-Flasher-CLI/blob/main/README.md) which is a command line tool for Windows, MacOS and Linux. This tool is self explanatory and the most flexible method to download any version of the stable or development firmware releases.

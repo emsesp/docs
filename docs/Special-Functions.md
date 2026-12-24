@@ -24,7 +24,7 @@ As an additional feature, there is the Shower Alert, which alerts and triggers a
 
 Some users control the boiler without a thermostat and want to switch the boiler off when a desired temperature is reached. Sending `boiler/selflowtemp 0` to the boiler has to be repeated every minute otherwise the boiler will fall back to the selected temperature on the panel.
 
-The function `boiler/forceheatingoff` repeats this command every minute, so the heating remains off. In the EMS-ESP settings it is possible to set the power on value of `forceheatingoff`.
+The function `boiler/heatingoff` repeats this command every minute, so the heating remains off. In the EMS-ESP settings it is possible to set the power on value of `heatingoff`.
 
 ## Setting the Flow Temperature without a Thermostat
 
