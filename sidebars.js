@@ -38,9 +38,9 @@ const sidebars = {
       doc('Console', 'Console'),
     ]),
     group('Updates and recovery', [
-      link('Upgrading the firmware', '/FAQ#upgrading-the-firmware'),
-      link('Recovery App', '/FAQ#recovery-app'),
-      link('After a crash', '/FAQ#what-to-do-when-ems-esp-crashes'),
+      doc('Upgrading', 'Upgrading the firmware'),
+      doc('Recovery-App', 'Recovery App'),
+      doc('Crashes', 'After a crash'),
       doc('Version-Release-History', 'Release History'),
     ]),
   ],

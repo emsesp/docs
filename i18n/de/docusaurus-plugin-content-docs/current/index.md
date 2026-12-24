@@ -83,15 +83,15 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Aus dem Day-Ahead-Markt.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#upgrading-the-firmware">Signierte Firmware</Link></h2>
+    <h2><Link to="/Upgrading">Signierte Firmware</Link></h2>
     <p>Signiert und über den Browser installiert.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#firmware-rollback">Rollback</Link></h2>
+    <h2><Link to="/Upgrading#firmware-rollback">Rollback</Link></h2>
     <p>Falls ein Update nicht beständig ist.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#recovery-app">Wiederherstellung</Link></h2>
+    <h2><Link to="/Recovery-App">Wiederherstellung</Link></h2>
     <p>Ein Absturzbericht und die Wiederherstellung, wenn das Gerät nicht startet.</p>
   </div>
 </section>

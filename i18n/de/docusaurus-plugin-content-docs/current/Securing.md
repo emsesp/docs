@@ -74,7 +74,7 @@ Schreibvorgänge über die Web-Benutzeroberfläche, die API, MQTT, Modbus, den S
 ## Firmware
 
 - Installieren Sie offizielle Builds über den [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), über die Versionsliste der Web-Benutzeroberfläche oder mit dem [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). Auf der Seite „Version“ wird für diese Builds „Offizieller Build“ angezeigt.
-- Klicken Sie bei einer benutzerdefinierten Version nur dann auf „Trotzdem installieren“, wenn Sie der Quelle vertrauen. Siehe [Official and custom builds](FAQ#offizielle-und-benutzerdefinierte-builds).
+- Klicken Sie bei einer benutzerdefinierten Version nur dann auf „Trotzdem installieren“, wenn Sie der Quelle vertrauen. Siehe [Official and custom builds](Upgrading.md#official-and-custom-builds).
 - Halten Sie EMS-ESP auf dem neuesten Stand, da Sicherheitskorrekturen in neuen Versionen enthalten sind.
 
 ## Physischer Zugang

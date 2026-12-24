@@ -30,7 +30,7 @@ Um die Firmware zu erstellen, führen Sie dann `pio run -e <your_environment_nam
 
 Um die Firmware auf Ihr ESP32-Gerät hochzuladen, können Sie den Befehl `pio run -e upload` verwenden. Es gibt zwei Möglichkeiten, die Firmware hochzuladen: über USB oder über OTA. Um OTA zu verwenden, stellen Sie sicher, dass `upload_protocol` in Ihrer `pio_local.ini`-Datei auskommentiert ist; dann erkennt PlatformIO automatisch den USB-Anschluss (Sie können dies auch mithilfe des Parameters `upload_port` festlegen). Bei Verwendung von OTA setzen Sie `upload_protocol` auf `custom` und `custom_emsesp_ip` auf die IP-Adresse Ihres EMS-ESP-Geräts. Dies ist der schnellste Weg, die Firmware auf Ihr Gerät hochzuladen, setzt jedoch voraus, dass EMS-ESP läuft und erreichbar ist.
 
-Bei 3.10.0 handelt es sich bei einer selbst erstellten Firmware nicht um einen offiziellen EMS-ESP-Build. Wenn Sie diese mit `pio run -t upload` hochladen, wird sie ohne Rückfrage installiert, und auf der Versionsseite wird „Custom build“ angezeigt. Wenn Sie sie stattdessen über die Web-Benutzeroberfläche hochladen, klicken Sie auf „Trotzdem installieren“. Siehe [Official and custom builds](FAQ#offizielle-und-benutzerdefinierte-builds).
+Bei 3.10.0 handelt es sich bei einer selbst erstellten Firmware nicht um einen offiziellen EMS-ESP-Build. Wenn Sie diese mit `pio run -t upload` hochladen, wird sie ohne Rückfrage installiert, und auf der Versionsseite wird „Custom build“ angezeigt. Wenn Sie sie stattdessen über die Web-Benutzeroberfläche hochladen, klicken Sie auf „Trotzdem installieren“. Siehe [Official and custom builds](Upgrading.md#official-and-custom-builds).
 
 ## Lokales Testen
 

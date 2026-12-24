@@ -35,17 +35,17 @@
     "message": "Updates und Wiederherstellung",
     "description": "The label for category 'Updates and recovery' in sidebar 'docsSidebar'"
   },
-  "sidebar.docsSidebar.link.Upgrading the firmware": {
+  "sidebar.docsSidebar.doc.Upgrading the firmware": {
     "message": "Firmware aktualisieren",
-    "description": "The label for link 'Upgrading the firmware' in sidebar 'docsSidebar', linking to '/FAQ#upgrading-the-firmware'"
+    "description": "The label for the doc item 'Upgrading the firmware' in sidebar 'docsSidebar', linking to the doc Upgrading"
   },
-  "sidebar.docsSidebar.link.Recovery App": {
+  "sidebar.docsSidebar.doc.Recovery App": {
     "message": "Wiederherstellungs-App",
-    "description": "The label for link 'Recovery App' in sidebar 'docsSidebar', linking to '/FAQ#recovery-app'"
+    "description": "The label for the doc item 'Recovery App' in sidebar 'docsSidebar', linking to the doc Recovery-App"
   },
-  "sidebar.docsSidebar.link.After a crash": {
+  "sidebar.docsSidebar.doc.After a crash": {
     "message": "Nach einem Absturz",
-    "description": "The label for link 'After a crash' in sidebar 'docsSidebar', linking to '/FAQ#what-to-do-when-ems-esp-crashes'"
+    "description": "The label for the doc item 'After a crash' in sidebar 'docsSidebar', linking to the doc Crashes"
   },
   "sidebar.docsSidebar.doc.Overview": {
     "message": "Übersicht",

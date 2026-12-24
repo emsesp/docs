@@ -73,7 +73,7 @@ Writes from the Web UI, the API, MQTT, Modbus, the Scheduler and Commands all co
 ## Firmware
 
 - Install official builds from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), from the Web UI's version list, or with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). The Version page shows "Official build" for these.
-- Only click "Install anyway" for a custom build if you trust where it came from. See [Official and custom builds](FAQ.md#official-and-custom-builds).
+- Only click "Install anyway" for a custom build if you trust where it came from. See [Official and custom builds](Upgrading.md#official-and-custom-builds).
 - Keep EMS-ESP up to date, because security fixes come in new versions.
 
 ## Physical access

@@ -83,15 +83,15 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Van de day-ahead-markt.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#upgrading-the-firmware">Ondertekende firmware</Link></h2>
+    <h2><Link to="/Upgrading">Ondertekende firmware</Link></h2>
     <p>Ondertekend en geïnstalleerd vanuit de browser.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#firmware-rollback">Terugzetten</Link></h2>
+    <h2><Link to="/Upgrading#firmware-rollback">Terugzetten</Link></h2>
     <p>Als een update niet blijft werken.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#recovery-app">Herstel</Link></h2>
+    <h2><Link to="/Recovery-App">Herstel</Link></h2>
     <p>Een crashdump en herstel wanneer het apparaat niet opstart.</p>
   </div>
 </section>
