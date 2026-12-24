@@ -99,7 +99,7 @@ The access point is EMS-ESP's own WiFi network, used for the first setup and as 
 **Discovery**
 
 - **Enable MQTT Discovery** creates the entities in Home Assistant automatically, and partially in Domoticz.
-- **Discovery Type**. Choose `Home Assistant` or one of the two for Domoticz. `Domoticz (latest)` uses Numbers, Switches, Select and other modern types, while `Domoticz` uses Sensors for everything and removes any templating conditions.
+- **Discovery Type**. Choose `Home Assistant` or one of the two for Domoticz. With `Domoticz (latest)` you can change numbers, on/off values and lists. `Domoticz` is for older versions of Domoticz: numbers are read-only there. See [Domoticz](Domoticz).
 - **Prefix for the discovery topics**. The default is `homeassistant`.
 - **Entity ID Format**. Changing this renames every entity in Home Assistant.
   - `Single instance, long name (v3.4)` is the old format.

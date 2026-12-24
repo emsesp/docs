@@ -55,12 +55,14 @@ See [Home Assistant](Home-Assistant.md#reading-a-value-via-the-api) for full exa
 
 ### ioBroker
 
-The [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp) (7.0.8 and older) reads values without sending a key, and only sends the token when it changes a value. It needs the API key in two places:
+Use version 7.0.10 or newer of the [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp). Its author advises not to install that version before EMS-ESP itself is on 3.10.0.
 
-1. In Security > API Keys, create a "Read and Write" key for ioBroker.
-2. In the adapter settings, change the EMS-ESP address to include the key, for example `http://iobroker:emsesp_...@192.168.1.10`. The name before the `:` can be anything. This lets the adapter read values.
-3. Paste the same key into the adapter's EMS-ESP access token field, replacing the old access token. This lets the adapter change values.
+1. In **Settings > Security > API Keys**, create a "Read and Write" key for ioBroker.
+2. Update the adapter.
+3. Paste the key into **EMS-ESP access token** in the adapter settings, replacing the old access token.
 4. Save and restart the adapter instance.
+
+If you stay on version 7.0.8 or older, the adapter doesn't send the key when it reads values. Then also change the EMS-ESP address in the adapter settings to include the key, for example `http://iobroker:emsesp_...@192.168.1.10`. The name before the `:` can be anything.
 
 You don't need to upload your backup after the upgrade. Keep it in case you want to go back to 3.8.x or 3.9.x. The full list of breaking changes is in the [ChangeLog](Version-Release-History.md).
 

@@ -7,10 +7,20 @@ description: Connect EMS-ESP to Domoticz using MQTT Discovery protocol for autom
 
 ![logo](/media/logo/domoticz.png)
 
-Domoticz Beta versions from December 2021 or later support the MQTT Discovery protocol.
-As EMS-ESP also fully supports Home Assistant MQTT Discovery this will automatically provide you with all available entities in Domoticz.
+Domoticz supports MQTT Discovery, which EMS-ESP also uses for Home Assistant. Domoticz then creates a device for each EMS-ESP entity. You need an MQTT broker, such as Mosquitto.
 
-EMS-ESP v3.3 provides all entities except the climate controls as read-only devices in Domoticz.
-In EMS-ESP v3.4 all entities that can be changed by the user will be available as a settable device in Domoticz.
+1. In EMS-ESP, go to **Settings > MQTT** and connect to your broker.
+2. Turn on **Enable MQTT Discovery** and choose the **Discovery Type**:
 
-Check the [BBQKees Wiki](https://bbqkees-electronics.nl/wiki/gateway/domoticz-configuration.html) for the instructions on how to install.
+   | Discovery Type | What you get |
+   | --- | --- |
+   | `Domoticz (latest)` | Numbers, on/off values and lists can be changed from Domoticz. Use this for a recent version of Domoticz |
+   | `Domoticz` | For older versions of Domoticz that don't support numbers. Numbers are read-only, on/off values and lists can be changed |
+
+   Text values, such as a date, are read-only with both types. Entities that can't be changed in EMS-ESP are always read-only.
+
+3. In Domoticz, add the hardware "MQTT Auto Discovery Client Gateway with LAN interface" with the address of your broker. Use the same discovery prefix as in EMS-ESP, which is `homeassistant` by default.
+
+The devices appear after a minute or two. If you change the Discovery Type later, the old devices in Domoticz may need to be removed first.
+
+The [BBQKees wiki](https://bbqkees-electronics.nl/wiki/home-automations/domoticz-configuration.html) shows these steps with screenshots.
