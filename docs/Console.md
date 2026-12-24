@@ -105,6 +105,7 @@ These work on telnet and USB serial. Not every terminal program passes on the fu
 | `F6`, `F7`, `F8` | `watch off`, `watch on`, `watch raw` |
 | `F9` | `call system info` |
 | `F10` | `call system settings` |
+| `F11` | Fills in `call system send "0B "`, so you can type the rest of a raw telegram to send |
 | `F12` | `log debug; watch raw` |
 
 ## Examples
