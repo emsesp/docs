@@ -168,7 +168,7 @@ Note on some systems with for example a gateway or controller attached, any chan
 
 ### Changing a value works at first, but is then reset to its original value
 
-It may occur in some scenarios that EMS changes will be overwritten or ignored by another connected EMS device. For example when using `heatingactivated` to turn off the heating. A solution here is to send 0 to `boiler/selflowtemp` every few seconds.
+It may occur in some scenarios that EMS changes will be overwritten or ignored by another connected EMS device. For example when using `heatingactivated` to turn off the heating. A solution here is to turn on `boiler/heatingoff`. EMS-ESP then sends 0 as the flow temperature every minute. See [Force Heating Off](Special-Functions#force-heating-off).
 
 Certain boilers with manual temperature knobs/dials will override any EMS-ESP settings. To change a temperature value via EMS-ESP make sure the value you are sending is less than what the boiler is physically set to via the dial. The boiler will reset itself to the dialed in value every 2 minutes so use EMS-ESP's Scheduler to reset the temperature value automatically every minute.
 
