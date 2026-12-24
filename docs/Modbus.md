@@ -6,8 +6,12 @@ description: Access EMS-ESP entities using Modbus/TCP protocol for industrial au
 
 # Modbus
 
-The Modbus connector allows to read and write entities using the Modbus/TCP protocol. See [Settings](Modbus-Settings.md)
-on how to enable and configure the Modbus connector.
+The Modbus connector lets you read and write entities using the Modbus/TCP protocol. It needs a board with PSRAM. See [Settings](Modbus-Settings.md)
+on how to enable and configure it.
+
+:::warning
+Modbus has no login and no encryption. Anyone on your network who can reach the Modbus port can read and change values. Only turn it on if you use it, and never make the port reachable from the internet. See [Securing your gateway](Securing).
+:::
 
 ## EMS Entity / Modbus Register Mapping
 
@@ -25,29 +29,37 @@ the first heating circuit). The entities are addressed with an offset within the
 All values are stored in one or more registers.
 
 - Each Modbus register contains a 16 bit value.
-- Numeric values are stored as 16 or 32 bit integers, in one or two registers. An entity specific scale factor may be
-  applied. The scale factor is defined separately for each device and entity.
-- Enums are stored in a single register.
+- Numeric values are stored as 16 or 32 bit integers, in one or two registers. Values in two registers have the high word
+  first. Values that can be negative (`int8` and `int16`) are stored as signed 16 bit integers.
+- Many numbers have a scale factor, defined separately for each device and entity. Multiply the value you read by the
+  scale factor. When you write, divide the value by it first. For example, with a scale factor of 1/10 a register value
+  of 215 means 21.5.
+- Booleans are stored in a single register as 0 or 1.
+- Enums are stored in a single register as the number of the option, starting at 0.
 - Strings are null terminated and stored with two characters per register.
 
 See [Entity/Register Mapping](Modbus-Entity-Registers.md) for a list of all register offsets, data types and scale
 factors.
 
-:::tip
+:::tip[Example]
+A Modbus client wants to read the target flow temperature of the second heating circuit (hc2) of a thermostat of type RC310.
 
-    A Modbus client wants to read the target flow temperature of the second heating circuit (hc2) of a thermostat of type RC310 connected to the EMS bus.
+1. The table [Server IDs](Modbus-Server-IDs.md) shows that the unit identifier of a thermostat is `7`.
+2. The table [Register Blocks](Modbus-Register-Blocks.md) shows that the offset for HC2 is 2000.
+3. In [Entity/Register Mapping](Modbus-Entity-Registers.md), look for the thermostat "RC3*0, Moduline 3000/1010H, CW400, Sense II, HPC410". The row `hc1.targetflowtemp` shows register offset 19, register count 1 and scale factor 1. The list only shows the first circuit, and the offset is the same for the others.
 
-    - Table [Server IDs](Modbus-Server-IDs.md) indicates that the unit identifier of a *thermostat* device
-      is `6`. So the client needs to specify the unit identifier `6` in all requests.
-    - Table [Register Blocks](Modbus-Register-Blocks.md) shows that the offset for HC2 is 2000.
-    - The row *targetflowtemp* in table [Entity/Register Mapping for thermostat RC310](Modbus-Entity-Registers.md). Look for "RC3*0, Moduline 3000/1010H, CW400, Sense II, HPC410"
-      where it lists register offset 18, register count 1 and scale factor 1. Hint: click a column header to sort the table, e.g. by entity shortnames.
-
-    So the final register offset for the target flow temperature in hc2 is 2000 + 18 = 2018. We need to read one
-    register at offset 2018 from the server with unit ID 6 and multiply the result by the scale factor which in this
-    case is 1.
-
+So the register address is 2000 + 19 = 2019. The client reads one register at address 2019 from unit ID `7`. The scale factor is 1, so the value is the temperature in °C.
 :::
+
+Register addresses start at 0, as they are sent in the Modbus request. Some programs show the first register as 1, 30001 or 40001. In that case, add 1 to the address.
+
+## Register addresses after an update
+
+From 3.10.0 a register keeps its address when EMS-ESP is updated. New entities get new addresses, and addresses of removed entities are not used again.
+
+3.10.0 uses the same addresses as 3.9.1. If you upgrade from an older version, check all the addresses you use against the [Entity/Register Mapping](Modbus-Entity-Registers.md), because many have moved.
+
+If an address ever has to change, `REGISTER_MAP_VERSION` in the [system server](Modbus-System-Server.md) goes up. Your Modbus client can read this value and stop if it isn't the one you expect.
 
 ## The SYSTEM server
 
@@ -67,24 +79,44 @@ The Modbus connector supports reading and writing of a single entity per request
 even if mapped to consecutive registers, is not supported. However, a single entity that is mapped to multiple registers
 must be read or written in a single request.
 
+If you have more than one device of the same type, such as two mixers, they share one unit identifier. EMS-ESP uses the first device that has a value for the entity.
+
+### Errors
+
+| Code | Name | Cause |
+| --- | --- | --- |
+| `02` | Illegal data address | There is no entity at this address, or the number of registers is not the register count of the entity |
+| `03` | Illegal data value | The write was refused, for example because the value is out of range or the entity can't be changed |
+| `04` | Server device failure | The entity has no value, or the device isn't there |
+| `06` | Server device busy | There were too many writes, and **Refuse writes over the limit** is on. See [Limit how often values are written](Securing#limit-how-often-values-are-written) |
+
+The [System Log](Console#log-levels) shows more details.
+
+In read-only mode EMS-ESP accepts a write without an error, but doesn't send it to the device.
+
 ## Update register mappings (for developers)
 
-After adding or modifying EMS entities the register mapping also needs to be updated. The Modbus settings are stored in the file `src/core/modbus_entity_parameters.hpp` and contains the tag type, register offset and number of registers for
-each entity.
+After adding or modifying EMS entities the register mapping also needs to be updated. It is stored in the file `src/core/modbus_entity_parameters.hpp`, which contains the tag type, register offset and number of registers for each entity.
 
-To update the register mapping run the command
+To update the register mapping, run this command from the EMS-ESP root folder. It needs [PlatformIO](https://docs.platformio.org/en/latest/core/installation/index.html):
 
 ```sh
-sh ./scripts/generate_csv_and_headers.sh
+pio run -e build_modbus -t clean -t build
 ```
 
-from the EMS-ESP root folder. It runs on Linux/OSX and requires `GNUmake` and `python3` to be installed. The script performs the following tasks:
+It builds EMS-ESP for your computer, lists all entities and updates the mapping. Existing entities keep their registers, and new entities are added at the end of their block.
 
-- Builds EMS-ESP in standalone mode using the Makefile
-- Executes `emsesp` on the command-line with the `test entity_dump` argument. This dumps all entities including their modbus parameters to an CSV file.
-- Assign tag types, register offsets and the register count to each entity based on its type. This step preserves previously assigned Modbus parameters and only assigns new values for entities that do not yet have Modbus parameters defined.
+To list the registers that were moved, removed or added since a release, run:
 
-After the adjusted `modbus_entity_parameters.hpp` file is updated as well as the documentation (.md file), build, test and then commit and push to the EMS-ESP dev repository.
+```sh
+python3 ./scripts/modbus_register_diff.py v3.9.1 src/core/modbus_entity_parameters.hpp
+```
+
+To update `docs/dump_entities.csv` and the Modbus pages in the `docs` folder, run:
+
+```sh
+pio run -e build_standalone -t clean -t build
+```
 
 :::note
 
