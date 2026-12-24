@@ -40,6 +40,6 @@ The interface is in fourteen languages: English, Bulgarian, Czech, German, Frenc
 
 ## Open it
 
-1. Connect at `http://ems-esp`.
-2. Set the board, the network, and the devices.
-3. Watch the system from Status, or change a value from Devices.
+1. Connect at `http://ems-esp.local`
+2. Set the board, the network, and the devices
+3. Watch the system from Status, or change a value from Devices
