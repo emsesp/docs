@@ -8,34 +8,58 @@ description: Complete list of supported boiler models from Bosch, Buderus, Nefit
 
 Dies ist die aktuelle Liste der unterstützten Heizkessel von Marken wie Buderus, Nefit, Sieger, Junkers und Bosch:
 
-- BK13, BK15
-- GB125, GB135, GB1x2i, GB162, GBx72, GB212, GB162, GB192, GB122, GB192i.2
-- MC10
-- Kaskade CM10, MC400
-- Logano
-- Logamax Plus GB022, U122
-- Logamatic MC10, MC110
-- Kondensatoren 2500, GC9000
-- Bosch/Junkers Cerapur GC2200W
-- Logomatic
-- Bosch/Junkers Cerapur-Oberteil, Aero
-- Bosch/Junkers Cerapur ZSB 14-3 A
-- Greenstar Si, 30Ri Kompakt, ErP, HIU, 8000
-- Nefit Topline, Trendline
-- Kaskade MCM10
-- Nefit Proline
-- Nefit Smartline
-- GC7000F, GC700iW, GC9800IW
-- KB195i
-- Hybride Wärmepumpe
-- Enviline
-- Komprimieren 6000AW
-- Hybrid 3000-7000iAW
-- SupraEco
-- WLW196i, WSW196i
-- Kondensatoren 2300, 5000i
-- Ecomline Ausgezeichnet
-- EasyControl-Adapter
+| Modelle | Anzeige in EMS-ESP | Produkt-ID | Hinweise |
+| --- | --- | --- | --- |
+| Worcester Greenstar 2000 | `Greenstar 2000` | 11 |  |
+| Bosch C1200W | `C1200W` | 12 |  |
+| Bosch Compress Hybrid CS5800iG (Gasgerät) | `CS5800iG` | 16 |  |
+| BK13, BK15, Nefit Smartline, Buderus GB142, GB152 | `BK13/BK15, Smartline, GB1*2` | 64 |  |
+| Buderus Logano GB125, GB135 (MC10) | `Logano GB1*5, Logamatic MC10` | 72 |  |
+| CM10 | `Cascade CM10` | 81 |  |
+| Buderus Logamax Plus GB022 | `Logamax Plus GB022` | 84 |  |
+| Bosch Condens 2500, 3000W, Junkers Cerapur Top, Cerapur Compact, Cerapur ZSB 14-3 A, Worcester Greenstar 550CDi | `Condens, Logamax/Logomatic, Cerapur Top, Greenstar, Generic HT3` | 95 |  |
+| Nefit Topline, Buderus GB162 | `Topline, GB162` | 115 |  |
+| MCM10 | `Cascade MCM10` | 121 |  |
+| Nefit Proline | `Proline` | 122 | Nicht die Proline NxT, siehe [unten](#not-compatible) |
+| Nefit Trendline, Buderus GB072, GB172, Bosch GC7000iW, Junkers Cerapur, Worcester Greenstar Si | `GB*72, Trendline, Cerapur, Greenstar Si` | 123 |  |
+| Buderus GB212 | `GB212` | 131 |  |
+| Bosch GC7000F, Condens 7400iF | `GC7000F` | 132 |  |
+| Buderus Logano GB125 (MC110), KB195i | `Logano GB125/KB195i, Logamatic MC110` | 133 |  |
+| Worcester Greenstar 30Ri Compact | `Greenstar 30Ri Compact` | 154 |  |
+| Junkers Suprapur-o | `Suprapur-o` | 155 |  |
+| Junkers Cerapur Aero | `Cerapur Aero` | 167 |  |
+| Buderus Logano GB212 | `Logano GB212` | 170 |  |
+| Bosch Condens 5000i, 5700i, GC9800iW, Buderus GB172i.2, GB182i.2, GB192i.2, Worcester Greenstar 8000 | `Condens 5000i, Greenstar 8000/GC9800IW, GB192i*2` | 195 |  |
+| Buderus Logamax U122, Junkers Cerapur | `Logamax U122, Cerapur` | 203 | Ältere U122-Modelle haben einen iRT-Bus, siehe [unten](#not-compatible) |
+| Kessel, der über einen Easy-Connect-Adapter angeschlossen ist | `Ecomline Excellent` | 206 | Die Ecomline Excellent selbst hat keinen EMS-Bus, siehe [unten](#not-compatible) |
+| Buderus Logamax Plus GB192, GBH192i, Bosch Condens GC9000, Worcester Greenstar ErP | `Logamax Plus, GB192, Condens GC9000, Greenstar ErP` | 208 |  |
+| MC400 | `Cascade MC400` | 210 |  |
+| Kessel, der über einen EasyControl Adapter angeschlossen ist | `EasyControl Adapter` | 211 |  |
+| Worcester Greenstar HIU, Buderus Logamax kompakt WS170 | `Greenstar HIU, Logamax kompakt WS170` | 219 |  |
+| Buderus Logamax Plus GB122, Bosch Condens 2300, Junkers Cerapur GC2200W, Vulcano Lifestar Connect | `Logamax Plus GB122, Condense 2300, Junkers Cerapur GC2200W` | 234 | Ältere GB122-Modelle haben einen iRT-Bus, siehe [unten](#not-compatible) |
+
+Wärmepumpen erscheinen in EMS-ESP als Kessel, sind aber unter [Wärmepumpen](Heat-Pumps) aufgeführt.
+
+EMS-ESP erkennt ein Gerät an seiner Produkt-ID. Modelle mit derselben Produkt-ID haben auch denselben Namen, daher kann Ihr Gerät unter dem Namen eines anderen Modells erscheinen. Neuere Geräte melden zusätzlich ihren eigenen Namen, der zuerst angezeigt wird, zum Beispiel `K40RF/MX400`.
+
+Auch ein nicht aufgeführtes Modell kann funktionieren, da viele Modelle dieselbe Produkt-ID haben. Die [Kompatibilitätsliste von BBQKees](https://bbqkees-electronics.nl/ems-device-compatibility/) enthält weitere Modelle und zeigt, wo das Gateway angeschlossen wird.
+
+## Nicht kompatibel \{#not-compatible\}
+
+Diese haben keinen EMS-Bus, den EMS-ESP nutzen kann. Die Liste stammt von BBQKees und ist nicht vollständig.
+
+| Modelle | Bus |
+| --- | --- |
+| Nefit Ecomline Classic, Excellent, Economy | iRT |
+| Buderus U104, U112, U114, U122, U124, Linea Kombi 23 | iRT |
+| Ältere Buderus GB112, GB122 | iRT |
+| Nefit Proline NxT, Proline Eco, Buderus GB012, Bosch 4500FM | OpenTherm |
+| Junkers mit Heatronic oder Heatronic 2 | 3-Draht-Junkers-Bus |
+| Buderus Logamatic 2105, 2107 | ECO-CAN |
+| Buderus Logamatic 4000, 4121, 4212 | ECO-CAN, EMS (nicht nutzbar) |
+| Bosch Tronic Heat 3000, 3500, Junkers Cerapur Balcony, Worcester Greenstar 12-24 Ri ErP | Kein Bus |
+
+Ein Kessel mit iRT-Bus kann trotzdem ausgelesen werden, wenn er über einen Bosch EasyControl Adapter angeschlossen ist und ein EMS-Thermostat hat.
 
 ## Geräte-Entitäten mit Befehlen
 

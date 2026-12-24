@@ -8,6 +8,11 @@ description: List of supported EMS solar modules including SM10, SM50, SM100, SM
 
 Dit is de huidige lijst met ondersteunde zonnepanelen:
 
-- Buderus SM10, SM50, SM100, SM200
-- MS100, MS200
-- Junkers ISM1, ISM2
+| Weergave in EMS-ESP | Product-ID | Opmerkingen |
+| --- | --- | --- |
+| `SM10` | 73 |  |
+| `ISM1` | 101 | Junkers |
+| `ISM2` | 103 | Junkers |
+| `SM50` | 162 |  |
+| `SM100, MS100` | 163 |  |
+| `SM200, MS200` | 164 |  |

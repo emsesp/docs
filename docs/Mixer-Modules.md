@@ -7,6 +7,14 @@ description: List of supported EMS mixer modules including MM10, MM50, MM100, MM
 
 This is the current list of supported mixer modules:
 
-- Buderus MM10, MM50, MM100, MM200, MZ100
-- MP100 (pool)
-- Junkers IPM
+| Shown in EMS-ESP as | Product ID | Notes |
+| --- | --- | --- |
+| `XCUMixer` | 8 | Built into the heat pump controller of the CS6800i and similar |
+| `MM10` | 69 |  |
+| `IPM` | 100 | Junkers IPM1 |
+| `IPM2` | 102 | Junkers |
+| `MM50` | 159 |  |
+| `MM100` | 160 |  |
+| `MM200` | 161 |  |
+| `MZ100` | 193 |  |
+| `MP100` | 204 | Pool |
