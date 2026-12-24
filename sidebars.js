@@ -27,9 +27,14 @@ const sidebars = {
       doc('Securing', 'Securing your gateway'),
     ]),
     group('Features', [
+      doc('Energy-History', 'Energy History'),
+      doc('Weekly-Program', 'Weekly Program'),
+      doc('Scheduler', 'Scheduler'),
       doc('Profiles', 'Profiles'),
       doc('Alerts', 'Alerts'),
       doc('Spot-Price', 'Spot Price'),
+      doc('Sensors', 'Sensors'),
+      doc('Custom-Entities', 'Custom Entities'),
       doc('Special-Functions', 'Special Functions'),
     ]),
     group('Control and API', [
@@ -58,9 +63,7 @@ const sidebars = {
       doc('Solar-Modules', 'Solar Modules'),
       doc('Gateways', 'Gateways'),
       doc('Connect', 'Connect Modules'),
-      doc('Switches', 'Switch Modules'),
-      doc('Extension', 'Extension Modules'),
-      doc('Alert', 'Alert Modules'),
+      doc('Other-Modules', 'Other Modules'),
     ]),
   ],
 

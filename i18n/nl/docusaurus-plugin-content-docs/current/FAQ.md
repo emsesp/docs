@@ -121,7 +121,7 @@ Dat gaat niet werken. De ketel werkt met `selflowtemp` als streefwaarde en regel
 - Wanneer het apparaat weer wordt ingeschakeld, behandelt de regelaar de boiler alsof deze net is geïnstalleerd: het warmwaterprogramma wordt gewist, de legionella-instellingen worden teruggezet naar de standaardinstellingen en de warmwatermodus keert terug naar ECO. De warmwatertemperaturen blijven behouden.
 - Dit soort geheugen kan slechts een beperkt aantal schrijfbewerkingen aan, vaak ergens tussen de 10.000 en 1.000.000. Als je het bij elke ontdooiing inschakelt, kan dat in één winter oplopen tot duizenden schrijfbewerkingen.
 
-Als je het toch wilt wijzigen, maak dan een [Custom Entity](Configuring#aangepaste-entiteiten-toevoegen) aan op de ketel (apparaat `0x08`, type `0xE6`, offset 11, `uint8`, beschrijfbaar), schakel het hooguit een paar keer per dag om en laat uw automatiseringssysteem daarna het warmwaterprogramma, de modus en de legionella-instellingen herstellen.
+Als je het toch wilt wijzigen, maak dan een [Custom Entity](Custom-Entities) aan op de ketel (apparaat `0x08`, type `0xE6`, offset 11, `uint8`, beschrijfbaar), schakel het hooguit een paar keer per dag om en laat uw automatiseringssysteem daarna het warmwaterprogramma, de modus en de legionella-instellingen herstellen.
 
 :::warning
 Dit is een instelling van de installateur. Als u deze wijzigt, kan dit invloed hebben op de werking van uw warmtepomp; u doet dit op eigen risico.

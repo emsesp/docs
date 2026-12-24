@@ -139,18 +139,6 @@
     "message": "Connect-Module",
     "description": "The label for the doc item 'Connect Modules' in sidebar 'devicesSidebar', linking to the doc Connect"
   },
-  "sidebar.devicesSidebar.doc.Switch Modules": {
-    "message": "Schaltmodule",
-    "description": "The label for the doc item 'Switch Modules' in sidebar 'devicesSidebar', linking to the doc Switches"
-  },
-  "sidebar.devicesSidebar.doc.Extension Modules": {
-    "message": "Erweiterungsmodule",
-    "description": "The label for the doc item 'Extension Modules' in sidebar 'devicesSidebar', linking to the doc Extension"
-  },
-  "sidebar.devicesSidebar.doc.Alert Modules": {
-    "message": "Alarmmodule",
-    "description": "The label for the doc item 'Alert Modules' in sidebar 'devicesSidebar', linking to the doc Alert"
-  },
   "sidebar.integrationsSidebar.category.Home Automation": {
     "message": "Hausautomation",
     "description": "The label for category 'Home Automation' in sidebar 'integrationsSidebar'"
@@ -290,5 +278,29 @@
   "sidebar.developersSidebar.doc.EMS library": {
     "message": "EMS-Bibliothek",
     "description": "The label for the doc item 'EMS library' in sidebar 'developersSidebar', linking to the doc ems-library"
+  },
+  "sidebar.docsSidebar.doc.Energy History": {
+    "message": "Energieverlauf",
+    "description": "The label for the doc item 'Energy History' in sidebar 'docsSidebar', linking to the doc Energy-History"
+  },
+  "sidebar.docsSidebar.doc.Weekly Program": {
+    "message": "Wochenprogramm",
+    "description": "The label for the doc item 'Weekly Program' in sidebar 'docsSidebar', linking to the doc Weekly-Program"
+  },
+  "sidebar.docsSidebar.doc.Scheduler": {
+    "message": "Scheduler",
+    "description": "The label for the doc item 'Scheduler' in sidebar 'docsSidebar', linking to the doc Scheduler"
+  },
+  "sidebar.docsSidebar.doc.Sensors": {
+    "message": "Sensoren",
+    "description": "The label for the doc item 'Sensors' in sidebar 'docsSidebar', linking to the doc Sensors"
+  },
+  "sidebar.docsSidebar.doc.Custom Entities": {
+    "message": "Benutzerdefinierte Entitäten",
+    "description": "The label for the doc item 'Custom Entities' in sidebar 'docsSidebar', linking to the doc Custom-Entities"
+  },
+  "sidebar.devicesSidebar.doc.Other Modules": {
+    "message": "Weitere Module",
+    "description": "The label for the doc item 'Other Modules' in sidebar 'devicesSidebar', linking to the doc Other-Modules"
   }
 }

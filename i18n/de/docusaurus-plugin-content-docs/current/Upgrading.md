@@ -12,6 +12,10 @@ Lesen Sie vor dem Upgrade stets den [ChangeLog](Version-Release-History.md), um 
 
 ## Upgrade auf 3.10.x
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 :::warning[Kein Zurücksetzen auf die Werkseinstellungen erforderlich]
 
 Wenn Sie einen Entwicklungs-Build 3.9.0 oder höher über die Web-Benutzeroberfläche einer 3.8.x-Version installieren, wird im Dialogfeld angezeigt, dass für das Upgrade ein Zurücksetzen auf die Werkseinstellungen erforderlich ist. Dies ist jedoch nicht der Fall, ignorieren Sie diesen Teil der Meldung daher bitte. Ihre Einstellungen bleiben erhalten und werden übernommen. Beim Upgrade auf 3.10.0 wird diese Meldung nicht angezeigt.

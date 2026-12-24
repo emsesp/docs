@@ -28,10 +28,10 @@ Die folgenden EMS-Gerätetypen werden unterstützt:
 - [connect](Connect)
 - [mixer](Mixer-Modules)
 - [controller](Controllers)
-- [switch](Switches)
+- [switch](Other-Modules#switch)
 - [gateway](Gateways)
-- [alert](Alert)
-- [extension](Extension)
+- [alert](Other-Modules#alert)
+- [extension](Other-Modules#extension)
 - wasser
 - pool
 - generisch

@@ -158,6 +158,9 @@ set_flowtemp $flowtemp
 
 Here is the sensor in the new Home-Assistant template format for all status numbers for the Buderus GB192i-19 in German:
 
+<details>
+<summary>Show the template</summary>
+
 ```yaml title="Service code number text for Buderus GB192i-19"
 - name: 'Heizungsstatus'
   attributes:
@@ -305,6 +308,8 @@ Here is the sensor in the new Home-Assistant template format for all status numb
     {% set message = mapper[state] if state in mapper %}
     {{ message }}
 ```
+
+</details>
 
 ## Using a custom Climate component in Home Assistant
 

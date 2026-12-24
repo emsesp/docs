@@ -6,6 +6,10 @@ description: How to report an EMS-ESP crash, download the crash dump and decode 
 
 # Wat te doen als EMS-ESP vastloopt
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Vanaf 3.10.0 slaat de ESP32, wanneer EMS-ESP crasht (een paniekfout, `abort()`, stackoverflow of watchdog), een crashdump op in het flashgeheugen voordat het apparaat opnieuw opstart. De dump blijft na de herstart behouden en wordt bewaard totdat deze bij de volgende crash wordt vervangen, of totdat je deze wist.
 
 Alleen kaarten met 16 MB of 32 MB flashgeheugen bieden ruimte voor een crashdump; de kaarten met 4 MB hebben die ruimte niet. Bij een spanningsdaling, een stroomstoring of een normale herstart wordt er geen dump opgeslagen.

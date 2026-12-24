@@ -24,7 +24,7 @@ image: /media/screenshot/web_home.png
 ---
 
 import Link from '@docusaurus/Link';
-import LatestReleases, { StablePill } from '@site/src/components/LatestReleases';
+import LatestReleases, { ComingSoon, StablePill } from '@site/src/components/LatestReleases';
 
 <div className="home-hero">
   <StablePill label="Stable" />
@@ -51,11 +51,11 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
 
 <section className="home-sums" aria-label="Features">
   <div>
-    <h2>Energy history</h2>
+    <h2><Link to="/Energy-History">Energy history</Link></h2>
     <p>Day, month and year. A heat pump shows electricity, heat and daily COP. A gas boiler shows the gas meter or calculated energy, and the CSV.</p>
   </div>
   <div>
-    <h2>Weekly program</h2>
+    <h2><Link to="/Weekly-Program">Weekly program</Link></h2>
     <p>Edit the program of a UI800, RC300/RC310 or BC400, then override it or stop it from the heating circuit card.</p>
   </div>
   <div>
@@ -71,7 +71,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Register numbers that stay the same, and the API.</p>
   </div>
   <div>
-    <h2><Link to="/Configuring#scheduling-actions">Scheduler</Link></h2>
+    <h2><Link to="/Scheduler">Scheduler</Link></h2>
     <p>An action on a schedule.</p>
   </div>
   <div>
@@ -95,6 +95,10 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>A crash dump, and Recovery when the device will not start.</p>
   </div>
 </section>
+
+Energy history, Weekly program, Fault codes, Alerts, Spot price, Signed firmware and the crash dump are new in 3.10.0.
+
+<ComingSoon version="3.10.0" />
 
 <section className="home-block">
   <h2>Firmware</h2>

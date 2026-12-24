@@ -12,6 +12,10 @@ Always read the [ChangeLog](Version-Release-History.md) for the release notes an
 
 ## Upgrading to 3.10.x
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 :::warning[No factory reset needed]
 
 When you install a 3.9.0 or higher development build from the Web UI of a 3.8.x version, the dialog says the upgrade requires a factory reset. This is not the case, so ignore that part of the message. Your settings are kept and migrated. Upgrading to 3.10.0 doesn't show this message.

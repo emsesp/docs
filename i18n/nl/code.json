@@ -556,5 +556,11 @@
   "theme.SearchModal.placeholder": {
     "message": "Doorzoek de documentatie",
     "description": "The placeholder of the input of the DocSearch pop-up modal"
+  },
+  "comingSoon.text": {
+    "message": "Versie {version} is nog niet uitgebracht. Tot die tijd zitten de functies alleen in de {devBuild}."
+  },
+  "comingSoon.devBuild": {
+    "message": "ontwikkelversie"
   }
 }

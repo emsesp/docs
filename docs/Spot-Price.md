@@ -6,6 +6,10 @@ description: Day-ahead electricity prices that pick a Profile from ordered scena
 
 # Spot Price
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Spot Price fetches day-ahead electricity prices for a bidding zone, then at each local hour change picks the first matching **Scenario** and applies a [Profile](Profiles). It never writes entities ad hoc. Optional **Shadow Mode** only logs the winning scenario.
 
 Introduced in **3.10.0**. Useful for heat pumps and other electric heating; gas-only installs can leave it off.

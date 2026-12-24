@@ -121,7 +121,7 @@ Das wird nicht funktionieren. Der Heizkessel arbeitet mit `selflowtemp` als Soll
 - Beim erneuten Einschalten behandelt der Regler den Speicher wie einen neu installierten: Das Warmwasserprogramm wird gelöscht, die Legionellen-Einstellungen werden auf die Standardwerte zurückgesetzt und der Warmwassermodus wechselt wieder in den ECO-Modus. Die Warmwassertemperaturen bleiben erhalten.
 - Diese Art von Speicher hält nur eine begrenzte Anzahl von Schreibvorgängen aus, oft zwischen 10.000 und 1.000.000. Wenn man ihn bei jedem Abtauvorgang einschaltet, können sich in einem Winter Tausende von Schreibvorgängen ansammeln.
 
-Wenn Sie die Einstellung dennoch ändern möchten, erstellen Sie einen [Custom Entity](Configuring#hinzufügen-benutzerdefinierter-entitäten) am Heizkessel (Gerät `0x08`, Typ `0xE6`, Offset 11, `uint8`, beschreibbar), schalten Sie ihn höchstens ein paar Mal am Tag um und lassen Sie anschließend von Ihrer Automatisierung das Warmwasserprogramm, den Modus und die Legionellen-Einstellungen wiederherstellen.
+Wenn Sie die Einstellung dennoch ändern möchten, erstellen Sie einen [Custom Entity](Custom-Entities) am Heizkessel (Gerät `0x08`, Typ `0xE6`, Offset 11, `uint8`, beschreibbar), schalten Sie ihn höchstens ein paar Mal am Tag um und lassen Sie anschließend von Ihrer Automatisierung das Warmwasserprogramm, den Modus und die Legionellen-Einstellungen wiederherstellen.
 
 :::warning
 Dies ist eine Einstellung des Installateurs. Eine Änderung dieser Einstellung kann sich auf den Betrieb Ihrer Wärmepumpe auswirken; Sie nehmen diese Änderung auf eigenes Risiko vor.

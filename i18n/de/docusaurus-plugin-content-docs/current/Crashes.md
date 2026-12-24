@@ -6,6 +6,10 @@ description: How to report an EMS-ESP crash, download the crash dump and decode 
 
 # Was tun, wenn EMS-ESP abstürzt?
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Aus 3.10.0: Wenn EMS-ESP abstürzt (Panik, `abort()`, Stapelüberlauf oder Watchdog), speichert der ESP32 vor dem Neustart einen Absturz-Dump in seinem Flash-Speicher. Der Dump bleibt nach dem Neustart erhalten und wird so lange aufbewahrt, bis er durch den nächsten Absturz ersetzt wird oder bis Sie ihn löschen.
 
 Nur Boards mit 16 MB oder 32 MB Flash-Speicher bieten Platz für einen Crash-Dump, die 4-MB-Boards hingegen nicht. Bei einer Spannungsabsenkung, einem Stromausfall oder einem normalen Neustart wird kein Dump geschrieben.

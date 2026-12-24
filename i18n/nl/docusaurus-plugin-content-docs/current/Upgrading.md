@@ -12,6 +12,10 @@ Lees vóór het upgraden altijd de [ChangeLog](Version-Release-History.md) voor 
 
 ## Upgraden naar 3.10.x
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 :::warning[Geen fabrieksreset nodig]
 
 Wanneer je een ontwikkelingsversie 3.9.0 of hoger installeert via de webinterface van een 3.8.x-versie, wordt in het dialoogvenster aangegeven dat voor de upgrade een fabrieksreset nodig is. Dit is niet het geval, dus negeer dat deel van het bericht. Uw instellingen blijven behouden en worden overgezet. Bij een upgrade naar 3.10.0 verschijnt dit bericht niet.

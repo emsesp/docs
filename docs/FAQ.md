@@ -121,7 +121,7 @@ That will not work. The Boiler works with `selflowtemp` as target and modulates 
 - When it's switched back on, the controller treats the tank as newly installed: the DHW program is cleared, the legionella settings go back to their defaults and the DHW mode goes back to ECO. The DHW temperatures are kept.
 - This kind of memory only takes a limited number of writes, often somewhere between 10,000 and 1,000,000. Switching it on every defrost can add up to thousands of writes in one winter.
 
-If you still want to switch it, create a [Custom Entity](Configuring#adding-custom-entities) on the boiler (device `0x08`, type `0xE6`, offset 11, `uint8`, writeable), switch it at most a couple of times a day, and have your automation restore the DHW program, mode and legionella settings afterwards.
+If you still want to switch it, create a [Custom Entity](Custom-Entities) on the boiler (device `0x08`, type `0xE6`, offset 11, `uint8`, writeable), switch it at most a couple of times a day, and have your automation restore the DHW program, mode and legionella settings afterwards.
 
 :::warning
 This is an installer setting. Changing it can affect how your heat pump runs, and you do so at your own risk.

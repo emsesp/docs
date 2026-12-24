@@ -556,5 +556,11 @@
   "theme.SearchPage.fetchingNewResults": {
     "message": "Neue Ergebnisse abrufen...",
     "description": "The paragraph for fetching new search results"
+  },
+  "comingSoon.text": {
+    "message": "Version {version} ist noch nicht veröffentlicht. Bis dahin gibt es ihre Funktionen nur im {devBuild}."
+  },
+  "comingSoon.devBuild": {
+    "message": "Entwicklungs-Build"
   }
 }

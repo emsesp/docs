@@ -6,6 +6,10 @@ description: Day-ahead electricity prices that pick a Profile from ordered scena
 
 # Spotprijs
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Spot Price haalt de dag-vooruit-elektriciteitsprijzen voor een biedzone op, kiest vervolgens bij elke lokale uurwisseling het eerste overeenkomende **scenario** en past een [Profile](Profiles) toe. Het schrijft nooit ad hoc entiteiten weg. De optionele **Shadow Mode** registreert alleen het winnende scenario.
 
 Geïntroduceerd in **3.10.0**. Handig voor warmtepompen en andere elektrische verwarmingssystemen; bij installaties die uitsluitend op gas werken, kan dit worden weggelaten.

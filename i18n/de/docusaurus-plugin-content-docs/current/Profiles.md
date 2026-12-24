@@ -6,6 +6,10 @@ description: Named multi-write actions you can run from the Web UI, API, MQTT or
 
 # Profile
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Profile sind benannte Bündel von Entitäts-Schreibvorgängen (z. B. „eco“, „boost“ oder „baseline“). Anstatt mehrere Befehle oder Scheduler-Zeilen für den Befehl „In den Eco-Modus wechseln“ hintereinander zu verketten, definieren Sie die Schritte einmalig und führen diesen Namen dann über die Web-Benutzeroberfläche, die API, MQTT oder den Scheduler aus.
 
 Eingeführt in **3.10.0**. Siehe auch [Alerts](Alerts) und [Spot Price](Spot-Price).

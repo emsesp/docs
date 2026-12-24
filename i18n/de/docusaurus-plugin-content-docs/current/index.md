@@ -24,7 +24,7 @@ image: /media/screenshot/web_home.png
 ---
 
 import Link from '@docusaurus/Link';
-import LatestReleases, { StablePill } from '@site/src/components/LatestReleases';
+import LatestReleases, { ComingSoon, StablePill } from '@site/src/components/LatestReleases';
 
 <div className="home-hero">
   <StablePill label="Stable" />
@@ -51,11 +51,11 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
 
 <section className="home-sums" aria-label="Features">
   <div>
-    <h2>Energieverlauf</h2>
+    <h2><Link to="/Energy-History">Energieverlauf</Link></h2>
     <p>Tag, Monat und Jahr. Bei einer Wärmepumpe werden Strom, Wärme und der tägliche COP angezeigt. Bei einem Gaskessel werden der Gaszähler oder der berechnete Energieverbrauch sowie die CSV-Datei angezeigt.</p>
   </div>
   <div>
-    <h2>Wochenprogramm</h2>
+    <h2><Link to="/Weekly-Program">Wochenprogramm</Link></h2>
     <p>Bearbeiten Sie das Programm eines UI800, RC300/RC310 oder BC400 und überschreiben oder stoppen Sie es anschließend über die Heizkreiskarte.</p>
   </div>
   <div>
@@ -71,7 +71,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Konstante Registernummern und die API.</p>
   </div>
   <div>
-    <h2><Link to="/Configuring#scheduling-actions">Scheduler</Link></h2>
+    <h2><Link to="/Scheduler">Scheduler</Link></h2>
     <p>Eine Aktion nach Zeitplan.</p>
   </div>
   <div>
@@ -95,6 +95,10 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Ein Absturzbericht und die Wiederherstellung, wenn das Gerät nicht startet.</p>
   </div>
 </section>
+
+Energieverlauf, Wochenprogramm, Fehlercodes, Benachrichtigungen, Spotpreis, signierte Firmware und der Absturz-Dump sind neu in 3.10.0.
+
+<ComingSoon version="3.10.0" />
 
 <section className="home-block">
   <h2>Firmware</h2>
