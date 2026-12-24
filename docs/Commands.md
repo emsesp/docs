@@ -46,7 +46,7 @@ You can send commands in 3 ways:
 ## Console
 
 - Commands can be executed using the `call` command
-- You need to be admin to use the `call` command. If you aren't, enter `su` and sign in with the username and password of an admin user
+- You need to be admin to use the `call` command. On telnet, sign in as an admin user. On the serial console, enter `su` first. See [Admin Rights](Console#admin-rights)
 - For a list of all available commands use `show commands`
 - The syntax is `call <device> <command> [data] [id]`
 - For a complete list of commands use `call <device> commands`

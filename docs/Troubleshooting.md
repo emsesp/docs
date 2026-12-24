@@ -71,7 +71,7 @@ If the EMS-ESP becomes unresponsive and you cannot access the WebUI, follow thes
 
 - Check your network router to see if ems-esp is still active. If you're running a Mesh of WiFi Access Points it may have been roamed to a new location or switched WiFi channels. The work-around for this is to set a BSSID in EMS-ESP (WiFI only).
 - Look at the on-board LED, if you haven't disabled it. If the LED is flashing or solid it means EMS-ESP is still running.
-- Next check the EMS-ESP services. Can you Telnet to port 25 to access the Console? Are MQTT messages still being sent, if enabled?
+- Next check the EMS-ESP services. Can you access the [Console](Console) with telnet on port 23, if you turned that on? Are MQTT messages still being sent, if enabled?
 - If you're using the Ethernet port, do you see the LED on the port flashing showing traffic in and out?
 - If EMS-ESP has restarted itself check the system logs for the Reset Reason. It will be one of the first messages. See above.
 - Attach the board to a computer via USB, without restarting on powering down EMS-ESP and access the Serial console to see if there are any errors.
@@ -79,7 +79,11 @@ If the EMS-ESP becomes unresponsive and you cannot access the WebUI, follow thes
 
 ### You forgot the admin password
 
-If you forgot the admin password, you can reset it via the Console using the `set admin password` command.
+If there is another admin user, sign in to the WebUI as that user and change the password in **Settings > Security > Users**.
+
+If there isn't, from 3.10.0 the only way back in is a [factory reset](FAQ#how-to-factory-reset-ems-esp) with the button on the gateway. This erases all settings, so you have to set up EMS-ESP again. The console can't help here, because `su` also needs the password of an admin user.
+
+Before 3.10.0 you can still set a new password in the [Console](Console), if you know the `su` password (`ems-esp-neo` unless you changed it):
 
 ```sh
 ems-esp:$ su
@@ -92,12 +96,9 @@ ems-esp:# set admin password
 
 Experiment with changing the Tx Mode value in the Settings page. The default EMS works for older EMS1.0 systems, EMS2 or EMSPlus systems and HT3 for Junkers/Worcester using the Heatronics protocol.
 
-If you have EMS devices that may not yet be supported by EMS-ESP then use `scan` or `scan deep` from the Console to find out their details and then post an enhancement issue on GitHub. Remember the `su` password is default `ems-esp-neo` unless this has been changed via the console (`passwd`) or in the WebUI (`Security->Security Settings`). For example:
+If you have EMS devices that may not yet be supported by EMS-ESP then use `scan` from the [Console](Console) to find out their details and then post an enhancement issue on GitHub. You need [admin rights](Console#admin-rights) for this. For example:
 
 ```sh
-ems-esp:$ su
-Password:
-000+00:01:38.291 N 0: [shell] Admin session opened on console
 ems-esp:# scan
 000+00:01:41.034 N 1: [emsesp] Unrecognized EMS device (device ID 0x08, product ID 123). Please report on GitHub.
 ems-esp:#
@@ -133,7 +134,7 @@ The most common wiring mistake though is that when people connect the interface 
 
 ### Changing a value on an EMS Device doesn't work
 
-If you notice that setting/writing an EMS device value has no effect then from the WebUI set the System Log level to DEBUG and repeat the action, noticing any errors or warnings in the System Log. For a more thorough analysis use the Telnet Console, `su`, then `log debug` and then repeat the action using the `call` command. Post the output to a new GitHub issue as described in the [Support Section](Support).
+If you notice that setting/writing an EMS device value has no effect then from the WebUI set the System Log level to DEBUG and repeat the action, noticing any errors or warnings in the System Log. For a more thorough analysis use the [Console](Console) with [admin rights](Console#admin-rights), type `log debug` and then repeat the action using the `call` command. Post the output to a new GitHub issue as described in the [Support Section](Support).
 
 Note on some systems with for example a gateway or controller attached, any change will be reset or overwritten. This is just the behavior of the other master controllers and not much we can do about it.
 
@@ -145,11 +146,10 @@ Certain boilers with manual temperature knobs/dials will override any EMS-ESP se
 
 ### Incorrect values are shown from a specific device
 
-If you notice that certain values are displayed incorrectly, either in the WebUI, Console or MQTT then please help us correct this by logging a GitHub issue, along with the expected value. When asked to provide debug information, go the Telnet console and do
+If you notice that certain values are displayed incorrectly, either in the WebUI, Console or MQTT then please help us correct this by logging a GitHub issue, along with the expected value. When asked to provide debug information, go to the [Console](Console), make sure you have [admin rights](Console#admin-rights) and type
 
 ```sh
-% su
-% log trace
+ems-esp:# log trace
 ```
 
 and then either a `read` or `watch`, e.g. `read 21 2D8` to show all the data from HC2 on a Mixing MM100.
@@ -173,7 +173,7 @@ If you're noticing that MQTT messages are failing to arrive at the MQTT broker/s
 - Check the EMS-ESP logs for errors. If you see "low memory" errors then read [It may be memory related](#it-may-be-memory-related) to see how you reduce memory usage
 - Check the MQTT broker for errors. You may have incorrect credentials or duplicate Client IDs causing a connection conflict
 - Set the EMS-ESP System log level to ALL (via Web or Console) and monitor the traffic
-- Use the Telnet Console to force a publish to see what happens. (`log debug`, `su` and `publish`)
+- Use the [Console](Console) with [admin rights](Console#admin-rights) to force a publish and see what happens: `log debug`, then `call system publish`
 - Increase the Publish Time. Perhaps there are too many messages and it is flooding the queue
 - If it still fails, run a local copy of the MQTT mosquitto broker and monitor the output like:
   - download the latest version of Mosquitto from `https://mosquitto.org/download/`
@@ -194,10 +194,9 @@ If you're noticing that MQTT messages are failing to arrive at the MQTT broker/s
 
 ### Commands sent via MQTT are not working
 
-Use the Console to manually test the commands, with logging on. For example if changing the thermostat temperature is not working try:
+Use the [Console](Console) with [admin rights](Console#admin-rights) to manually test the commands, with logging on. For example if changing the thermostat temperature is not working try:
 
 ```sh
-ems-esp:$ su
 ems-esp:# log debug
 ems-esp:# call thermostat seltemp 15
 ```
