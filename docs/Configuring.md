@@ -88,11 +88,11 @@ The access point is EMS-ESP's own WiFi network, used for the first setup and as 
 - **QoS**. Quality of Service, 0, 1 or 2. The default 0 suits most systems. 1 guarantees that a message arrives, with slightly more network traffic.
 - **Set Clean Session**. Keep this off (the default) when using a home automation system.
 - **Always Set Retain Flag** keeps all messages on the broker. Off by default.
-- **Publish command output to a `response` topic** publishes the result of an API command to a topic called `response`.
+- **Publish command output to a `response` topic** publishes the result of commands to a topic called `response`, such as those sent over MQTT. Off by default.
 
 **Topics and Payloads**
 
-- **Topic/payload Format**. `Nested in a single topic` is the default and groups the data of a device in one topic, with JSON objects such as `dhw` in `boiler_data` and `hc1` in `thermostat_data`. `As Individual Topics` splits these into `boiler_data_dhw`, `thermostat_data_hc1` and so on. The same goes for the analog and temperature sensors.
+- **Topic/payload Format**. `Nested in a single topic` is the default and groups the data of a device in one topic, with JSON objects such as `dhw` in `boiler_data` and `hc1` in `thermostat_data`. `As Individual Topics` splits these into `boiler_data_dhw`, `thermostat_data_hc1` and so on. The analog and temperature sensors stay in one topic each, but are listed by name.
 - **Publish single value topics on change** publishes each value straight away in its own topic. Not available when MQTT Discovery is on.
 - **Publish to command topics (ioBroker)** publishes the values to the same topics that are used for commands. It appears when the option above is on.
 

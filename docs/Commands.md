@@ -255,12 +255,14 @@ The MQTT **payload** is the same as the `<data>` as described above and used in 
 
 What MQTT may do is set in the MQTT settings with "Commands Received Over MQTT": "Off, Only Read Values", "Change values and run commands" (the default) or "Everything, Also System Commands". `system/...` commands, such as `system/send` or `system/restart`, need "Everything, Also System Commands". A factory reset (`system/format`) and erasing the crash dump (`system/coredump`) are never accepted over MQTT. Publish commands without the retain flag; retained commands are ignored.
 
+To get the result of a command, turn on **Publish command output to a `response` topic** in the MQTT settings. It is off by default. EMS-ESP then publishes values, answers and errors to the topic `ems-esp/response`.
+
 Examples:
 
 | topic                           | payload                                | action                                                                                 |
 | ------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------- |
 | `ems-esp/system/send`           | `XX XX...XX`                           | send raw ems-command (needs "Everything, Also System Commands")                        |
-| `ems-esp/thermostat/seltemp`    |                                        | fetches the seltemp entity values and publishes it in the topic `ems-esp/response`     |
+| `ems-esp/thermostat/seltemp`    |                                        | fetches the details of seltemp and publishes them to `ems-esp/response`, if turned on   |
 | `ems-esp/thermostat/seltemp`    | `23`                                   | change the selected setpoint temperature to 23 degrees on the master thermostat on hc1 |
 | `ems-esp/thermostat/mode`       | `auto`                                 | sets the thermostat mode to auto for hc1                                               |
 | `ems-esp/thermostat`            | `{"cmd":"mode","value":"heat","hc":1}` | sets the thermostat mode to heat for hc1                                               |
@@ -299,7 +301,7 @@ Topic:`ems-esp/boiler` Command/payload: `{"cmd":"heatingactivated", "data":"on"}
 [command] Called command boiler/heatingactivated (heating activated) with value on (by mqtt)
 ```
 
-A command for something that doesn't exist is not accepted. EMS-ESP writes the reason to the log and publishes it to the topic `ems-esp/response`:\
+A command for something that doesn't exist is not accepted. EMS-ESP writes the reason to the log:\
 Topic:`ems-esp/boiler` Command/payload: `{"cmd":"bogus", "data":"on"}`
 
 ```
@@ -313,4 +315,4 @@ You can easily test the MQTT commands with [MQTT Explorer](https://www.mqtt-expl
 
 Each value also has its own topic, such as `ems-esp/boiler/dhw/seltemp` and `ems-esp/thermostat/hc1/daytemp`. Without a circuit, `ems-esp/thermostat/daytemp` uses the first heating circuit.
 
-You can also use MQTT to read a telegram. This needs "Everything, Also System Commands" in the MQTT settings. For example, send the payload `{"cmd":"send", "data":"0B 88 19 19 02"}` to `ems-esp/system`. EMS-ESP then publishes the answer to the topic `ems-esp/response`, for example `{"src":"08","dest":"0B","type":"19","offset":"19","data":"7D 00","value":32000}`.
+You can also use MQTT to read a telegram. This needs "Everything, Also System Commands" and the `response` topic turned on in the MQTT settings. For example, send the payload `{"cmd":"send", "data":"0B 88 19 19 02"}` to `ems-esp/system`. EMS-ESP then publishes the answer to the topic `ems-esp/response`, for example `{"src":"08","dest":"0B","type":"19","offset":"19","data":"7D 00","value":32000}`.
