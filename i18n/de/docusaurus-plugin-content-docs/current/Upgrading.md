@@ -113,7 +113,7 @@ Die Option „Flashen über USB mit [EMS-ESP Flasher](https://github.com/emsesp/
 
 Wenn Sie Ihre eigene Firmware erstellen, lesen Sie bitte [Installing your own build](https://github.com/emsesp/EMS-ESP32/blob/dev/CONTRIBUTING.md#installing-your-own-build).
 
-## Warum werde ich erneut nach meinem Passwort gefragt?
+## Warum werde ich erneut nach meinem Passwort gefragt? \{#why-am-i-asked-for-my-password-again\}
 
 Bei 3.10.0 fordert die Web-Benutzeroberfläche Sie erneut zur Eingabe Ihres Passworts auf, bevor Änderungen vorgenommen werden, die zu einer Übernahme der Kontrolle über das Gerät oder zu einer Sperrung Ihres Zugriffs führen könnten:
 

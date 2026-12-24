@@ -8,37 +8,71 @@ description: Complete list of supported thermostat models from Bosch, Buderus, N
 
 Dit is de huidige lijst met ondersteunde thermostaten van merken zoals Buderus, Nefit, Sieger, Junkers en Bosch:
 
-- TC100/Moduline Gemakkelijk Gemakkelijk
-- EasyControl, CT200 Easy
-- WSW196i
-- UI800/BC400
-- Moduline 100, 200, 300, 400, 1000, 1010, 3000
-- RC10, RC20, RC25, RC30, RC35, RC100, RC200, RC300, RC310, RC3
-- RC100H
-- RC20RF
-- Afstandsbedieningen: RFM20, RT800, RC220, RC100H, TR120RF, CR20RF, Moduline 1010H
-- CW100, CW400
-- Zin II
-- HPC410
-- Rego 2000, 3000
-- Comfort RF CRF, Comfort+
-- CR10, CRF200S, CRF200S, CR20RF, CR50, CR120
-- UI800
-- ES72, ES73, ES72, ES79
-- FW100, FW120, FW200, FW500
-- FR10, FR50, FR100, FR110, FR120
-- FB10, FB100
-- RT800
-- TR120RF
+| Modellen | Weergave in EMS-ESP | Product-ID | Opmerkingen |
+| --- | --- | --- | --- |
+| RT800, RC220 | `RT800, RC220` | 3 | Afstandsbediening |
+| UI800, Logamatic BC400 | `UI800, BC400` | 4 |  |
+| CR11 | `CR11` | 10 |  |
+| RC10 | `RC10` | 65 |  |
+| RC30 | `RC30` | 67 |  |
+| RC20, Moduline 300 | `RC20, Moduline 300` | 77 |  |
+| Moduline 400 | `Moduline 400` | 78 |  |
+| RC10, Moduline 100 | `RC10, Moduline 100` | 79, 90 |  |
+| Moduline 200 | `Moduline 200` | 80 |  |
+| RC35 | `RC35` | 86 |  |
+| RC20RF | `RC20RF` | 93 |  |
+| RFM20 | `RFM20 Remote` | 94 | Afstandsbediening |
+| RC25 | `RC25` | 151 |  |
+| RC200, CW100, CR50, CR120 | `RC200, CW100, CR120, CR50` | 157 |  |
+| RC300, RC310, Moduline 3000, 1010H, CW400, Sense II, HPC410, HMC310 | `RC3*0, Moduline 3000/1010H, CW400, Sense II, HPC410` | 158 |  |
+| RC100, CR10, Moduline 1000, 1010 | `RC100, CR10, Moduline 1000/1010` | 165 |  |
+| Rego 2000, 3000 | `Rego 2000/3000` | 172 |  |
+| RC100H, CR10H | `RC100H, CR10H` | 200 | Afstandsbediening |
+| Buderus Logamatic TC100, Nefit Moduline Easy | `Logamatic TC100, Moduline Easy` | 202 | Alleen lezen |
+| Bosch EasyControl CT200 | `EasyControl, CT200` | 203 | Wordt herkend, maar verstuurt bijna geen gegevens |
+| Comfort RF | `Comfort RF` | 215 | Alleen lezen |
+| CRF200S | `CRF200S` | 216 | Alleen lezen |
+| Worcester Comfort+ II RF, Bosch CR 110 RF | `Comfort+2RF` | 246 | Alleen lezen |
+| RC120RF, TR120RF, CR20RF | `RC120RF, TR120RF, CR20RF` | 249 | Afstandsbediening |
+| Rego 3000, UI800, Logamatic BC400 | `Rego 3000, UI800, Logamatic BC400` | 253 |  |
+| Sieger ES72, RC20 | `ES72, RC20` | 66, 113 |  |
+| Sieger ES73 | `ES73` | 76 |  |
+| Sieger ES79 | `ES79` | 156 |  |
+| Junkers FW100 | `FW100` | 105 |  |
+| Junkers FW120 | `FW120` | 192 |  |
+| Junkers FW200 | `FW200` | 106 |  |
+| Junkers FW500 | `FW500` | 116 |  |
+| Junkers FR10 | `FR10` | 111 |  |
+| Junkers FR50 | `FR50` | 147 |  |
+| Junkers FR100 | `FR100` | 107 |  |
+| Junkers FR110 | `FR110` | 108 |  |
+| Junkers FR120 | `FR120` | 191 |  |
+| Junkers FB10 | `FB10` | 109 |  |
+| Junkers FB100 | `FB100` | 110 |  |
+
+EMS-ESP herkent een apparaat aan zijn product-ID. Modellen met dezelfde product-ID hebben ook dezelfde naam, dus jouw apparaat kan onder de naam van een ander model verschijnen. Nieuwere apparaten melden ook hun eigen naam, die als eerste wordt getoond, bijvoorbeeld `K40RF/MX400`.
+
+Een model dat niet in de lijst staat kan toch werken, omdat veel modellen dezelfde product-ID hebben. De [compatibiliteitslijst van BBQKees](https://bbqkees-electronics.nl/ems-device-compatibility/) bevat meer modellen en laat zien waar je de gateway aansluit.
 
 :::note
 Deze onderstaande thermostaten ondersteunen helaas geen directe EMS-schrijfopdrachten en zullen daarom in EMS-ESP verschijnen als apparaten die alleen lezen:
 
+    - Comfort RF, CRF200S, Comfort+ II RF, CR 110 RF
     - Buderus Logamatic TC100, Bosch EasyControl CT200, Junkers CT100, Moduline Easy. Zie [here](https://community.home-assistant.io/t/buderus-tc100-junkers-ct100-thermostat/67992)
     - Junkers FW/FR gebouwd vóór 9/2008 (FD889). Zie [here](https://github.com/emsesp/EMS-ESP32/issues/105#issuecomment-915874482)
     - Tado thermostaten
 
 :::
+
+## Niet compatibel \{#not-compatible\}
+
+Deze hebben geen EMS-bus die EMS-ESP kan gebruiken. De lijst komt van BBQKees en is niet volledig.
+
+| Modellen | Bus |
+| --- | --- |
+| Nefit Moduline IV, 10, 20, 30 | iRT |
+| Junkers TR21, TR200 | 3-draads Junkers-bus |
+| Bosch CR12005 | OpenTherm |
 
 ## Apparaat entiteiten
 

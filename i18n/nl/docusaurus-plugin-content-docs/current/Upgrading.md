@@ -113,7 +113,7 @@ Het flashen via USB met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-F
 
 Als je je eigen firmware bouwt, raadpleeg dan [Installing your own build](https://github.com/emsesp/EMS-ESP32/blob/dev/CONTRIBUTING.md#installing-your-own-build).
 
-## Waarom wordt mij opnieuw om mijn wachtwoord gevraagd?
+## Waarom wordt mij opnieuw om mijn wachtwoord gevraagd? \{#why-am-i-asked-for-my-password-again\}
 
 Vanaf 3.10.0 vraagt de webinterface opnieuw om je wachtwoord voordat wijzigingen worden doorgevoerd die de controle over het apparaat kunnen overnemen of je de toegang tot het apparaat kunnen ontzeggen:
 

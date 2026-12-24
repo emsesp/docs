@@ -20,7 +20,7 @@ Als je thuis een systeem met een reservetank hebt, zullen ze hoogstwaarschijnlij
 Meet de tijd dat er warm water stroomt terwijl de brander aanstaat. Dit werkt alleen bij warmwatersystemen met doorstroom; bij warmwatersystemen met buffer is de tijd altijd gelijk aan de oplaadtijd van de buffer.
 Als extra functie is er de ‘Shower Alert’, die na een ingestelde tijd een waarschuwing geeft en een stoot koud water activeert. De ‘coldshot’ wordt beheerd door de entiteit `boiler/tapactivated` en maakt gebruik van een aangepaste functie die de boiler in de ‘testmodus’ zet, de doorstroom van leidingwater inschakelt maar de brander uitschakelt.
 
-## Verwarming uitschakelen
+## Verwarming uitschakelen \{#force-heating-off\}
 
 Sommige gebruikers regelen de ketel zonder thermostaat en willen de ketel uitschakelen zodra de gewenste temperatuur is bereikt. Het verzenden van `boiler/selflowtemp 0` naar de ketel moet elke minuut worden herhaald, anders keert de ketel terug naar de op het bedieningspaneel geselecteerde temperatuur.
 
@@ -48,7 +48,7 @@ Voor gas- en oliebranders meet Bosch het energieverbruik niet. EMS-ESP berekent 
 Bovendien is het opgeslagen vermogen niet altijd correct; een ketel van hetzelfde type kan zijn uitgerust met verschillende branders of de branders kunnen zijn aangepast aan de grootte air/nozzle.
 In deze gevallen kan het nominaal vermogen `boiler/nompower` worden gewijzigd en opgeslagen in EMS-ESP. Controleer de instelling voordat u de energiewaarden gebruikt.
 
-## Thermostaten op afstand
+## Thermostaten op afstand \{#remote-thermostats\}
 
 Moderne thermostaten kunnen de buitentemperatuur gebruiken om de juiste aanvoertemperatuur van de ketel te berekenen. Een enkele thermostaat die in de ketel is geplaatst, kan dit voor verschillende verwarmingscircuits doen, maar dit verloopt traag en is onnauwkeurig. Als een kamerthermostaat meet dat de werkelijke temperatuur veel lager is, moet deze de aanvoertemperatuur verhogen tot een veel hogere waarde totdat de juiste temperatuur is bereikt. Dit wordt „buitensturing“ met „kamerinvloed“ genoemd en vereist doorgaans de aanwezigheid van een fysieke externe thermostaat in de kamer. EMS-ESP kan zo’n afstandsthermostaat simuleren. Dit gebeurt door het regelapparaat (`thermostat/hc<x>/control`) van de hoofdthermostaat in te stellen en de temperatuur en eventueel de luchtvochtigheid via `thermostat/hcx/remotetemp` en `thermostat/hcx/remotehum` te verzenden. De waarden worden vervolgens doorgestuurd naar de hoofdthermostaat.
 
@@ -85,7 +85,7 @@ Door de luchtvochtigheid op afstand in te stellen, kunt u een warmtepomp zo inst
 
 De EMS-ESP Scheduler kan worden gebruikt om de waarden van de thermostaat op afstand permanent vast te houden. De thermostaat wordt opnieuw aangemaakt zodra het commando is uitgevoerd en heeft dan een beginwaarde zoals hieronder weergegeven:
 
-![EMS-SCHEDULE-EDIT](/media/screenshot/scheduler_a.jpg)
+![EMS-SCHEDULE-EDIT](/media/screenshot/web_scheduler_a.jpg)
 
 - `Timer` naar `00:00` om te activeren zodra de EMS-ESP wordt ingeschakeld
 - `Command` staat voor `thermostat/hc1/remotetemp` voor verwarmingscircuit 1 (of `thermostat/hc1/remotehum` voor een RC100H)
@@ -96,7 +96,7 @@ Als je een externe Dallas-temperatuursensor op de EMS-ESP hebt aangesloten, kun 
 
 Als zowel de temperatuur als de luchtvochtigheid zijn ingesteld, zou de geëmuleerde RC100H er als volgt uitzien:
 
-![EMS-SCHEDULE-MAIN](/media/screenshot/scheduler_b.jpg)
+![EMS-SCHEDULE-MAIN](/media/screenshot/web_scheduler_b.jpg)
 
 ## De Message API gebruiken voor geavanceerde logische functies
 

@@ -28,7 +28,7 @@ Sta dan alleen toe wat nodig is:
 - Van EMS-ESP naar je MQTT-broker (1883, of 8883 met TLS), je NTP-server en je syslog-server, als je die gebruikt.
 - Van EMS-ESP naar het internet via HTTPS (443), alleen als je wilt dat de webinterface de versie controleert en updates uit de versielijst installeert. Blokkeer de verbinding anders en upload in plaats daarvan de firmwarebestanden.
 
-## Wachtwoorden en accounts
+## Wachtwoorden en accounts \{#passwords-and-accounts\}
 
 - Geef de beheerdersgebruiker een sterk wachtwoord dat je nergens anders gebruikt. Vanaf 3.10.0 moeten de standaardwachtwoorden worden gewijzigd voordat de webinterface kan worden gebruikt.
 - Als er geen wifi-netwerk is ingesteld, start EMS-ESP zijn eigen toegangspunt. Geef dit ook een eigen wachtwoord.
@@ -45,7 +45,7 @@ Op de instellingenpagina's:
 - **Modbus** en **Syslog**, als je die niet gebruikt.
 - In de **alleen-lezen-modus** stuurt EMS-ESP geen wijzigingen naar uw verwarmingssysteem. Gebruik deze modus als u alleen waarden wilt aflezen.
 
-## Beperk hoe vaak waarden worden geschreven
+## Beperk hoe vaak waarden worden geschreven \{#limit-how-often-values-are-written\}
 
 Met 3.10.0 beschermt EMS-ESP je ketel en thermostaat tegen automatiseringen die te vaak gegevens versturen, bijvoorbeeld een automatisering die bij elke sensorupdate de aanvoertemperatuur doorgeeft. In de applicatie-instellingen, naast de modus ‘alleen-lezen’:
 

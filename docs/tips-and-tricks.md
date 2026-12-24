@@ -16,15 +16,15 @@ In a very simple setup a boiler provides heat to one heating circuit. If `heatin
 
 Once the `current flow temperature` exceeds the `selected flow temperature` + `temperature hysteresis off`, the heating will stop until the `current flow temperature` drops below the `selected flow temperature` + `temperature hysteresis on` (which is typically a negative value).
 
-Thus to activate the heating you will need to set `heatingactivated` to `on` and set an appropriate `flowtemp`. The latter should be derived from the `heating temperature setting` which can be set using the physical dial/control on the boiler. It should be considered as the maximum flow temperature. You can also use a lower flow temperature to maintain a constant room temperature once the initial heating is done.
+Thus to activate the heating you will need to set `heatingactivated` to `on` and set an appropriate `selflowtemp`. The latter should be derived from the `heating temperature setting` which can be set using the physical dial/control on the boiler. It should be considered as the maximum flow temperature. You can also use a lower flow temperature to maintain a constant room temperature once the initial heating is done.
 
 Additional info from Michael:
 
-You can set the flowtemp with EMS-ESP directly on the boiler without using a Thermostat. Many users do this. Some pointers:
+You can set the flow temperature (`selflowtemp`) with EMS-ESP directly on the boiler without using a Thermostat. Many users do this. Some pointers:
 
 - the flowtemp value on the control panel has to be set higher as the temperature sent over the EMS bus is only accepted if it has a lower value
 - you have to send a value at least every minute to maintain the flowtemp, otherwise the boiler will automatically fall back to the higher setpoint from the control panel.
-- There is a special EMS-ESP entity called `forceheatingoff` that sets the flowtemp value to 0 every minute automatically to the boiler. Other users prefer like to use an on/off control instead.
+- There is a special EMS-ESP entity called `heatingoff` that sets the flowtemp value to 0 every minute automatically to the boiler. Other users prefer like to use an on/off control instead.
 
 The boiler onetime has a special logic. It's not recharging on call as most people expect. It checks the current temperature and only recharges if it is out of setpoint range (setpoint-hysteresis). If dhw is set to automatic recharge, it will never work, only in dhw eco mode and low dhw storage temperature. For just recharging you have to use the thermostat charge function. That sets the dhw setpoint temporary to a higher value,so the boiler triggers a recharge, and then back to old setpoint.
 
@@ -315,46 +315,44 @@ Here is the sensor in the new Home-Assistant template format for all status numb
 
 _(by elRadix)_ from [this comment](https://github.com/emsesp/EMS-ESP32/discussions/790#discussioncomment-4895520)
 
-This example sets up 2 climate entities for dhw with their mode and heating climate using a custom HACS card in HA called [simple thermostat](https://github.com/nervetattoo/simple-thermostat) like:
+This example sets up 2 climate entities for dhw with their mode and heating climate using a custom HACS card in HA called [simple thermostat](https://github.com/nervetattoo/simple-thermostat). It needs the default MQTT format, `Nested in a single topic`. The result looks like this:
 
 ![customha](/media/examples/ha_custom_climate.jpg)
 
 ```yaml title="configuration.yaml"
 mqtt:
-  sensor:
-
   climate:
     - name: boiler
       unique_id: bosh_boiler
       min_temp: 35
       max_temp: 60
       temp_step: 5
-      current_temperature_topic: 'ems-esp/boiler_data_ww'
-      temperature_state_topic: 'ems-esp/boiler_data_ww'
-      temperature_command_topic: 'ems-esp/boiler/dhw.seltemp'
+      current_temperature_topic: 'ems-esp/boiler_data'
+      temperature_state_topic: 'ems-esp/boiler_data'
+      temperature_command_topic: 'ems-esp/boiler'
       temperature_command_template: >
-        {{ '{"cmd":"dhw.seltemp ","data":'}}
+        {{ '{"cmd":"dhw/seltemp","data":'}}
         {{ value }}
         {{ '}'}}
       current_temperature_template: '{{ value_json.dhw.curtemp }}'
       temperature_state_template: '{{ value_json.dhw.seltemp }}'
       mode_state_template: "{% if value_json.dhw.activated == 'off' %} off {% else %} heat {% endif %}"
-      mode_state_topic: 'ems-esp/boiler_data_ww'
-      mode_command_topic: 'ems-esp/boiler/dhw.activated'
+      mode_state_topic: 'ems-esp/boiler_data'
+      mode_command_topic: 'ems-esp/boiler'
       mode_command_template: >
-        {{ '{"cmd":"dhw.activated","data":"'}}
+        {{ '{"cmd":"dhw/activated","data":"'}}
         {%- if value == 'off' -%}off{% else %}on{%- endif -%}
         {{'"}'}}
       modes:
         - 'heat'
         - 'off'
       # use fan mode as proxy to set comfort mode
-      fan_mode_command_topic: 'ems-esp/boiler/wwcomfort'
+      fan_mode_command_topic: 'ems-esp/boiler'
       fan_mode_command_template: >
-        {{ '{"cmd":"wwcomfort","data":"'}}
+        {{ '{"cmd":"dhw/comfort","data":"'}}
         {%- if value == 'eco' -%}eco{%-elif value == 'hot' -%}hot{%- else -%}intelligent{%- endif -%}
         {{'"}'}}
-      fan_mode_state_topic: 'ems-esp/boiler_data_ww'
+      fan_mode_state_topic: 'ems-esp/boiler_data'
       fan_mode_state_template: '{{ value_json.dhw.comfort }}'
       fan_modes:
         - 'eco'
@@ -511,9 +509,9 @@ This low load optimisation can reduce gas usage by 15-20% with little change in 
 ### Pre-requisites
 
 - A high resolution, high frequency updating thermometer.
-- Setting up this thermometer as a [Remote Thermostat](https://emsesp.org/Special-Functions/#remote-thermostats).
+- Setting up this thermometer as a [Remote Thermostat](Special-Functions#remote-thermostats).
 - A boiler where setting `Heating Activated` to `off` actually disables heating. This seems to be true for gas boilers, but will most
-  likely not work for heatpumps. Make use of the `forceheatingoff` entity in that case.
+  likely not work for heatpumps. Make use of the `heatingoff` entity in that case.
 
 ### Derived Sensors and Automations
 
@@ -522,19 +520,19 @@ to get a smooth curve (with some delay). For example (excerpt from HomeAssistant
 
 ```yaml
 sensor:
-  -platform: filter
-   name: "filtered reference room temperature"
-   entity_id: sensor.reference_room_temperature
-   unique_id: filtered_reference_room_temperature
-   filters:
-     - filter: outlier
-       window_size: 4
-       radius: 2.0
-     - filter: lowpass
-       time_constant: 10
-     - filter: time_simple_moving_average
-       window_size: "00:15"
-       precision: 2
+  - platform: filter
+    name: "filtered reference room temperature"
+    entity_id: sensor.reference_room_temperature
+    unique_id: filtered_reference_room_temperature
+    filters:
+      - filter: outlier
+        window_size: 4
+        radius: 2.0
+      - filter: lowpass
+        time_constant: 10
+      - filter: time_simple_moving_average
+        window_size: "00:15"
+        precision: 2
 ```
 
 In the following image, you can see the noisy raw temps and the filtered temp. Adjust the `lowpass` filter's `time_constant` and the `simple_moving_average` filter's `window_size` to try and fit the curve closer if desired.
@@ -560,7 +558,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'on'
     for:
       hours: 0
@@ -570,7 +568,7 @@ actions:
   - action: switch.turn_off
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
@@ -598,7 +596,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'off'
     for:
       hours: 0
@@ -608,7 +606,7 @@ actions:
   - action: switch.turn_on
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
@@ -640,6 +638,8 @@ If you like to [contribute, read this further information](https://bosch-buderus
 _(by DiZil1)_ from https://github.com/emsesp/EMS-ESP32/discussions/1953#discussioncomment-15387910
 
 "To give you some context on why this is so important for me and not just nice to have. I need to monitor this closely because, in my setup, A31 errors tend to escalate into critical blocking errors over time, eventually causing the heating system to shut down."
+
+In this example, `ems_esp_token` in `secrets.yaml` is the word `Bearer`, a space and a "Read and Write" [API key](Commands#definitions). After a restart, EMS-ESP sends to the bus again. From 3.10.0 you can turn sending off permanently by setting **EMS Tx Mode** to Off in **Settings > Application**.
 
 ```yaml
 # =========================

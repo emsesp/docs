@@ -96,7 +96,7 @@ const sidebars = {
   helpSidebar: [
     doc('Support', 'Getting Support'),
     doc('Troubleshooting', 'Troubleshooting'),
-    link('Fault code lookup', '/faultcode-lookup'),
+    doc('faultcode-lookup', 'Fault code lookup'),
     doc('FAQ', 'FAQ'),
     doc('tips-and-tricks', 'Tips and Tricks'),
     doc('About', 'About EMS-ESP'),

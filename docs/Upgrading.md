@@ -55,12 +55,14 @@ See [Home Assistant](Home-Assistant.md#reading-a-value-via-the-api) for full exa
 
 ### ioBroker
 
-The [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp) (7.0.8 and older) reads values without sending a key, and only sends the token when it changes a value. It needs the API key in two places:
+Use version 7.0.10 or newer of the [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp). Its author advises not to install that version before EMS-ESP itself is on 3.10.0.
 
-1. In Security > API Keys, create a "Read and Write" key for ioBroker.
-2. In the adapter settings, change the EMS-ESP address to include the key, for example `http://iobroker:emsesp_...@192.168.1.10`. The name before the `:` can be anything. This lets the adapter read values.
-3. Paste the same key into the adapter's EMS-ESP access token field, replacing the old access token. This lets the adapter change values.
+1. In **Settings > Security > API Keys**, create a "Read and Write" key for ioBroker.
+2. Update the adapter.
+3. Paste the key into **EMS-ESP access token** in the adapter settings, replacing the old access token.
 4. Save and restart the adapter instance.
+
+If you stay on version 7.0.8 or older, the adapter doesn't send the key when it reads values. Then also change the EMS-ESP address in the adapter settings to include the key, for example `http://iobroker:emsesp_...@192.168.1.10`. The name before the `:` can be anything.
 
 You don't need to upload your backup after the upgrade. Keep it in case you want to go back to 3.8.x or 3.9.x. The full list of breaking changes is in the [ChangeLog](Version-Release-History.md).
 
@@ -70,7 +72,7 @@ From 3.10.0, passwords are stored hashed. Older versions read the stored hash as
 
 ### 1. Install the older version
 
-Download the `.bin` for your board from the [release page](https://github.com/emsesp/EMS-ESP32/releases) and upload it in Settings > Version, or in the [Recovery App](Recovery-App.md). Versions before 3.10.0 aren't signed, so EMS-ESP says "This is not an official EMS-ESP build": click "Install anyway", see [Official and custom builds](#official-and-custom-builds). You can also flash it over USB with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
+Download the `.bin` for your board from the [release page](https://github.com/emsesp/EMS-ESP32/releases) and upload it in **Settings > EMS-ESP Firmware**, or in the [Recovery App](Recovery-App.md). Versions before 3.10.0 aren't signed, so EMS-ESP says "This is not an official EMS-ESP build": click "Install anyway", see [Official and custom builds](#official-and-custom-builds). You can also flash it over USB with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
 
 ### 2. Sign in again
 
@@ -103,9 +105,9 @@ Versions before 3.10.0 have the security issues fixed in 3.10.0. Only go back if
 
 ## Official and custom builds \{#official-and-custom-builds\}
 
-From 3.10.0, EMS-ESP checks whether firmware is an official build when you upload a firmware file in the Web UI, install a version from the Web UI's version list or upload in the Recovery app. Official releases and development builds from [GitHub](https://github.com/emsesp/EMS-ESP32/releases) are signed by EMS-ESP and install straight away. The Version page shows "Official build" next to the version.
+From 3.10.0, EMS-ESP checks whether firmware is an official build when you upload a firmware file in the Web UI, install a version from the Web UI's version list or upload in the Recovery app. Official releases and development builds from [GitHub](https://github.com/emsesp/EMS-ESP32/releases) are signed by EMS-ESP and install straight away. The EMS-ESP Firmware page shows "Official build" next to the version.
 
-Anything else is a custom build, for example one you built yourself, a community build, a version older than 3.10.0, or a filesystem image. The Web UI then says "This is not an official EMS-ESP build" before anything is installed. Click "Install anyway" to install it, or leave it if you didn't expect this. The Version page then shows "Custom build".
+Anything else is a custom build, for example one you built yourself, a community build, a version older than 3.10.0, or a filesystem image. The Web UI then says "This is not an official EMS-ESP build" before anything is installed. Click "Install anyway" to install it, or leave it if you didn't expect this. The EMS-ESP Firmware page then shows "Custom build".
 
 Only install a custom build if you trust where it came from. If you expected an official build, the file may have been changed or damaged, for example by a browser or download manager. Download it again from the release page.
 
@@ -113,7 +115,7 @@ Flashing over USB with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-F
 
 If you build your own firmware, see [Installing your own build](https://github.com/emsesp/EMS-ESP32/blob/dev/CONTRIBUTING.md#installing-your-own-build).
 
-## Why am I asked for my password again?
+## Why am I asked for my password again? \{#why-am-i-asked-for-my-password-again\}
 
 From 3.10.0, the Web UI asks for your password again before changes that could take over or lock you out of the device:
 

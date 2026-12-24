@@ -7,9 +7,9 @@ description: Integrate EMS-ESP with openHAB using MQTT Discovery or direct MQTT 
 
 ![logo](/media/logo/openhab-logo.png)
 
-EMS-ESP can be integrated into openHab through different ways:
+EMS-ESP can be integrated into openHAB in two ways:
 
-- HomeAssistant MQTT Components Binding (based on Home Assistant discovery protocol)
+- Home Assistant Binding (based on the Home Assistant discovery protocol)
 - MQTT Binding (Generic MQTT Thing)
 
 <figure>
@@ -22,14 +22,18 @@ It depends on the entity and the device if it is writable or just readable. Have
 :::
 
 :::note
-Documentation has been created for openHab version 3.x
+The screenshots are from openHAB 3, so newer versions look different.
 :::
 
-## HomeAssistant MQTT Components Binding
+## Home Assistant Binding \{#homeassistant-mqtt-components-binding\}
 
 ### Installation
 
-EMS-ESP creates retained MQTT messages prefixed with `homeassistant/` for each device and their values (called entities) based on the Home Assistant (HA) Discovery protocol. To allow auto discovery in openHAB the [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) and the [HomeAssistant MQTT Components Binding](https://www.openhab.org/addons/bindings/homeassistant/) has to be installed. Additionally `JINJA` and `JSONPath` transformations are needed to map all entities and features. In EMS-ESP enable the Discovery option from the MQTT Settings page.
+EMS-ESP creates retained MQTT messages prefixed with `homeassistant/` for each device and their values (called entities) based on the Home Assistant (HA) Discovery protocol.
+
+1. In EMS-ESP, turn on **Enable MQTT Discovery** in **Settings > MQTT** and choose the Discovery Type `Home Assistant`.
+2. In openHAB, install the [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) and add your MQTT broker.
+3. From openHAB 5.1, also install the [Home Assistant Binding](https://www.openhab.org/addons/bindings/homeassistant/). In older versions it is part of the MQTT Binding.
 
 Objects in HA are mapped to `Things`, Component+Node to `ChannelGroup` and Component Features to `Channels`. More information can be found in the binding specification.
 
@@ -49,13 +53,7 @@ After adding the `Things` you can see all `Channels` that are available for the 
   <figcaption>Channels of a thermostat Thing</figcaption>
 </figure>
 
-### Limitations
-
-There are currently some limitations by using the binding. One of them is also affecting the integration of EMS-ESP into openHAB.
-
-- The HomeAssistant Climate Components is not yet supported (you won´t find those `Channels` in the list)
-
-It is possible that those entities will be supported in future depending on the further development of the binding.
+The binding also supports the climate entities of your thermostat, with channels for the mode, the current temperature and the set temperature.
 
 ## MQTT Binding
 
@@ -68,7 +66,7 @@ openHAB offers different kind of configuration models to add new devices
   - yaml based (Code Editor)
   - UI Guided Menus
 
-### Installation
+### Installation \{#installation-1\}
 
 You need to install the [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) as client for a MQTT broker and the [JSONPath Transformation Service](https://www.openhab.org/addons/transformations/jsonpath/) for selecting the specific channels in the provided JSON-structure of EMS-ESP.
 
@@ -82,12 +80,16 @@ It is possible to create for each device a separate `Generic MQTT Thing` or all 
 Bridge mqtt:broker:broker "MQTT Bridge" [ host="127.0.0.1", secure=false ]{
     Thing topic ems-esp "Buderus Heating Pump" "gBoilerRoom" [availabilityTopic="ems-esp/status", payloadAvailable="online", payloadNotAvailable="offline"]{
     Channels:
-       Type switch : EMS_s_pvcooling "Cooling only with PV" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/pvcooling", ON="ON", OFF="OFF", transformationPattern="JSONPATH:$.pvcooling"]
-       Type number : EMS_n_pvraiseheat "Raise Hot Water with PV by" [stateTopic="ems-esp/thermostat_data", commandTopic="ems-esp/thermostat/pvraiseheat", transformationPattern="JSONPATH:$.pvraiseheat"]
-       Type string : EMS_maxheatheat "Auxilliary Heater Limit Heating" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/maxheatheat", transformationPattern="JSONPATH:$.maxheatheat"]
+       Type switch : EMS_s_pvcooling "Cooling only with PV" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/pvcooling", on="on", off="off", transformationPattern="JSONPATH:$.pvcooling"]
+       Type number : EMS_n_pvraiseheat "Raise Heating with PV by" [stateTopic="ems-esp/thermostat_data", commandTopic="ems-esp/thermostat/pvraiseheat", transformationPattern="JSONPATH:$.pvraiseheat"]
+       Type string : EMS_maxheatheat "Auxiliary Heater Limit Heating" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/maxheatheat", transformationPattern="JSONPATH:$.maxheatheat"]
     }
 }
 ```
+
+:::note
+These examples use the default formats of EMS-ESP: `on` and `off` for on/off values, and text such as `2 kW` for lists. If you changed **Boolean Format API/MQTT** or **Enum Format API/MQTT** in **Settings > Application**, use those values instead. The options in a list can differ per device. Look them up in [All Entities](All-Entities).
+:::
 
 #### Items
 
@@ -102,18 +104,18 @@ Switch           EMS_s_pvcooling
                  {channel="mqtt:topic:broker:ems-esp:EMS_s_pvcooling", autoupdate="false"}
 
 Number           EMS_n_pvraiseheat
-                 "Raise Hot Water with PV by [%.1f K]"
+                 "Raise Heating with PV by [%.1f K]"
                  <temperature>
                  (gBoilerRoomHeatingCircuit)
                  ["Setpoint","Temperature"]
                  {channel="mqtt:topic:broker:ems-esp:EMS_n_pvraiseheat", autoupdate="false", listWidget="oh-stepper-item"[min=0, max=5, step=1]}
 
 String           EMS_maxheatheat
-                 "Auxilliary Heater Limit Heating"
+                 "Auxiliary Heater Limit Heating"
                  <heating>
                  (gBoilerRoomHeating)
                  ["Control", "Current"]
-                 {channel="mqtt:topic:broker:ems-esp:EMS_maxheatheat", autoupdate="false", stateDescription=""[options="0=0 KW,1=2 kW,2=3 kW,3=4 kW,4=6 kW,5=9 kW"]}
+                 {channel="mqtt:topic:broker:ems-esp:EMS_maxheatheat", autoupdate="false", stateDescription=""[options="0 kW=0 kW,2 kW=2 kW,3 kW=3 kW,4 kW=4 kW,6 kW=6 kW,9 kW=9 kW"]}
 ```
 
 #### Sitemap (optional)
@@ -133,7 +135,7 @@ Frame label="Heating" {
 
 ### UI based approach
 
-It is also possible to use the UI of openHab and the integrated Code-Editor to implement the integration of EMS-ESP. Therefore several steps have to be done in sequence.
+It is also possible to use the UI of openHAB and the integrated Code-Editor to implement the integration of EMS-ESP. Therefore several steps have to be done in sequence.
 
 1. Create a MQTT Broker by (Things -> (+) Icon -> MQTT Binding -> MQTT Broker)
 2. Edit the created MQTT Broker and paste the code below. Change attributes where needed or change them in the UI. (Things -> -Your Created MQTT Broker- -> Code-Tab)
@@ -183,11 +185,11 @@ channels:
       commandTopic: ems-esp/boiler/pvcooling
       stateTopic: ems-esp/boiler_data
       transformationPattern: JSONPATH:$.pvcooling
-      off: off
-      on: on
+      off: "off"
+      on: "on"
   - id: EMS_n_pvraiseheat
     channelTypeUID: mqtt:number
-    label: Raise Hot Water with PV by
+    label: Raise Heating with PV by
     description: null
     configuration:
       retained: false
@@ -199,7 +201,7 @@ channels:
       transformationPattern: JSONPATH:$.pvraiseheat
   - id: EMS_maxheatheat
     channelTypeUID: mqtt:string
-    label: Auxilliary Heater Limit Heating
+    label: Auxiliary Heater Limit Heating
     description: null
     configuration:
       commandTopic: ems-esp/boiler/maxheatheat
@@ -216,5 +218,5 @@ Select in the Things overview your created `Thing` and select `Channels`. In lis
 
 ## Errors
 
-- It can happen that mqtt sends always the current state as value instead of the new one. A possible solution could be restarting openHab service and check if you have an item dimension. If there is one remove the dimension.
+- It can happen that mqtt sends always the current state as value instead of the new one. A possible solution could be restarting openHAB service and check if you have an item dimension. If there is one remove the dimension.
 - There is currently no way to show the status of the `Thing` without using a rule

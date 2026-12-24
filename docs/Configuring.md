@@ -6,160 +6,256 @@ description: Complete guide to configuring EMS-ESP including first-time setup, W
 
 # Configuring
 
+This page follows the Settings pages in the WebUI from top to bottom. Most settings explain themselves, so only the important ones are described. Items marked "from 3.10.0" are not in 3.9.x.
+
+![Settings. Connectivity, system and maintenance.](/media/screenshot/web_settings.png)
+
 ## First time setup
 
-The default 'factory' configuration will start an WiFi Access Point called `ems-esp`. Connect to this using the WPA password `ems-esp-neo`. When prompted with a login screen (captive portal) sign-in with the username `admin` and password `admin`. These can be modified later. If you have an Ethernet board then you can connect directly to it's IP address or via `http://ems-esp` or `http://ems-esp.local`.
+1. **Connect.** A new EMS-ESP starts its own WiFi access point called `ems-esp`. Connect to it with the password `ems-esp-neo` and a login screen opens. With an Ethernet board you can also open its IP address, `http://ems-esp` or `http://ems-esp.local`.
+2. **Sign in** with the username `admin` and password `admin`.
+3. **Set your own passwords.** From 3.10.0 you have to replace the factory admin password before you can continue. If no WiFi network is set yet, you also choose a new access point password. You can add a view-only guest user here too.
+4. **Connect to your network** in **Settings > Network**. You can also do this in the Console over Serial/USB, with `set wifi ssid` and `set wifi password`.
+5. **Turn on NTP** in **Settings > NTP**, so EMS-ESP knows the time. It is off by default, and features such as [Energy History](Energy-History) need it.
 
-Now you're ready to further configure the settings. If not connected to your WiFi network, do this first from the Settings->Network page. You can also do this via the Console when connected to a Serial/USB port and using the commands `set wifi ssid` and `set wifi password`.
-
-If you're seeing warnings that it failed to connect to the EMS bus, or there are Tx or Rx errors then follow the [troubleshooting](Troubleshooting) guide.
+If you see warnings that EMS-ESP can't connect to the EMS bus, or there are Tx or Rx errors, follow the [troubleshooting](Troubleshooting) guide.
 
 :::note
 If you see 'Rx incomplete telegrams' reported in the log, don't panic. Some telegrams can be missed and this is usually caused by noise interference on the line.
 :::
 
-This next section describes some of key settings that can be adjusted via the WebUI, found under the Settings section. Most are self-explanatory so only the important ones are described here.
+From 3.10.0 some changes ask for your password again, for example turning on Telnet or CORS, or changing users. See [why](Upgrading.md#why-am-i-asked-for-my-password-again).
 
-## Application Settings
+## Network
 
-### Services
+EMS-ESP connects over WiFi, or Ethernet if your board has it. WiFi must be 2.4GHz, it can't connect to a 5GHz network. When an Ethernet cable is connected, WiFi isn't used.
 
-- **Enable Telnet Console**. This is on by default and allows users to connect to the in-secure Telnet server on port 23.
-- **Enable Modbus**. This is off by default and allows users to connect to the Modbus TCP server (default port 502). Due to memory constraints this feature is only available on boards with additional PSRAM.
-- **Enable Syslog**:
-  - **IP** is the IP address of a syslog server for capturing remote logs. Leave blank is not using SysLog. Note EMS-ESP uses the standard [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) protocol so make sure your syslog server is setup to process these messages and not for example RFC3164 (BSD Syslog).
-  - **Port** if using an alternate port number. The default is 514. And it uses UDP (not TCP).
-  - **Log Level** sets the maximum log level for reported messages. The highest level is DEBUG which will send a lot of log data so use with caution.
-  - **Mark Interval** will send out a special `mark` message to the SysLog. This is useful for timing events.
+**WiFi**
 
-### Sensors
+- **SSID** and **Password** of your network. Use **Scan** to pick one.
+- **BSSID** ties EMS-ESP to one access point. Leave it blank to use only the SSID.
+- **Tx Power**. Keep this on `Auto` unless you have connection problems.
+- **Disable Wi-Fi Sleep Mode** is on by default. It is more reliable but uses a little more power.
+- **Use Lower Wi-Fi Bandwidth** can help when the signal is weak.
 
-- **Enable Analog Sensors**. This enables any GPIO to collect signals, whether it's a digital I/O, a pulse counter or ADC measuring mv. There are many more options available too. Note the `Factor` is a divider.
-- **Enable 1-Wire Parasite-Power**. Select this option when using (Dallas) temperature sensors with parasitic power.
+**Ethernet**
 
-### Formatting Options
+- **Force 10 Mbit half duplex** is only for problem switches or long cables.
 
-- **Language**. This sets the language to be used for the EMS Device Entity names, as shown in the WebUI Devices and Dashboard, and also for MQTT Discovery. The default is English. When using Home Assistant, and switching the language you may need to remove the previous EMS-ESP MQTT entries (from HA's Settings->Devices & Services->MQTT) and restart EMS-ESP just to be sure.
-- **Boolean Format Dashboard**. This is how boolean values are displayed in the WebUI and MQTT payloads.
-- **Boolean Format API/MQTT**. This is how boolean values are written in the MQTT payloads and API JSON output.
-- **Enum Format API/MQTT**. This is how list values are presented in the MQTT payloads and API JSON, either by it's value or the index position within the list. Not if using Home Assitant you will not see the values but integer numbers for some entities, e.g. instead of `off, hot, cold` it will display `0, 1, 2`.
+**Hostname and Access**
+
+- **Hostname**. The default is `ems-esp`. Give each EMS-ESP its own name if you have more than one.
+- **Enable mDNS Service** makes EMS-ESP reachable as `<hostname>.local`.
+- **Enable CORS** and **CORS Origin**. See [below](#cors-cross-origin-resource-sharing).
+- **Allowed Host Names** (from 3.10.0). The IP address, the hostname and `<hostname>.local` always work. If you open the WebUI by another name, such as `ems-esp.fritz.box` or through a reverse proxy, add that name here. Open the WebUI by its IP address to do this.
+
+**IP Address**
+
+- **Use Fixed IP Address**. When off, your router assigns the address (DHCP).
+
+### CORS (Cross-Origin Resource Sharing)
+
+You only need CORS when a web page on another address calls the EMS-ESP API from a browser, for example a dashboard you made yourself. Home Assistant's integration, Node-RED and scripts don't need it.
+
+Set **CORS Origin** to the exact address of that page, for example `http://homeassistant.local:8123`. Using `*` works, but then any website open in a browser on your network can call the API. See [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) for more details.
+
+## Access Point
+
+The access point is EMS-ESP's own WiFi network, used for the first setup and as a fallback.
+
+- **Enable Access Point**. `When network connection not found` is the default. With `Never` there is no fallback, so make sure your network settings work first.
+- **SSID** and **Password**. Replace the factory password with your own.
+- **Preferred Channel**, **Max Clients** and **Hide SSID**.
+- **Addresses**. The default address is `192.168.4.1`.
+
+## MQTT
+
+**Broker**
+
+- **Broker Address** and **Port**. The usual port is 1883, or 8883 for TLS.
+- **Username** and **Password** are optional but recommended. The Mosquitto broker needs them by default, so pay attention to this when using the Home Assistant add-on.
+- **Client ID** identifies EMS-ESP to the broker and is optional. Use a different one for each EMS-ESP.
+- **Base** is the first part of every topic, `ems-esp` by default. It must be unique when more than one EMS-ESP uses the same broker.
+- **Keep Alive**. The default is 60 seconds.
+- **Enable TLS** encrypts the connection. **Check the Broker with** a CA certificate or the SHA-1 fingerprint of the broker's certificate, so EMS-ESP only connects to your broker. See [Securing your gateway](Securing.md#mqtt).
+
+**Behavior**
+
+- **Commands Received Over MQTT** (from 3.10.0) sets what a message sent to EMS-ESP may do. Commands sent with the retain flag are always ignored.
+  - `Off, Only Read Values`.
+  - `Change values and run commands` is the default and enough for Home Assistant.
+  - `Everything, Also System Commands` is needed if you publish to `system/...` topics, such as `system/restart`.
+- **QoS**. Quality of Service, 0, 1 or 2. The default 0 suits most systems. 1 guarantees that a message arrives, with slightly more network traffic.
+- **Set Clean Session**. Keep this off (the default) when using a home automation system.
+- **Always Set Retain Flag** keeps all messages on the broker. Off by default.
+- **Publish command output to a `response` topic** publishes the result of commands to a topic called `response`, such as those sent over MQTT. Off by default.
+
+**Topics and Payloads**
+
+- **Topic/payload Format**. `Nested in a single topic` is the default and groups the data of a device in one topic, with JSON objects such as `dhw` in `boiler_data` and `hc1` in `thermostat_data`. `As Individual Topics` splits these into `boiler_data_dhw`, `thermostat_data_hc1` and so on. The analog and temperature sensors stay in one topic each, but are listed by name.
+- **Publish single value topics on change** publishes each value straight away in its own topic. Not available when MQTT Discovery is on.
+- **Publish to command topics (ioBroker)** publishes the values to the same topics that are used for commands. It appears when the option above is on.
+
+**Discovery**
+
+- **Enable MQTT Discovery** creates the entities in Home Assistant automatically, and partially in Domoticz.
+- **Discovery Type**. Choose `Home Assistant` or one of the two for Domoticz. With `Domoticz (latest)` you can change numbers, on/off values and lists. `Domoticz` is for older versions of Domoticz: numbers are read-only there. See [Domoticz](Domoticz).
+- **Prefix for the discovery topics**. The default is `homeassistant`.
+- **Entity ID Format**. Changing this renames every entity in Home Assistant.
+  - `Single instance, long name (v3.4)` is the old format.
+  - `Single Instance, Short Name` is the default and recommended. It uses the short entity name, which you can see in **Modules > Customizations**.
+  - `Multiple Instances, Short Name` is needed when you have more than one EMS-ESP. It puts the base name in front of each entity ID, which makes them unique.
+- **Input Number Format** (Home Assistant only) shows numbers as an input box or a slider. Sliders are only used for numbers with a range less than 100.
+
+**Publish Intervals**
+
+How many seconds between publishes, for each type of device. The default is 10 seconds, and 60 for `Default` (everything without its own setting) and `Heartbeat`. Set it to 0 to publish on every change.
+
+## Application
+
+Use the **Search Settings** box at the top to find a setting quickly.
+
+### General
+
+- **System Name** is a name you choose for this EMS-ESP.
+- **Language (for Device Entities)** sets the language of the entity names in the WebUI and in MQTT Discovery. The default is English. When you change it while using Home Assistant, you may need to remove the old EMS-ESP entries (**Settings > Devices & Services > MQTT**) and restart EMS-ESP.
+- **Automatically check for firmware updates** looks for a newer version from time to time. Off by default. It doesn't install anything.
 - **Convert temperature values to Fahrenheit**. For our US friends.
-- **Log EMS telegrams in hexadecimal** will write the telegrams in raw format as hexadecimal values everywhere.
 
-### Hardware Settings
+### EMS Bus
 
-- **Board Profile**. Board Profiles are pre-configured GPIO settings for a set of common ESP32 development boards and EMS Gateway circuits. The following profiles are available:
+- **EMS Tx Mode** is how EMS-ESP sends telegrams on the EMS bus. Choose the mode that works best for your system and watch for Tx errors on the Status page or with `show ems` in the Console. A change works immediately.
+  - `Off` sends nothing at all.
+  - `EMS` is for EMS1.0 systems but also compatible with most other bus protocols.
+  - `EMS+` is designed to work better for EMS2.0/EMS+ systems.
+  - `HT3` for Heatronics3 used primarily by Junkers.
+  - `Hardware` uses the ESP's own hardware to send the telegram. It is the fastest and most efficient method but works only on some systems.
+  - `Auto` is the default. It checks the received telegrams to choose between `EMS`, `EMS+` and `HT3`.
+- **EMS Bus ID**. The device EMS-ESP pretends to be on the bus. Keep the default `Gateway 2 (0x49)` unless you use more than one EMS gateway or it conflicts with another device. Up to version 3.8.1 the default was `Service Key (0x0B)`, which service engineers also use. If you still use it, change it or switch off EMS-ESP before maintenance, otherwise they can't connect to your heating system.
+- **Enable read-only mode** blocks all writes to your heating system. EMS-ESP still sends read requests, because it needs them to detect your devices. To send nothing at all, set the Tx Mode to `Off`.
+- **Protect the EMS devices from repeated and frequent writes** (from 3.10.0) is on by default. It skips repeated writes and warns when there are more than 10 writes a minute to one entity. See [Limit how often values are written](Securing.md#limit-how-often-values-are-written).
+- **Start boiler with forced heating off**. See [Force Heating Off](Special-Functions.md#force-heating-off).
+- **Disable remote on missing room temperature** is a safety feature for [remote thermostats](Special-Functions.md#remote-thermostats) that EMS-ESP simulates. It stops the simulation when no new room temperature arrives within the **Remote Timeout**. From 3.10.0 this is in minutes, not hours, so set it again after upgrading.
+- **Enable Shower Timer** measures how long the hot water runs and sends the duration in an MQTT message. **Wait Time** is how long the water must run before it counts as a shower, 180 seconds by default.
+- **Enable Shower Alert** warns you with cold water when a shower takes too long. It needs the Shower Timer. **Trigger Time** is when it starts (7 minutes by default) and **Cold Shot Duration** is how long the water is cold (10 seconds by default). The boiler goes into test mode to do this, which may not work on all boilers, so use with caution!
 
-| `profile name` | `based on board`       | `led` | `dallas` | `rx` | `tx` | `button` | `phy_type` | `eth_power` | `eth_phy_addr` | `eth_clock_mode`             |
-| -------------- | ---------------------- | ----- | -------- | ---- | ---- | -------- | ---------- | ----------- | -------------- | ---------------------------- |
-| S32            | BBQKees Gateway S32    | 2     | 18       | 23   | 5    | 0        |            |             |                |                              |
-| E32            | BBQKees Gateway E32    | 2     | 4        | 5    | 17   | 33       | LAN8720    | 16          | 1              | input to GPIO0               |
-| E32V2          | BBQKees Gateway E32 V2 | 2     | 14       | 4    | 5    | 34       | LAN8720    | 15          | 0              | output from GPIO0            |
-| S32S3          | BBQKees Gateway S3     | 2     | 18       | 5    | 17   | 0        |            |             |                |                              |
-| MH-ET          | MH-ET Live D1 Mini     | 2     | 18       | 23   | 5    | 0        |            |             |                |                              |
-| NODEMCU        | NodeMCU 32S            | 2     | 18       | 23   | 5    | 0        |            |             |                |                              |
-| LOLIN          | Lolin D32              | 2     | 18       | 17   | 16   | 0        |            |             |                |                              |
-| OLIMEX         | Olimex ESP32-EVB       | 0     | 0        | 36   | 4    | 34       | LAN8720    | -1          | 0              | input to GPIO0               |
-| OLIMEXPOE      | Olimex ESP32-POE       | 0     | 0        | 36   | 4    | 34       | LAN8720    | 12          | 0              | output from GPIO17, inverted |
-| C3MINI         | Lolin C3 Mini          | 7     | 1        | 4    | 5    | 9        |            |             |                |                              |
-| S2MINI         | Lolin S2 Mini          | 15    | 7        | 11   | 12   | 0        |            |             |                |                              |
-| S3MINI         | Liligo S3              | 17    | 18       | 8    | 5    | 0        |            |             |                |                              |
+### Board
 
-For configuring a custom board, enable `Developer mode` first. Choosing `Custom` will show the following additional settings to manually configure the GPIOs to match your own board. You can also select `Custom` at any time to display the current board profile settings, without saving.
+**Board Profile**. A profile sets the GPIO pins for a common ESP32 board or EMS gateway. Changing it restarts EMS-ESP. These profiles are available:
 
-_Custom board Settings:_
+| `profile name` | `based on board`            | `led` | `led type` | `dallas` | `rx` | `tx` | `button` | `phy_type` | `eth_power` | `eth_phy_addr` | `eth_clock_mode`             |
+| -------------- | --------------------------- | ----- | ---------- | -------- | ---- | ---- | -------- | ---------- | ----------- | -------------- | ---------------------------- |
+| S32            | BBQKees Gateway S32         | 2     | LED        | 18       | 23   | 5    | 0        |            |             |                |                              |
+| E32            | BBQKees Gateway E32         | 2     | LED        | 4        | 5    | 17   | 33       | LAN8720    | 16          | 1              | input to GPIO0               |
+| E32V2          | BBQKees Gateway E32 V2      | 2     | LED        | 14       | 4    | 5    | 34       | LAN8720    | 15          | 0              | output from GPIO0            |
+| E32V2_2        | BBQKees Gateway E32 V2.2    | 32    | RGB-LED    | 14       | 4    | 5    | 34       | LAN8720    | 15          | 0              | output from GPIO0            |
+| S32S3          | BBQKees Gateway S3          | 2     | LED        | 18       | 5    | 17   | 0        |            |             |                |                              |
+| MH-ET          | MH-ET Live D1 Mini          | 2     | LED        | 18       | 23   | 5    | 0        |            |             |                |                              |
+| NODEMCU        | NodeMCU 32S                 | 2     | LED        | 18       | 23   | 5    | 0        |            |             |                |                              |
+| LOLIN          | Lolin D32                   | 2     | LED        | 18       | 17   | 16   | 0        |            |             |                |                              |
+| OLIMEX         | Olimex ESP32-EVB            | 0     | LED        | 0        | 36   | 4    | 34       | LAN8720    | -1          | 0              | input to GPIO0               |
+| OLIMEXPOE      | Olimex ESP32-POE            | 0     | LED        | 0        | 36   | 4    | 34       | LAN8720    | 12          | 0              | output from GPIO17, inverted |
+| OLIMEXPOEW     | Olimex ESP32-POE-ISO WROVER | 0     | LED        | 0        | 36   | 4    | 34       | LAN8720    | 12          | 0              | output from GPIO0            |
+| C3MINI         | Lolin C3 Mini               | 7     | RGB-LED    | 1        | 4    | 5    | 9        |            |             |                |                              |
+| S2MINI         | Lolin S2 Mini               | 15    | LED        | 7        | 11   | 12   | 0        |            |             |                |                              |
+| S3MINI         | Liligo S3                   | 17    | LED        | 18       | 8    | 5    | 0        |            |             |                |                              |
 
-- **Rx GPIO**. This is the GPIO pin the Rx signal is assigned to. By default this is GPIO 23 but it can be almost any free pin. Connect this GPIO pin to the RX port on the EMS interface board.
-- **Tx GPIO**. This is the GPIO pin the Tx signal is assigned to. By default this is GPIO 5 but it can be almost any free pin. Connect this GPIO pin to the TX port on the EMS interface board.
-- **Button GPIO**. This is the GPIO pin the button is assigned to. It's a pull-up. The button is used for different functions. A single click does nothing. A double click clears the WiFi settings so EMS-ESP falls back to its Access Point. Holding it for 3 seconds and releasing restarts EMS-ESP. Holding it for 9.5 seconds does a factory reset: the LED flashes yellow for 5 seconds, then all settings are erased and EMS-ESP restarts. Restart and factory reset do nothing if factory reset is disabled in the settings.
-- **Temperature GPIO**. This is the pin where any external temperature sensors are attached. The Dallas chips DS1822, DS18S20, DS18B20, DS1825 are supported including their parasite varieties and can also be daisy-chained onto a single line, up to 100 sensors.
-- **LED GPIO**. This is the pin for the LED, defaulted to the onboard LED on the ESP dev board.
-- **Eth PHY Type**. This is type of Ethernet chip used.
+A `0` for `led` or `dallas` means the board has none. The first version of the C3 Mini has a normal LED.
+
+To set the pins yourself, turn on **Developer Mode** under [Advanced](#advanced) and choose `Custom`. These settings then appear:
+
+- **Rx GPIO** and **Tx GPIO**. Connect these to the RX and TX pins of the EMS interface board. They can be almost any free pin.
+- **Button GPIO**. The button is a pull-up and does the following:
+  - A double click clears the WiFi settings, so EMS-ESP falls back to its access point.
+  - Holding it for 3 seconds and releasing restarts EMS-ESP.
+  - Holding it for 9.5 seconds does a factory reset. The LED flashes yellow for 5 seconds, then all settings are erased and EMS-ESP restarts.
+  - Restart and factory reset do nothing when **Disable Factory Reset** is on.
+- **Temperature GPIO**. The pin for external temperature sensors. The Dallas chips DS1822, DS18S20, DS18B20 and DS1825 are supported, including their parasite versions. You can connect up to 20 sensors to one line. 0 turns it off.
+- **LED GPIO** and **LED Type** (a normal LED or an RGB-LED). 0 turns it off.
+- **Eth PHY Type** is the Ethernet chip: `LAN8720`, `TLK110` or `RTL8201`. When you choose one, you can also set its power pin (-1 turns it off), I²C address and clock.
 
 :::note
 On ESP32 development boards there are often also pins marked RX and TX. However, these are usually connected to the USB chip and cannot be used for the EMS interface circuit.
 :::
 
-- **EMS Tx Mode**. Tx Mode is the mode in which EMS-ESP sends telegrams on the EMS bus. Choose the mode that works best for your system and watch for Tx errors in the Web Dashboard and `show ems` in the Console. Changing the value has immediate effect.
-  - `EMS` is the default for EMS1.0 systems but also compatible with most other bus protocols.
-  - `EMS+` is designed to work better for EMS2.0/EMS+ systems.
-  - `HT3` for Heatronics3 used primarily by Junkers.
-  - `Hardware` uses the internal ESP's hardware to send out the telegram. Telegrams are sent immediately. It is the fastest and most efficient method but works only on some systems.
-  - `Auto` checks the received bus telegrams to find the best timing of `EMS`, `EMS+`, or `HT3`.
-- **EMS Bus ID**. The EMS-ESP can simulate multiple devices. Keep to the default `Gateway 2 (0x49)` unless using more than one EMS gateways/interface board or have conflicts with other EMS devices. It's important to note the Service Key (0x0B) that is used as the default up until EMS-ESP version 3.8.1 will also be used by certified service/maintenance engineers when servicing your heating systems and could cause conflicts. Make sure you power-down EMS-ESP before any maintenance or change the EMS bus ID before they arrive or they will not be able to connect and service your heating system.
-- **Enable Read only mode**. This disables any outgoing Tx write commands to the EMS bus, essentially putting EMS-ESP into listening mode. However Tx is needed to detect EMS devices (as it sends out a Version command). If you want to explicitly put EMS-ESP into a read-only/sniffer mode use `set tx_mode 0` from the console.
-- **Hide LED**. Turns off the LED when in normal operating mode. The LED is still shown when booting or when there are connection issues.
-- **Underclock CPU speed**. Under-clocks the ESP to 160Mhz, saving on power, heat and prolonging the lifespan of the chip at the cost of performance and response time. A reboot of EMS-ESP is required.
+### Sensors
 
-### Special Functions
+- **Enable Analog Sensors** lets you use free GPIOs as digital input or output, pulse counter, voltage (ADC) and more. See [Analog and Temperature Sensors](Sensors).
+- **Enable 1-Wire Parasite Power**. Turn this on when your Dallas temperature sensors use parasitic power.
 
-- **Developer Mode** will enable advanced features in the WebUI, like the Read command from the System Log and configuring a custom board.
-- **Start boiler with forced heating off**.
-- **Disable remote on missing room temperature**. This is a safety feature to prevent the boiler from starting when the simulated room temperature sensor is missing or not working.
-- **Enable Shower Timer**. Enable to time how long the hot water runs for and it will send out an MQTT message with the duration. The timer starts after a minimal of 2 minutes running time.
-- **Enable Shower Alert**. This is somewhat experimental and may not work on all boilers. After 7 minutes (configurable) running the hot water it will send out a warning by sending cold water for 10 seconds (also configurable). The boiler goes into test mode to perform this operation so use with caution!
+### Formatting Options
 
-## Network Setup
+- **Boolean Format Web** is how on/off values look in the WebUI.
+- **Boolean Format API/MQTT** is how they are written in MQTT payloads and the API.
+- **Enum Format API/MQTT** is how values from a list are written, as text (`Value`) or as their position in the list (`Index`). With `Index`, Home Assistant shows `0, 1, 2` instead of, for example, `off, hot, cold`.
 
-The Network page allows you to connect EMS-ESP to your home network. You can choose between WiFi and Ethernet if the hardware board support this. Note WiFi must be 2.4GHz/WPA2. It will not connect to a 5GHz WifFi access point.
+### Services
 
-### CORS (Cross-Origin Resource Sharing)
+- **Enable Telnet Console** opens the [Console](Console) on port 23. Telnet isn't encrypted, so leave it off if you don't use it. It is off by default on new installs from 3.10.0. Existing installs keep their setting.
+- **Enable Modbus** starts the Modbus TCP server. It needs a board with PSRAM and is off by default. See [Modbus Settings](Modbus-Settings).
+- **Enable Syslog** sends the log to another computer:
+  - **Host** is the address of the syslog server.
+  - **Port**. The default is 514, using UDP (not TCP).
+  - **Log Level** is the most detailed level that is sent. The default is `ERR`. `ALL` sends a lot of data, so use it with caution.
+  - **Mark Interval** sends a `mark` message every so many seconds, which shows that the connection still works. 0 turns it off.
 
-CORS, when enabled adds new HTTP headers to each Web request to allow the Web API to make `fetch` and `XMLHttpRequest` requests across different domains. It disables the pre-flight check which follows the same-origin policy by default. See [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) for more details. There is also a "CORS unblock" browser addon that works the same way.
+  EMS-ESP uses the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) protocol, so your server must support that and not only RFC3164 (BSD Syslog).
+- **Enable Email Notifications** lets EMS-ESP send emails, for example for [Alerts](Alerts). It needs a board with PSRAM. Fill in the details of your mail server and use **Send Test Email** to check them.
 
-Enable this function when running in VPNs or you have other servers (like Grafana) running on other domains that are making calls to EMS-ESP's API.
+### Advanced \{#advanced\}
 
-## MQTT Setup
+- **Log EMS telegrams in hexadecimal** writes the telegrams in the log as raw hexadecimal values.
+- **Hide LED** turns off the LED when everything is working. It still shows when starting up or when there is a problem.
+- **Underclock CPU Speed** lowers the processor speed to 160MHz (80MHz on the ESP32-C3). This saves power and heat but makes EMS-ESP slower. It needs a restart.
+- **Developer Mode** lets you choose a `Custom` board profile, and lets admins run console commands on the System Log page.
+- **Disable Factory Reset** blocks a factory reset, whether from the button, the WebUI or a command. The button also no longer restarts EMS-ESP.
 
-- **Broker Address**. Use the IP address, not a FQDN.
-- **Port**. The default is 1883 and 8883 for SSL.
-- **Enable TLS** encrypts the connection to the broker. **Check the broker with** a CA certificate or the SHA-1 fingerprint of the broker's certificate, so EMS-ESP only connects to your broker. See [Securing your gateway](Securing.md#mqtt).
-- **Base**. All topics are prefixed with the `Base` so this is important. Make sure this is unique when using more than one EMS-ESP with the same broker.
-- **Client ID**. This is used internally to identify EMS-ESP with the broker and is optional. Note MQTT topics will be postfixed with the hostname (default `ems-esp`) and not the client ID. Use when having multiple devices.
-- **Username** and **Password** are optional but recommended for security. By default Mosquitto MQTT broker requires a username/password so pay attention if using the Home Assistant Add-On here.
-- **Set Clean Session**. Creates a non-persistent session when enabled. Default and recommended setting is disabled to keep it disabled when using home automation systems.
-- **QoS**. Quality of Service, 0, 1 or 2. 0 is the default and suitable for more scenarios. A value of 1 will give a guarantee that the message has been sent, but will create slightly more network traffic and overhead.
-- **Always set Retain Flag**. Enable if you want to persist all the messages on the MQTT broker. Default is disabled.
-- **Formatting**. The `Nested` option will group all the device data into a single MQTT topic by using embedded JSON objects such as `dhw` in `boiler_data`, `hc1` in `thermostat_data` etc. `As individual topics` will split this into separate MQTT topics without grouping, so MQTT topics will become `boiler_data` and `boiler_data_dhw`, `thermostat_data` and `thermostat_data_hc1` and so on. The same applies to the Analog and Temperature sensors. The default is nested.
-- **Publish command output to a 'response' topic'**. This takes the output from an API command and publishes the result in a topic called `response`.
-- **Publish single value topics on change**. This option will immediately publish the topic and payload for each operation and only available when MQTT Discovery is disabled.
-- **Enable MQTT Discovery** enables the integration using MQTT Discovery, fully supported with Home Assistant and partially with Domoticz.
-  - **Discovery type**. Choose between "Home Assistant" and two protocols for "Domoticz". `Domoticz (latest)` will use Numbers, Switches, Select and other modern types, while `Domoticz` will just use Sensors for everything and also remove any templating conditions.
-  - **Entity ID format**: There are 3 options. The first `single instance, long names` uses the older `< v3.5` format. The default and recommended setting for all new installs is the 2nd option called `Single instance, short name` which uses the EMS-ESP device entity name, which is fixed and can be seen in the `Settings->Customization` page. The last option must be used when running more than one version of the EMS-ESP firmware as it makes each unique by prefixing all MQTT topics with the base name.
-  - **Input Number Format**: (HA only) Select box or slider mode. Sliders will only be used for number entities with a range less than 100.
-- **Publish Intervals**. This section is per device and sets how frequently an MQTT message is sent. When set to 0 EMS-ESP will send data automatically when there is a noticeable change, which could be within a few seconds.
+## NTP
 
-## NTP Setup
+- **Time Zone**. The default is "Europe/Amsterdam". Choose any of the [IANA Time Zone Database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) time zones.
+- **Enable NTP** gets the time from the internet. It is off by default. Without it, use **Set Time** to set the clock by hand.
+- **NTP Server**. The default is `time.google.com`. You can use a local server or another one, such as `pool.ntp.org`.
+- **Set the Thermostat Clock** sets the date and time on your EMS thermostat, in the time zone of EMS-ESP or one of its own. It is off by default on new installs from 3.10.0.
 
-- The default **NTP Server** is `time.google.com`. This can be changed to a local NTP server or a specific one, such as `pool.ntp.org`.
-- The default **Time Zone** is "Europe/Amsterdam". This can be changed to any of the [IANA Time Zone Database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) time zones.
+## Security
 
-## Managing Users and Roles
+**Settings > Security > Users** lists who can use the WebUI and the Telnet console. Admins can change everything. Guests can view values and run the commands that guests may run. A new install only has the `admin` user.
 
-The Users page allows you to create additional users for the WebUI and the Telnet console. A new install only has the `admin` user with password `admin`, and from 3.10.0 that factory password must be changed before the WebUI can be used. Admin users can change settings, guest users can only view values.
+**Settings > Security > API Keys** (from 3.10.0) is for integrations such as Prometheus, Node-RED or scripts that call the `/api`. A "Read" key can read values, a "Read and Write" key can also change values and settings. The key is shown only once, so copy it straight away. See [Securing your gateway](Securing.md#passwords-and-accounts).
 
-Integrations such as Home Assistant, Node-RED or scripts that call the `/api` use an API key instead of a user. Create one in **Settings > Security > API Keys**: a "Read" key can read values, a "Read and Write" key can also change values and settings. See [Securing your gateway](Securing.md#passwords-and-accounts).
+## Modules
 
-![Web](/media/screenshot/web_users.png)
+**Settings > Modules** turns external add-on modules on or off. Most installs have none.
+
+## Download/Upload
+
+- **System Backup** saves all EMS-ESP settings to a file. Passwords and keys are left out by default from 3.10.0. Tick "Include passwords and keys" when you want to move to a new device, and keep that file safe. Restoring a backup restarts EMS-ESP.
+- **Heating Settings** (from 3.10.0) saves the current settings of your boiler, thermostat and other EMS devices, so you can put them back later.
+- **Fault Code Packs** (from 3.10.0) add explanations for the fault codes of a manufacturer. They need a board with at least 16MB flash.
+- **Data Export** is for support. You can't upload these files again.
+
+## EMS-ESP Firmware
+
+Shows your version and installs updates. See [Upgrading the firmware](Upgrading).
 
 ## Customizing Entities
 
-The Customization page shows all registered entities and allows to exclude commands and values from publishing via MQTT/API or remove them from WebUI pages. The Devices and Dashboard only show entities with value while the Customization module will show all of them. If an entity has no value then it is supported by EMS-ESP, but not by your boiler/thermostat/etc and will not be published or visible to any integrations like Home Assistant.
+**Modules > Customizations** lists all entities of a device, including those without a value. An entity without a value is supported by EMS-ESP but not by your boiler or thermostat, so it isn't shown on the Dashboard or in Home Assistant. From 3.10.0 only admins can change customizations.
 
-![Web](/media/screenshot/web_customizations.png)
+For each entity you can:
 
-## Profiles, Alerts and Spot Price
+- mark it as a favorite
+- make it read-only
+- exclude it from MQTT and the API
+- hide it from the Devices page
+- remove it from memory, which saves memory when you don't need it
+- change its name, and for numbers also the minimum and maximum. From 3.10.0 EMS-ESP refuses to write a value outside this range.
 
-From **3.10.0** the Modules menu also has:
+You can also rename the device itself.
 
-- [**Profiles**](Profiles) — named multi-write actions (Web UI, API, MQTT, Scheduler)
-- [**Alerts**](Alerts) — threshold notifications (email, MQTT, webhook; not the hardware Alert Module)
-- [**Spot Price**](Spot-Price) — day-ahead electricity prices that apply a Profile from ordered scenarios (off by default)
-
-## Sensors, Scheduler and Custom Entities
-
-These have their own pages:
+## Other pages in the Modules menu
 
 - <span id="adding-analog-and-temperature-sensors">[Analog and Temperature Sensors](Sensors)</span>
 - <span id="scheduling-actions">[Scheduler](Scheduler)</span>
 - <span id="adding-custom-entities">[Custom Entities](Custom-Entities)</span>
+- [Profiles](Profiles), [Alerts](Alerts) and [Spot Price](Spot-Price) (from 3.10.0)

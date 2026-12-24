@@ -27,7 +27,7 @@ Then only allow what is needed:
 - From EMS-ESP to your MQTT broker (1883, or 8883 with TLS), your NTP server, and your syslog server if you use one.
 - From EMS-ESP to the internet over HTTPS (443) only if you want the Web UI's version check and to install updates from the version list. Otherwise block it and upload firmware files instead.
 
-## Passwords and accounts
+## Passwords and accounts \{#passwords-and-accounts\}
 
 - Give the admin user a strong password that you don't use anywhere else. From 3.10.0 the factory passwords must be changed before the Web UI can be used.
 - If no WiFi network is set, EMS-ESP starts its own access point. Give it its own password as well.
@@ -44,7 +44,7 @@ In the Settings pages:
 - **Modbus** and **Syslog**, if you don't use them.
 - **Read-only mode** stops EMS-ESP from sending any changes to your heating system. Use it if you only want to read values.
 
-## Limit how often values are written
+## Limit how often values are written \{#limit-how-often-values-are-written\}
 
 From 3.10.0, EMS-ESP protects your boiler and thermostat from automations that write too often, for example one that sends the flow temperature on every sensor update. In Application Settings, next to read-only mode:
 
@@ -72,7 +72,7 @@ Writes from the Web UI, the API, MQTT, Modbus, the Scheduler and Commands all co
 
 ## Firmware
 
-- Install official builds from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), from the Web UI's version list, or with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). The Version page shows "Official build" for these.
+- Install official builds from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases), from the Web UI's version list, or with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher). The EMS-ESP Firmware page shows "Official build" for these.
 - Only click "Install anyway" for a custom build if you trust where it came from. See [Official and custom builds](Upgrading.md#official-and-custom-builds).
 - Keep EMS-ESP up to date, because security fixes come in new versions.
 
@@ -80,7 +80,7 @@ Writes from the Web UI, the API, MQTT, Modbus, the Scheduler and Commands all co
 
 Anyone who can reach the gateway's USB port can read its flash, flash other firmware or use the serial console. Gateways ship without secure boot or flash encryption, so that you can always install any firmware you want. Keep the gateway somewhere other people can't easily get to it.
 
-Before you sell or give away a gateway, do a factory reset (Factory Reset on the Version page, the `system/format` command, or a long press of the button). From 3.10.0 this erases all settings, including passwords and keys, from the flash.
+Before you sell or give away a gateway, do a factory reset (**Factory Reset** in **Settings > EMS-ESP Firmware**, the `system/format` command, or holding the button for about 10 seconds). From 3.10.0 this erases all settings, including passwords and keys, from the flash.
 
 ## Reporting a security problem
 

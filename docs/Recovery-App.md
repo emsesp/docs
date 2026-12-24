@@ -27,7 +27,7 @@ The Recovery App only reads the EMS-ESP settings, it never changes them, except 
 
 ## Installing and updating it
 
-Open **Settings > Version** in the EMS-ESP Web UI. On boards that support it, there's a **Recovery App** row with the installed version, or "Not installed". Click the install button to download the latest version from GitHub. **[3.10.0]** When a newer version is available, the same button updates it, and the row shows whether the installed Recovery App is an official build. You can also download the `EMS-ESP-Recovery-<version>-<chip>-16MB[+].bin` file from the [release page](https://github.com/emsesp/EMS-ESP32/releases) and upload it like a normal firmware. Installing the Recovery App doesn't restart EMS-ESP, and doesn't touch your settings or the installed EMS-ESP firmware.
+Open **Settings > EMS-ESP Firmware** (**Settings > Version** before 3.10.0) in the EMS-ESP Web UI. On boards that support it, there's a **Recovery App** row with the installed version, or "Not installed". Click the install button to download the latest version from GitHub. **[3.10.0]** When a newer version is available, the same button updates it, and the row shows whether the installed Recovery App is an official build. You can also download the `EMS-ESP-Recovery-<version>-<chip>-16MB[+].bin` file from the [release page](https://github.com/emsesp/EMS-ESP32/releases) and upload it like a normal firmware. Installing the Recovery App doesn't restart EMS-ESP, and doesn't touch your settings or the installed EMS-ESP firmware.
 
 The Recovery App can only be installed from EMS-ESP, not from the Recovery App itself.
 
@@ -35,7 +35,7 @@ The Recovery App can only be installed from EMS-ESP, not from the Recovery App i
 
 The Recovery App starts:
 
-- when you click **Restart into Recovery App** on the **Settings > Version** page
+- when you click **Restart into Recovery App** in **Settings > EMS-ESP Firmware**
 - on 3.9.x only, when you hold the GPIO button for about 10 seconds, unless factory reset is disabled in the EMS-ESP settings. From 3.10.0 this does a factory reset straight away
 - automatically, when EMS-ESP crashes 5 times in a row after restarting
 - automatically, when a newly installed firmware crashes or restarts within its first 2 minutes and there is no previous firmware to go back to, see [Firmware rollback](Upgrading.md#firmware-rollback)
@@ -68,7 +68,7 @@ Recovery App 1.1.0, released with EMS-ESP 3.10.0, adds:
 
 :::warning[Update the Recovery App after upgrading to 3.10.0]
 
-From 3.10.0, EMS-ESP stores passwords hashed. Recovery App 1.0.0 from 3.9.0 can't read them, so your usual admin password doesn't work there anymore. After upgrading EMS-ESP to 3.10.0, update the Recovery App in **Settings > Version**.
+From 3.10.0, EMS-ESP stores passwords hashed. Recovery App 1.0.0 from 3.9.0 can't read them, so your usual admin password doesn't work there anymore. After upgrading EMS-ESP to 3.10.0, update the Recovery App in **Settings > EMS-ESP Firmware**.
 
 If you can't sign in to Recovery App 1.0.0, use the whole stored hash, starting with `$pbkdf2-sha256$`, as the password. The `show users` console command in EMS-ESP shows it, see [Going back to an older version](Upgrading.md#going-back-to-an-older-version). If EMS-ESP doesn't start at all, flash it over USB with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
 

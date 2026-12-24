@@ -44,7 +44,7 @@ A counter that is reset or replaced can cause a spike. As an admin, tap the bar 
 ## Download or delete
 
 - **Download**: use **Download history (CSV)** on the Energy Use card to save all days and months for a spreadsheet or as a backup.
-- **Delete**: admins can delete the history with **Delete energy history** on the **Settings > Version** page. This can't be undone, so download it first.
+- **Delete**: admins can delete the history with **Delete energy history** in **Settings > EMS-ESP Firmware**. This can't be undone, so download it first.
 
 ## API
 
