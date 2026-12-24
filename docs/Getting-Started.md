@@ -22,7 +22,6 @@ Boards already tested are listed in [this discussion](https://github.com/emsesp/
 The ESP32 does not speak EMS on its own. A separate circuit reads and writes the bus. [BBQKees Electronics](https://bbqkees-electronics.nl) sells that gateway, ready to flash.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
-  <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
   <img src="/media/images/EMS-Gateway-E32-V2.png" alt="EMS Gateway E32 V2" width="300" />
 </div>
 
