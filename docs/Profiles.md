@@ -41,7 +41,7 @@ Status for named Profiles is published on MQTT as `profiles_data`, similar to Co
 
 ## Scheduler
 
-A schedule can target a **Profile** instead of a Command. In the schedule JSON set `"target": "profile"` and put the Profile name in the command field. Omit `target`, or use `"command"`, for a normal Command (as before).
+A [schedule](Scheduler) can run a **Profile** instead of a Command. In the schedule, set **Target** to **Profile** and choose the Profile.
 
 Example use: a timer that applies `eco_high_price` every evening, or Spot Price scenarios that pick a Profile when the market is expensive.
 

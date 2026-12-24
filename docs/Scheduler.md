@@ -6,108 +6,198 @@ description: Run commands on a schedule, on a change or on a condition, and call
 
 # Scheduler
 
-Use the scheduler to call commands at specific intervals. A schedule can also run a [Profile](Profiles) instead of a Command (`"target": "profile"`). A few examples:
+The Scheduler runs a Command or a [Profile](Profiles) for you: at a set time, at a regular interval, when a value changes or when a condition becomes true. A few examples:
 
-- set the hot water temperature to a higher value in the morning and evening
-- do a periodic system restart each week (although you shouldn't need to!) using `system/restart` in the Command field
-- send a message to the log and mqtt using the Command `system/message`
-- use in combination with a custom 'ram' entity to fetch data via another API like `{"url":"http://server.tld/path/file", "key":"nameofkey"}` and using this as a condition in the scheduler
-- send data to an external API, via a RESTful HTTP POST command, for example `{"url":"http://192.168.0.100/cm?cmnd=power"} == {"power":"off"}`
-- use to call a Home Assistant script or service when a condition is triggered, e.g. `{ "url":"http://<ha ip>/api/services/script/my_script", "header":{"authorization":"Bearer <ha key>", "Content-Type":"application/json"} }`
+- set the hot water temperature higher in the morning and evening
+- set the flow temperature every minute, based on another value
+- send a message to the log and MQTT when something happens
+- fetch a value from another system, or switch a smart plug or a Home Assistant script
 
-:::warning[Using HTTPS in scheduler commands]
-HTTPS is only supported on the ESP32 and ESP32-S3 variants with PSRAM when using with `url` to an external endpoint. The https will fall back to using http and may report an error.
+You find it under **Modules > Scheduler**. From 3.10.0 only admins can open and change it.
+
+## Creating a schedule
+
+A schedule doesn't contain the command itself. You first create a Command, and then a schedule that runs it.
+
+### 1. Create the Command
+
+Go to **Modules > Commands** and click **Add**.
+
+| Field | Example | Notes |
+| --- | --- | --- |
+| Name | `night_mode` | Up to 19 letters, digits or `_`. Each name can be used once |
+| Command | `thermostat/hc1/mode` | What to run: `<device>/<entity>`, a [system command](Commands#system-commands) such as `system/restart`, or a [web request](#http) |
+| Value | `night` | The value to write. It can also be a [formula](#formulas). Leave it empty if the command needs no value |
+| Guests may run this command | off | Only for running it by hand or with a "Read" API key. A schedule doesn't need it (from 3.10.0) |
+
+You can use the same Command in several schedules, and also run it yourself from the WebUI, the Console, the API or MQTT.
+
+To write several values at once, create a [Profile](Profiles) instead.
+
+### 2. Create the schedule
+
+Go to **Modules > Scheduler** and click **Add**.
+
+| Field | Notes |
+| --- | --- |
+| Type | When to run: **Schedule**, **Timer**, **On Change** or **Condition**, see [below](#types) |
+| Target | **Command** or **Profile** (from 3.10.0), and then the one to run |
+| Name | Required. Up to 19 letters, digits or `_`. Each name can be used once |
+| Active | A new schedule is off until you turn this on |
+
+Save your changes on the page when you are done.
+
+:::note[Upgrading from before 3.9]
+Before 3.9 the command and value were part of the schedule. When you upgrade, EMS-ESP creates a Command for each schedule, with the same name. The type "Immediate" no longer exists: use the run button on the Commands page.
 :::
 
-When creating a scheduler entry, the `name` is optional but it's useful to assign a name and then you can control it via a command (enable/disable) and see the status in the MQTT topic `scheduler_data`.
+## When a schedule runs \{#types\}
 
-![Web](/media/screenshot/web_scheduler.png)
+| Type | Runs | Example |
+| --- | --- | --- |
+| **Schedule** | At a time on the days you choose. From 3.10.0 you can also limit it to certain months and to one day of the month | Every Monday at `06:30`, or only on the 1st of November |
+| **Timer** | Again and again, with this many hours and minutes in between | `00:10` runs every 10 minutes |
+| **On Change** | When the value of one entity changes | `boiler/outdoortemp` |
+| **Condition** | When a [condition](#conditions) becomes true | `boiler/outdoortemp < 0` |
 
-The scheduler can also be used to periodically set values based on another entity value, or even a user-defined custom entity (variable). For example to set the flow temperature of the boiler every minute based on a user managed entity which is controlled externally (e.g. in Home Assistant) it would look like:
+Good to know:
 
-![Web](/media/screenshot/web_scheduler_custom.png)
-![Web](/media/screenshot/web_scheduler_flowtemp.png)
+- Nothing runs in the first minute after EMS-ESP starts.
+- A **Schedule** needs the correct time, so turn on NTP. If you choose days of the week and a day of the month, both must match.
+- A **Timer** counts from when EMS-ESP started, not from the clock. `01:00` runs every hour, but not on the hour.
+- A **Timer** of `00:00` runs only once, about a minute after EMS-ESP starts. If the command fails, it's tried again a few times.
+- From 3.10.0, EMS-ESP skips a write if the same value was sent to the same entity less than 55 seconds ago. A timer of `00:01` isn't affected.
+
+### On Change
+
+Enter one entity as `<device>/<entity>`, for example `boiler/outdoortemp`, `thermostat/hc1/seltemp`, `temperaturesensor/<name>`, `analogsensor/<name>` or `custom/<name>`. Values of `system` can't be used here.
+
+:::warning[Only one entity from 3.8.3]
+Older versions accepted a list of entities. From 3.8.3 a schedule with a list never runs, and you don't get a message about it. Create one schedule for each entity instead. They can all run the same Command.
+:::
+
+## Turning a schedule on and off
+
+Use the switch on the Scheduler page, or its name:
+
+- API: send `on` or `off` to `scheduler/<name>`, see [Commands](Commands#commands-profiles-scheduler-and-spot-price)
+- MQTT: publish `on` or `off` to `<base>/scheduler/<name>`
+- Console: `call scheduler <name> off`
+
+The state is published in the MQTT topic `scheduler_data`. With [Home Assistant](Home-Assistant) discovery turned on, each schedule is also a switch in Home Assistant.
 
 ## Conditions
 
-Introduced in **version 3.7**, the Scheduler has been extended to support conditional statements and formulas that can be used in the `Command` and/or `Value` fields for Timer, On Change and Condition types.
+A condition is checked every 10 seconds. The command runs when the result changes to true. It doesn't run again while the condition stays true, only after it has been false first.
 
-Conditions have a strict syntax (see below) and are evaluated every 10 seconds. The condition is only executed when the condition changes from false to true. This is powerful new feature and allows, for example, to set a schedule based on a condition or set a value based on a condition.
+- The result must be exactly `1`. So `3 > 2` and `3 - 2` run the command, `3 < 2` and `3 + 2` don't.
+- After a restart, or after saving the Scheduler page, a condition that is already true runs again.
+- If an entity in the condition doesn't exist, the command doesn't run.
 
-Pay attention to the following rules:
+Some examples:
 
-- a condition has to be a logic value `0` or `1`, the condition is `true` only for `1`, an arithmetic result `1` is also interpreted as `true`
-  schedule command executed for `3 > 2, 3 - 2`
-  schedule command not executed for `3 < 2`, `3 + 2`
-- spaces are not needed, but makes the formula more readable
-- EMS-ESP values are accessed `<device>/<entity>` or `<device>/<entity>/value`. The `<entity>` may contain additional prefixes like `<hc2>`.
-- The user's Boolean Format (`0/1`, `off/on`, `OFF/ON`, or `false/true`) and Enum Format (value/index) Settings are used when evaluating bool and enums. Check the right value before setting a schedule by querying the API directly. For example go to `http://ems-esp.local/api/thermostat` to see if building is "medium", then create the rule with `thermostat/building == medium`.
-- strings containing special characters have to be quoted. e.g. `boiler/pumpmode == "delta-P2"`, to avoid a calculation error on delta minus P2.
-- all strings are converted to lowercase (before v3.7.2)
-- commands followed by a divider (`/`) have to be set in parenthesis e.g. `(boiler/seltemp)/2`
-- condition command is only executed on a change of the condition from `false` to `true`. If the condition stays true, the command is not repeated
-- a command Value can also be a formula
-- allowed operations:
-  - arithmetic: `+` `-` `*` `/` `%`
-  - functions: `round` `abs` `int` `exp` `log` `sqrt` `pow`, `hex`
-  - logic: `==` `!=` `<=` `>=` `<` `>` `&&` `||`
-  - prefix: `!` (not) and `-` (negation)
-  - conditional operations: `<cond1> ? <expr1> : <expr2>` Examples:
-    - (allowed before v3.7.2) `<cond> ? 5 + <expr1> : 5 + <expr2>`
-    - (allowed since v3.7.2) `5 + (<cond> ? <expr1> : <expr2>)` and cascaded conditions `<cond1> ? <cond2> ? <expr1> : <expr2> : <cond3> ? <expr3> : <expr4>`
+- `boiler/outdoortemp < 0`
+- `thermostat/building == medium`
+- `boiler/pumpmode == "delta-P2"`
+- `solar/cylbottomtemp > (temperaturesensor/boiler_backflow + 4) && boiler/outdoortemp < 10`
 
-An On Change trigger is a list of entities using the format `<device>/<entity>`, for example `boiler/outdoortemp custom/setpoint`.
-As entities never change at the same time using logical operations here like `&&` aren't useful. Note, using `system` as the `<device>` is not supported.
+## Formulas
 
-![Web](/media/screenshot/web_conditions_1.png)
+You can use formulas in a condition and in the Value of a Command. For example, this Command sets the flow temperature from the outdoor temperature and your own [custom entity](Custom-Entities) `seltemp`. Run it with a Timer of `00:01`:
 
-![Web](/media/screenshot/web_conditions_2.png)
+- Command: `boiler/selflowtemp`
+- Value: `(custom/seltemp - boiler/outdoortemp) * 2.8 + 5`
 
-## HTTP/HTTPS requests
+### Entities and text
 
-POSTing or GETing data via HTTP/HTTPS requests can be used by sending a JSON object as the Scheduler Command or Value.
+- Write an entity as `<device>/<entity>`, with the circuit in front of the entity if it has one, for example `thermostat/hc2/seltemp`.
+- Put an entity in brackets if a `/` follows it: `(boiler/seltemp)/2`.
+- Put text in quotes if it contains spaces, digits or punctuation: `"delta-P2"`, `"Heating is off!"`. A single word such as `medium` doesn't need quotes.
+- `==` and `!=` ignore upper and lower case.
+- On/off values and lists follow the Boolean Format and Enum Format under **Settings > Application**. If the format is `1/0`, compare with `1` and not with `on`. The [API](Commands#http) shows you the exact value.
 
-Use the notation `{"url":"<url>", ["header":"<header>"], ["method":"<method>"], ["key":"<key>"], ["keys":"<keys>"]}`,
+### Operations
 
-`url` is the URL of the endpoint to fetch or post to in the form `http://server.tld/path/file` and mandatory. Both HTTP and HTTPS are supported.
+| Kind | Operations |
+| --- | --- |
+| Arithmetic | `+` `-` `*` `/` `%` (remainder) `^` (power, `2^3` is 8) |
+| Compare | `==` `!=` `<` `<=` `>` `>=` |
+| Logic | `&&` (and) `\|\|` (or) `!` (not) |
+| Choice | `<condition> ? <value if true> : <value if false>` |
 
-`header` is by default `{"content-type":application/json"}` when the Scheduler `Value` is a JSON object, otherwise set to `{"content-type":"text/plain"}`. It can be overridden with a custom header or to include a token like `{"content-type":"application/json", "token":"mytoken"}` in the header.
+`&&` and `||` have the same priority and are worked out from left to right, so use brackets when you mix them.
 
-`method` is by default `GET` but can be overridden with the `POST`, `PUT`, `DELETE` or `PATCH` method. If the Scheduler `Value` is a JSON object it will automatically be set to `POST` when sending the data.
+You can put a choice in brackets inside a formula, `5 + (<condition> ? <value> : <value>)`, and inside another choice.
 
-`key` and `keys` can be used to extract specific JSON objects from the returned payload when performing a GET request.
+| Function | Result | Example |
+| --- | --- | --- |
+| `round` | Rounds to a whole number | `round(2.6)` is 3 |
+| `int` | Removes the decimals | `int(2.6)` is 2 |
+| `abs` | Removes the minus sign | `abs(-5)` is 5 |
+| `sqrt` | Square root | `sqrt(9)` is 3 |
+| `pow` | Square. Use `^` for other powers | `pow(3)` is 9 |
+| `exp` | e to the power of the number | `exp(0)` is 1 |
+| `ln` | Natural logarithm | `ln(1)` is 0 |
+| `log` | Logarithm with base 10 | `log(100)` is 2 |
+| `hex` | Turns a hexadecimal text into a number | `hex("ff")` is 255 |
+| `tohex` | Turns a number into a hexadecimal text | `tohex(255)` is FF |
+| `rnd` | Random number between 0 and the number | `rnd(10)` |
 
-### Examples:
+## HTTP/HTTPS requests \{#http\}
 
-### Fetching the latest EMS-ESP versions and saving it in a Custom Entity field
+EMS-ESP can call other systems. Write the request as JSON:
 
-Command: `custom/latest_version`
-Value: `{"url":"https://emsesp.org/versions.json"}`
+`{"url":"<url>", "method":"<method>", "header":{<headers>}, "key":"<key>"}`
 
-`latest_version` is the name of the Custom Entity to save the latest EMS-ESP version to, as a RAM-value.
+Only `url` is required.
 
-### Send the contents of a Custom Entity to the Pushover notification service
+- In the **Command** field, the request is sent and the answer is ignored. If the Command also has a Value, that is sent as the body.
+- In the **Value** field or in a condition, the request is replaced by its answer.
 
-Command: `{"url":"https://api.pushover.net/1/messages.json"}`
-Value: `{"user":"<user id>", "token":"<token>", "message":custom/<name>}`
+| Key | Notes |
+| --- | --- |
+| `url` | Starts with `http://` or `https://`. You can use entities after the `?` |
+| `method` | `GET` (default) or `POST`. A request with a body is always sent as `POST`. Other methods aren't supported |
+| `header` | For example `{"Authorization":"Bearer <token>"}`. For a `POST`, the content type is set to JSON if the body starts with `{`, and otherwise to plain text, unless you set it here |
+| `key` | Takes one value from a JSON answer, for example `"key":"POWER"`. Upper and lower case matter |
+| `keys` | The same for a value deeper in the answer, for example `"keys":["stable","version"]`. Use a number for a position in a list, starting at 0 |
 
-This uses the [Pushover](https://pushover.net) API to send a message to the Pushover notification service.
+:::warning[Before you use web requests]
 
-`<name>` is the name of the Custom Entity of the message to send.
+- Only the answer 200 counts as success. Anything else, also 201 or 204, gives a warning in the log.
+- HTTPS certificates aren't checked, so the connection is encrypted but EMS-ESP can't tell if it's talking to the right server. HTTPS also needs more free memory, which can be a problem on boards without PSRAM.
+- A request in a condition is sent every 10 seconds, and EMS-ESP waits for the answer. Only use it with a fast server in your own network. Otherwise, fetch the value into a custom entity with a Timer and use that entity in the condition.
 
-### Reading the state of a Tasmota plug (GET)
+:::
 
-Value: `{"url":"http://<tasmota IP>/cm?cmnd=Power", "key":"POWER"}`
+### Examples
 
-### To see if a Tasmota plug is on or off (GET)
+#### Save the latest EMS-ESP version in a custom entity
 
-Value: `{"url":"http://<tasmota IP>/cm?cmnd=power", "key":"power"} == off`
-or `{"url":"http://<tasmota IP>/cm?cmnd=power"} == {"power":"off"}`
+- Command: `custom/latest_version`
+- Value: `{"url":"https://emsesp.org/versions.json", "keys":["stable","version"]}`
 
-### Setting the power state of a Tasmota plug (GET)
+`latest_version` is the name of a [custom entity](Custom-Entities) that is stored in RAM.
 
-Command: `{"url":"http://<tasmota IP>/cm?cmnd=power%20on"}`
+#### Send a notification with Pushover
 
-### Setting a Shelly relay on (GET)
+- Command: `{"url":"https://api.pushover.net/1/messages.json"}`
+- Value: `{"user":"<user id>", "token":"<token>", "message":custom/<name>}`
 
-Command: `{"url":"http://<shelly IP>/relais/0?turn=on"}`
+`<name>` is the custom entity that contains the message. See [Pushover](https://pushover.net) for the user ID and token.
+
+#### Run a Home Assistant script
+
+- Command: `{"url":"http://<HA IP>:8123/api/services/script/my_script", "method":"POST", "header":{"Authorization":"Bearer <HA token>", "Content-Type":"application/json"}}`
+
+#### Check if a Tasmota plug is off
+
+- Condition: `{"url":"http://<Tasmota IP>/cm?cmnd=Power", "key":"POWER"} == off`
+
+#### Turn a Tasmota plug on
+
+- Command: `{"url":"http://<Tasmota IP>/cm?cmnd=power%20on"}`
+
+#### Turn a Shelly relay on
+
+- Command: `{"url":"http://<Shelly IP>/relay/0?turn=on"}`

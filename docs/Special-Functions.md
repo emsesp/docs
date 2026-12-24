@@ -110,16 +110,25 @@ With the remote setting of the humidity you are able to set a heat pump to start
 
 ### Scheduling temperature settings
 
-The [Scheduler](Scheduler) can send the values to the remote thermostat for you. For example, to use a temperature sensor that is connected to EMS-ESP, add a schedule of type **Timer**:
+The [Scheduler](Scheduler) can send the values to the remote thermostat for you. For example, to use a temperature sensor that is connected to EMS-ESP, first add a Command under **Modules > Commands**:
 
 | Field | Value | Notes |
 | --- | --- | --- |
-| Timer | `00:01` | Sends the value every minute |
+| Name | `room_temp` | You choose this Command in the schedule |
 | Command | `thermostat/hc1/remotetemp` | For heating circuit 1 |
 | Value | `temperaturesensor/<id or name>` | The sensor that measures the room temperature |
-| Name | `room_temp` | Optional. With a name you can turn the schedule on and off with a command, and its state is published in MQTT |
 
-For the humidity, add a second schedule with the command `thermostat/hc1/remotehum`.
+Then add a schedule under **Modules > Scheduler**:
+
+| Field | Value | Notes |
+| --- | --- | --- |
+| Type | **Timer** | |
+| Timer | `00:01` | Sends the value every minute |
+| Command | `room_temp` | The Command you just made |
+| Name | `room_temp` | With this name you can turn the schedule on and off, and its state is published in MQTT |
+| Active | on | |
+
+For the humidity, add a second Command for `thermostat/hc1/remotehum`, and a schedule that runs it.
 
 :::warning[Don't use 00:00]
 A timer of `00:00` runs only once, about a minute after EMS-ESP starts. The remote thermostat then keeps that one temperature and doesn't follow the room.
