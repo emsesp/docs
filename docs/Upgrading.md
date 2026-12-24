@@ -113,7 +113,7 @@ Flashing over USB with the [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-F
 
 If you build your own firmware, see [Installing your own build](https://github.com/emsesp/EMS-ESP32/blob/dev/CONTRIBUTING.md#installing-your-own-build).
 
-## Why am I asked for my password again?
+## Why am I asked for my password again? \{#why-am-i-asked-for-my-password-again\}
 
 From 3.10.0, the Web UI asks for your password again before changes that could take over or lock you out of the device:
 

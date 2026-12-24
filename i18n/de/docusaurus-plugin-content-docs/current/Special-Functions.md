@@ -20,7 +20,7 @@ Wenn Sie zu Hause ein System mit einem Vorratsbehälter haben, werden sie höchs
 Misst die Zeit, in der heißes Wasser bei eingeschaltetem Brenner fließt. Dies funktioniert nur bei Warmwasser-Durchflusssystemen; bei Warmwasser-Puffersystemen entspricht die Zeit immer der Ladezeit des Pufferspeichers.
 Als zusätzliche Funktion gibt es den „Shower Alert“, der nach einer konfigurierten Zeit einen Alarm auslöst und einen kurzen Kaltwasserstrahl aktiviert. Der „Coldshot“ wird von der Entität `boiler/tapactivated` verwaltet und nutzt eine benutzerdefinierte Funktion, die den Warmwasserbereiter in den „Testmodus“ versetzt, den Leitungswasserfluss freigibt, aber den Brenner deaktiviert.
 
-## Erzwungene Heizung aus
+## Erzwungene Heizung aus \{#force-heating-off\}
 
 Manche Nutzer steuern den Heizkessel ohne Thermostat und möchten ihn ausschalten, sobald eine gewünschte Temperatur erreicht ist. Das Senden von `boiler/selflowtemp 0` an den Heizkessel muss jede Minute wiederholt werden, da der Heizkessel sonst auf die am Bedienfeld gewählte Temperatur zurückfällt.
 
@@ -48,7 +48,7 @@ Bei Gas- und Ölbrennern misst Bosch den Energieverbrauch nicht. EMS-ESP berechn
 Zudem ist die gespeicherte Leistung nicht immer korrekt, da ein Kessel desselben Typs mit unterschiedlichen Brennern ausgestattet sein oder dessen Brenner um air/nozzle angepasst sein können.
 In diesen Fällen kann die Nennleistung `boiler/nompower` geändert und in EMS-ESP gespeichert werden. Überprüfen Sie die Einstellung, bevor Sie die Energiewerte verwenden.
 
-## Fernbedienbare Thermostate
+## Fernbedienbare Thermostate \{#remote-thermostats\}
 
 Moderne Thermostate können anhand der Außentemperatur die geeignete Vorlauftemperatur des Heizkessels berechnen. Ein einzelner, im Heizkessel installierter Thermostat kann dies zwar für verschiedene Heizkreise leisten, ist dabei jedoch langsam und ungenau. Wenn ein Raumthermostat misst, dass die Ist-Temperatur deutlich niedriger ist, sollte er die Vorlauftemperatur auf einen deutlich höheren Wert anheben, bis die richtige Temperatur erreicht ist. Dies wird als „außentemperaturgesteuert“ mit „Raumeinfluss“ bezeichnet und erfordert in der Regel einen physischen Fernthermostat im Raum. EMS-ESP kann einen solchen Fernthermostaten simulieren. Dies geschieht durch die Einstellung des Steuergeräts (`thermostat/hc<x>/control`) des Master-Thermostats und die Übertragung der Temperatur sowie optional der Luftfeuchtigkeit über `thermostat/hcx/remotetemp` und `thermostat/hcx/remotehum`. Die Werte werden dann an den Master-Thermostat weitergeleitet.
 

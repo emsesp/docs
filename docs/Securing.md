@@ -27,7 +27,7 @@ Then only allow what is needed:
 - From EMS-ESP to your MQTT broker (1883, or 8883 with TLS), your NTP server, and your syslog server if you use one.
 - From EMS-ESP to the internet over HTTPS (443) only if you want the Web UI's version check and to install updates from the version list. Otherwise block it and upload firmware files instead.
 
-## Passwords and accounts
+## Passwords and accounts \{#passwords-and-accounts\}
 
 - Give the admin user a strong password that you don't use anywhere else. From 3.10.0 the factory passwords must be changed before the Web UI can be used.
 - If no WiFi network is set, EMS-ESP starts its own access point. Give it its own password as well.
@@ -44,7 +44,7 @@ In the Settings pages:
 - **Modbus** and **Syslog**, if you don't use them.
 - **Read-only mode** stops EMS-ESP from sending any changes to your heating system. Use it if you only want to read values.
 
-## Limit how often values are written
+## Limit how often values are written \{#limit-how-often-values-are-written\}
 
 From 3.10.0, EMS-ESP protects your boiler and thermostat from automations that write too often, for example one that sends the flow temperature on every sensor update. In Application Settings, next to read-only mode:
 

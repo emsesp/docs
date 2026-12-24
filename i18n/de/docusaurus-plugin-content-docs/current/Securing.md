@@ -28,7 +28,7 @@ Dann nur das zulassen, was nötig ist:
 - Von EMS-ESP zu Ihrem MQTT-Broker (1883 oder 8883 mit TLS), Ihrem NTP-Server und Ihrem Syslog-Server, falls Sie einen verwenden.
 - Von EMS-ESP ins Internet über HTTPS (443) nur, wenn Sie die Versionsprüfung der Web-Benutzeroberfläche nutzen und Updates aus der Versionsliste installieren möchten. Andernfalls blockieren Sie diese Verbindung und laden Sie stattdessen die Firmware-Dateien hoch.
 
-## Passwörter und Konten
+## Passwörter und Konten \{#passwords-and-accounts\}
 
 - Weisen Sie dem Admin-Benutzer ein sicheres Passwort zu, das Sie nirgendwo sonst verwenden. Ab 3.10.0 müssen die werkseitigen Passwörter geändert werden, bevor die Web-Benutzeroberfläche genutzt werden kann.
 - Wenn kein WLAN-Netzwerk eingerichtet ist, richtet EMS-ESP einen eigenen Zugangspunkt ein. Legen Sie hierfür ebenfalls ein eigenes Passwort fest.
@@ -45,7 +45,7 @@ Auf den Seiten „Einstellungen“:
 - **Modbus** und **Syslog**, falls Sie diese nicht nutzen.
 - Der **Schreibschutzmodus** verhindert, dass EMS-ESP Änderungen an Ihrer Heizungsanlage übermittelt. Verwenden Sie diesen Modus, wenn Sie lediglich Werte ablesen möchten.
 
-## Begrenzung der Häufigkeit, mit der Werte geschrieben werden
+## Begrenzung der Häufigkeit, mit der Werte geschrieben werden \{#limit-how-often-values-are-written\}
 
 Aus 3.10.0: EMS-ESP schützt Ihren Heizkessel und Ihren Thermostat vor Automatisierungen, die zu häufig Daten schreiben, beispielsweise solche, die bei jeder Sensoraktualisierung die Vorlauftemperatur senden. In den Anwendungseinstellungen, neben dem schreibgeschützten Modus:
 

@@ -20,7 +20,7 @@ If you have a system with a spare-tank at home, they will most likely not work a
 Measures the time hot water is running with burner on. This works only for dhw flow systems; in buffered dhw systems the time is always the charge time of the buffer.
 As an additional feature, there is the Shower Alert, which alerts and triggers a burst of cold water after a configured time. The 'coldshot' is managed by the entity `boiler/tapactivated`, and uses a custom function that sets the boiler into its 'testmode', enables tapwater flow but disables the burner.
 
-## Force Heating Off
+## Force Heating Off \{#force-heating-off\}
 
 Some users control the boiler without a thermostat and want to switch the boiler off when a desired temperature is reached. Sending `boiler/selflowtemp 0` to the boiler has to be repeated every minute otherwise the boiler will fall back to the selected temperature on the panel.
 
@@ -48,7 +48,7 @@ For gas and oil burners, Bosch does not measure the energy consumption. EMS-ESP 
 Also the stored power is not always correct, a boiler of same type could be equipped with different burners or have its burners adjusted by air/nozzle size.
 In these cases, the nominal power `boiler/nompower` can be changed and stored in EMS-ESP. Check the setting before using the energy values.
 
-## Remote Thermostats
+## Remote Thermostats \{#remote-thermostats\}
 
 Modern thermostats can use the outdoor temperature to calculate the appropriate boiler flow temperature. A single thermostat placed inside the boiler can do this for different heating circuits, however it is slow and inaccurate. If a room thermostat measures that the actual temperature is much lower it should raise the flowtemp to a much higher value until the correct temperature is reached. This is called "outdoorcontrolled" with "room influence" and typically requires a physical remote thermostat present in the room. EMS-ESP can simulate such a remote thermostat. This is done by setting the Master thermostat's Control Device (`thermostat/hc<x>/control`) and sending the temperature and optionally humidity via `thermostat/hcx/remotetemp` and `thermostat/hcx/remotehum`. This will then send the values on to the master thermostat.
 

@@ -13,4 +13,4 @@ Enable the Modbus feature in `Settings` -> `Application` -> `Modbus`. This requi
 | ----------- | -------------------------------------------------------- | ------------- |
 | Max Clients | The maximum number of clients allowed to connect         | 10            |
 | Port        | The port the Modbus server runs on                       | 502           |
-| Timeout     | The number of milliseconds after which requests time out | 10000         |
+| Timeout     | Milliseconds a connection may be idle before it is closed | 300           |
