@@ -725,7 +725,7 @@ async function main() {
   let files = [];
   if (options.file) {
     // Translate specific file
-    files = [options.file];
+    files = [options.file.replace(/^(\.\/)?docs\//, '')];
   } else {
     // Get all markdown files
     files = await getMarkdownFiles(CONFIG.sourceDir);
@@ -797,6 +797,7 @@ async function main() {
   console.log(`✅ Successful: ${successCount}`);
   console.log(`⏭️  Skipped: ${skipCount}`);
   console.log(`❌ Errors: ${errorCount}`);
+  if (errorCount) process.exitCode = 1;
 
   if (options.dryRun) {
     console.log('\n💡 This was a dry run. Use without --dry-run to save files.');

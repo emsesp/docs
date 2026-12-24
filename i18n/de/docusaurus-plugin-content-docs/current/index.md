@@ -33,7 +33,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   <p className="home-lead">EMS-ESP versteht Bosch EMS. Liest jeden Stromkreis aus, ändert einen Sollwert, speichert den Verlauf auf dem Gateway und übermittelt dieselben Werte an Home Assistant, Modbus und die API.</p>
   <div className="home-actions">
     <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probieren Sie die Live-Demo aus</Link>
-    <Link className="home-btn home-btn--quiet" to="/Getting-Started">Los geht’s</Link>
+    <Link className="home-btn home-btn--quiet" to="/Getting-Started">Erste Schritte</Link>
   </div>
   <p className="home-facts">Open Source · Über 150 Geräte · 14 Sprachen · Bosch EMS</p>
   <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>
@@ -64,7 +64,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   </div>
   <div>
     <h2><Link to="/Home-Assistant">Home Assistant</Link></h2>
-    <p>Die Erkennung umfasst den Heizkessel, den Thermostat und die Sensoren, einschließlich einer Benachrichtigung, wenn die Firmware aktualisiert werden kann. Domoticz und openHAB verwenden dieselben MQTT-Themen.</p>
+    <p>Discovery erfasst den Heizkessel, den Thermostat und die Sensoren und gibt eine Benachrichtigung aus, wenn die Firmware aktualisiert werden kann. Domoticz und openHAB verwenden dieselben MQTT-Themen.</p>
   </div>
   <div>
     <h2><Link to="/Modbus">Modbus</Link></h2>
@@ -88,11 +88,11 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   </div>
   <div>
     <h2><Link to="/FAQ#firmware-rollback">Rollback</Link></h2>
-    <p>Falls ein Update nicht bestehen bleibt.</p>
+    <p>Falls ein Update nicht beständig ist.</p>
   </div>
   <div>
     <h2><Link to="/FAQ#recovery-app">Wiederherstellung</Link></h2>
-    <p>Ein Absturzbericht und Wiederherstellung, wenn das Gerät nicht startet.</p>
+    <p>Ein Absturzbericht und die Wiederherstellung, wenn das Gerät nicht startet.</p>
   </div>
 </section>
 

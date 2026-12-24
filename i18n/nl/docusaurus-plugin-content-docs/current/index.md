@@ -30,7 +30,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   <StablePill label="Stable" />
   <p className="home-kicker">Open firmware voor Bosch EMS-verwarming.</p>
   <h1 className="home-title">Eén scherm voor het <span>gehele</span> verwarmingssysteem.</h1>
-  <p className="home-lead">EMS-ESP communiceert in Bosch EMS. Lees elk circuit uit, wijzig een instelwaarde, bewaar de geschiedenis op de gateway en stuur dezelfde waarden door naar Home Assistant, Modbus en de API.</p>
+  <p className="home-lead">EMS-ESP communiceert in Bosch EMS. Lees elk circuit uit, wijzig een instelwaarde, bewaar de geschiedenis op de gateway en publiceer dezelfde waarden naar Home Assistant, Modbus en de API.</p>
   <div className="home-actions">
     <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Probeer de live demo</Link>
     <Link className="home-btn home-btn--quiet" to="/Getting-Started">Aan de slag</Link>
@@ -45,17 +45,17 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
       height="640"
     />
   </figure>
-  <p className="home-cloud">Energieverbruikshistorie · Wekelijks programma · Foutcodes · Home Assistant · Modbus · Planner · Waarschuwingen · Spotprijs · Ondertekende firmware · Rollback · Herstel</p>
+  <p className="home-cloud">Energieoverzicht · Wekelijks programma · Foutcodes · Home Assistant · Modbus · Planner · Waarschuwingen · Spotprijs · Ondertekende firmware · Rollback · Herstel</p>
   <p className="home-langs"><strong>Veertien talen.</strong> Engels, Bulgaars, Tsjechisch, Duits, Frans, Hongaars, Italiaans, Nederlands, Noors, Pools, Slowaaks, Zweeds, Turks en Chinees.</p>
 </div>
 
 <section className="home-sums" aria-label="Features">
   <div>
     <h2>Energieoverzicht</h2>
-    <p>Dag, maand en jaar. Een warmtepomp toont elektriciteit, warmte en de dagelijkse COP. Een gasketel toont de gasmeter of het berekende energieverbruik, en de CSV.</p>
+    <p>Dag, maand en jaar. Een warmtepomp toont elektriciteit, warmte en de dagelijkse COP. Een gasboiler toont de gasmeter of het berekende energieverbruik, en de CSV.</p>
   </div>
   <div>
-    <h2>Weekprogramma</h2>
+    <h2>Wekelijks programma</h2>
     <p>Bewerk het programma van een UI800, RC300/RC310 of BC400, en overschrijf of stop het vervolgens via de verwarmingscircuitkaart.</p>
   </div>
   <div>
@@ -64,18 +64,18 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   </div>
   <div>
     <h2><Link to="/Home-Assistant">Home Assistant</Link></h2>
-    <p>Discovery detecteert de ketel, de thermostaat en de sensoren, inclusief een melding wanneer de firmware kan worden bijgewerkt. Domoticz en openHAB gebruiken dezelfde MQTT-onderwerpen.</p>
+    <p>Discovery biedt de ketel, de thermostaat en de sensoren, inclusief een melding wanneer de firmware kan worden bijgewerkt. Domoticz en openHAB gebruiken dezelfde MQTT-onderwerpen.</p>
   </div>
   <div>
     <h2><Link to="/Modbus">Modbus</Link></h2>
-    <p>Registernummers die hetzelfde blijven, en de API.</p>
+    <p>Registratienummers die hetzelfde blijven, en de API.</p>
   </div>
   <div>
     <h2><Link to="/Configuring#scheduling-actions">Planner</Link></h2>
     <p>Een actie volgens een schema.</p>
   </div>
   <div>
-    <h2><Link to="/Alerts">Waarschuwingen</Link></h2>
+    <h2><Link to="/Alerts">Meldingen</Link></h2>
     <p>Via e-mail, MQTT of webhook.</p>
   </div>
   <div>

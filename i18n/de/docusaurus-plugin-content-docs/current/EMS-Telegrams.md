@@ -8,18 +8,18 @@ import TelegramsTable from '@site/src/components/TelegramsTable';
 
 # EMS-Telegramme
 
-Diese Seite enthält eine vollständige Liste aller EMS-Telegramme, die von EMS-ESP unterstützt werden.
+Diese Seite enthält eine vollständige Liste aller von EMS-ESP unterstützten EMS-Telegramme.
 
 [Download the full CSV file](/data/dump_telegrams.csv)
 
-Die nachstehende Tabelle wird dynamisch aus der CSV-Datendatei erstellt. Sie können nach Typ-ID oder Name suchen und nach Abrufstatus filtern.
+Die folgende Tabelle wird dynamisch aus der CSV-Datendatei generiert. Sie können nach Typ-ID oder Name suchen und nach Abrufstatus filtern.
 
 <TelegramsTable />
 
 :::tip
 
-- **Typ-ID**: Der hexadezimale Identifikator für den Telegrammtyp
+- **Typ-ID**: Die hexadezimale Kennung für den Telegrammtyp
 - **Name**: Der Telegrammname, wie er in EMS-ESP verwendet wird
-- **Status**: Zeigt an, ob das Telegramm aktiv von EMS-ESP abgeholt wird
+- **Status**: Gibt an, ob das Telegramm aktiv von EMS-ESP abgerufen wird
 
 :::

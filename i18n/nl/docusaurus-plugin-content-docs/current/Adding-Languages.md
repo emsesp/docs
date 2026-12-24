@@ -10,6 +10,8 @@ Gebruik de [Entity Translation Editor](/entity-translation-editor) om taalvertal
 
 Gebruik de [WebUI Translation Editor](/webui-translation-editor) om de vertalingen van de WebUI zelf te bewerken. Download de map `i18n` via [here](https://github.com/emsesp/EMS-ESP32/tree/dev/interface/src/i18n). Alle talen worden naast elkaar in één tabel weergegeven, waarbij wordt gecontroleerd of er lege vertalingen zijn. Breng de wijzigingen aan, sla ze op en commit ze terug naar de GitHub-repository.
 
+De uitleg bij de foutcodes heeft een eigen pagina en bewerkingspagina: zie [Adding Fault Codes](Adding-Faultcodes).
+
 ## Handmatig toevoegen
 
 ### Hoe voeg je taal XY toe aan de WebUI?
@@ -34,7 +36,7 @@ import { ReactComponent as XYflag } from 'i18n/XY.svg';
 
 ### Hoe voeg je taal XY toe aan apparaatentiteiten?
 
-- Bewerk `interface/src/project/SettingsApplication.tsx` en voeg het volgende toe in het selectievenster (~ regel 345):
+- Bewerk `interface/src/project/SettingsApplication.tsx` en voeg het volgende toe in het selectievakje (~ regel 345):
 
   ```ts
   <MenuItem value="xy">NewLanguage (XY)</MenuItem>

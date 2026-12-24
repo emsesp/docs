@@ -6,24 +6,28 @@ description: Reference table of Modbus unit identifiers for EMS device types
 
 # Modbus-Server-IDs
 
-Diese Tabelle zeigt, wie die Gerätetypen den Kennungen der Servereinheiten zugeordnet werden.
+:::warning
+Diese Datei wurde automatisch generiert. Bitte nicht ändern.
+:::
 
-| Gerätetyp        | Gerätekennung |
-| ---------------- | ------------- |
-| SYSTEM (EMS-ESP) | 1             |
-| BOILER           | 5             |
-| THERMOSTAT       | 6             |
-| MIXER            | 7             |
-| SOLAR            | 8             |
-| WÄRMEPUMPE       | 9             |
-| GATEWAY          | 10            |
-| SWITCH           | 11            |
-| CONTROLLER       | 12            |
-| VERBINDEN        | 13            |
-| ALERT            | 14            |
-| DURCHWAHL        | 15            |
-| GENERISCH        | 16            |
-| WÄRMEQUELLE      | 17            |
-| BELÜFTUNG        | 18            |
-| WASSER           | 19            |
-| POOL             | 20            |
+Diese Tabelle zeigt, wie Gerätetypen den Kennungen der Servereinheiten zugeordnet sind.
+
+| Gerätetyp | Geräte-ID |
+| ---------------- | --------------- |
+| SYSTEM (EMS-ESP) | 1 |
+| HEIZKESSEL | 6 |
+| THERMOSTAT | 7 |
+| MIXER | 8 |
+| SOLAR | 9 |
+| WÄRMEPUMPE | 10 |
+| GATEWAY | 11 |
+| SWITCH | 12 |
+| CONTROLLER | 13 |
+| CONNECT | 14 |
+| WARNUNG | 15 |
+| ERWEITERUNG | 16 |
+| ALLGEMEIN | 17 |
+| HEATSOURCE | 18 |
+| BELÜFTUNG | 19 |
+| WASSER | 20 |
+| POOL | 21 |
