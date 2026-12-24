@@ -19,6 +19,8 @@ import {
   NAME,
   SEV,
   addType,
+  buildView,
+  mergeStore,
   allDevices,
   changedEntryIds,
   createBrandState,
@@ -30,7 +32,7 @@ import {
   issueUrl,
   langName,
   newState,
-  nextId,
+  newKey,
   removeEntry,
   saveEntry,
   scopeFor,
@@ -380,7 +382,7 @@ function EntryDialog({ S, catalog, id, onSave, onRemove, onClose, onAddDevice, o
     () => (isNew ? null : S.codes.find((r) => r[0] === id)),
     [S.codes, id, isNew],
   )
-  const row = oldRow ?? [nextId(S), '', null, '', '']
+  const row = oldRow ?? ['', '', null, '', '']
   const curScope = row[4] ?? ''
   const editLangs = isNew ? [...new Set([def, S.lang])] : [S.lang]
   const [code, setCode] = useState(row[1])
@@ -1297,7 +1299,7 @@ function SendView({ S, setS, repo, io, onSaved, setStatus }) {
       st = { ...S, brand: { ...S.brand, version: day } }
       setS(st)
     }
-    return [st, serialize(st), dirtyFiles(st)]
+    return [st, serialize(st, st.store), dirtyFiles(st)]
   }
   return (
     <>
@@ -1367,7 +1369,8 @@ function SendView({ S, setS, repo, io, onSaved, setStatus }) {
                     : io.current.dir
                   const todo = names
                   for (const f of todo) {
-                    await writeFile(dir, f, all[f])
+                    // entries/... belongs to the root of the repository, the other files to the folder of the brand
+                    await writeFile(f.startsWith('entries/') && io.current.root ? io.current.root : dir, f, all[f])
                   }
                   setOut({ type: 'success', text: `Saved ${todo.length} file(s) into your folder.` })
                   onSaved()
@@ -1386,9 +1389,19 @@ function SendView({ S, setS, repo, io, onSaved, setStatus }) {
               const [, all, names] = prepare()
               for (const f of names) {
                 const n = f.split('/').at(-1)
-                download(n === 'brand.json' || n === 'codes.json' ? n : `texts-${n}`, all[f])
+                const name = f.startsWith('entries/')
+                  ? `entries-${f === 'entries/codes.json' ? 'codes.json' : `texts-${n}`}`
+                  : n === 'brand.json' || n === 'codes.json'
+                    ? n
+                    : `texts-${n}`
+                download(name, all[f])
               }
-              setOut({ type: 'success', text: 'Downloaded. A file named texts-xx.json belongs into the folder brands/<manufacturer>/texts/ as xx.json.' })
+              setOut({
+                type: 'success',
+                text: S.store
+                  ? 'Downloaded. entries-codes.json belongs into the folder entries/ as codes.json, entries-texts-xx.json into entries/texts/ as xx.json, texts-xx.json into brands/<manufacturer>/texts/ as xx.json, brand.json into brands/<manufacturer>/.'
+                  : 'Downloaded. A file named texts-xx.json belongs into the folder brands/<manufacturer>/texts/ as xx.json.',
+              })
             }}
           >
             Download the changed files
@@ -1405,7 +1418,7 @@ function SendView({ S, setS, repo, io, onSaved, setStatus }) {
           </button>
         </div>
         <p className={extra.hint}>
-          Changed files: {files.map((f) => `brands/${S.name}/${f}`).join(', ') || 'none'}
+          Changed files: {files.map((f) => (f.startsWith('entries/') ? f : `brands/${S.name}/${f}`)).join(', ') || 'none'}
         </p>
       </details>
     </>
@@ -1428,7 +1441,7 @@ export default function FaultCodeEditor() {
   const [repo, setRepo] = useState(DEFAULT_REPO)
   const [branch, setBranch] = useState(DEFAULT_BRANCH)
   const [hasFSA, setHasFSA] = useState(false)
-  const io = useRef({ kind: '', dir: null, brandsDir: null })
+  const io = useRef({ kind: '', dir: null, brandsDir: null, root: null })
   const fileInput = useRef(null)
 
   useEffect(() => setHasFSA('showDirectoryPicker' in window), [])
@@ -1497,25 +1510,44 @@ export default function FaultCodeEditor() {
       const index = await fetchJson(`${baseUrl}index.json`)
       const info = index.brands.find((b) => b.brand === brandName) ?? index.brands[0]
       const dir = `${baseUrl}brands/${info.brand}/`
-      const [brand, codes] = await Promise.all([
-        fetchJson(`${dir}brand.json`),
-        fetchJson(`${dir}codes.json`),
-      ])
+      // the entries layout (every fault code once in entries/) or the older one (a codes.json per brand)
+      let store = null
+      try {
+        const rows = await fetchJson(`${baseUrl}entries/codes.json`)
+        const langs = [...new Set(index.brands.flatMap((b) => b.languages))]
+        const entryTexts = {}
+        await Promise.all(
+          langs.map(async (l) => {
+            try {
+              entryTexts[l] = await fetchJson(`${baseUrl}entries/texts/${l}.json`)
+            } catch {
+              /* a language that has no texts of entries yet */
+            }
+          }),
+        )
+        store = { rows, texts: entryTexts }
+      } catch {
+        store = null
+      }
+      const brand = await fetchJson(`${dir}brand.json`)
+      const codes = store ? null : await fetchJson(`${dir}codes.json`)
       const texts = {}
       await Promise.all(
         info.languages.map(async (l) => {
           texts[l] = await fetchJson(`${dir}texts/${l}.json`)
         }),
       )
+      const view = store ? buildView(info.brand, store, texts) : null
       try {
         const dev = await fetchJson(`${baseUrl}data/devices.json`)
         setCatalog(dev.devices ?? [])
       } catch {
         /* the editor works without the list of devices */
       }
-      io.current = { kind: 'http', dir: null, brandsDir: null }
-      start(info.brand, brand, codes, texts, {
+      io.current = { kind: 'http', dir: null, brandsDir: null, root: null }
+      start(info.brand, brand, view ? view.codes : codes, view ? view.texts : texts, {
         ...keep,
+        ...(store ? { store } : {}),
         brands: index.brands.map((b) => b.brand),
         base: baseUrl,
       })
@@ -1545,7 +1577,29 @@ export default function FaultCodeEditor() {
 
   const loadFolderBrand = useCallback(
     async (dir, name, keep) => {
-      const [brand, codes] = [await readJsonFile(dir, 'brand.json'), await readJsonFile(dir, 'codes.json')]
+      const brand = await readJsonFile(dir, 'brand.json')
+      let codes = null
+      let store = null
+      const root = io.current.root
+      if (root) {
+        // the entries layout: entries/codes.json and entries/texts/<lang>.json in the root of the repository
+        try {
+          const ed = await root.getDirectoryHandle('entries')
+          const rows = await readJsonFile(ed, 'codes.json')
+          const entryTexts = {}
+          for await (const [fname, handle] of (await ed.getDirectoryHandle('texts')).entries()) {
+            if (handle.kind === 'file' && fname.endsWith('.json')) {
+              entryTexts[fname.slice(0, -5)] = JSON.parse(await (await handle.getFile()).text())
+            }
+          }
+          store = { rows, texts: entryTexts }
+        } catch {
+          store = null
+        }
+      }
+      if (!store) {
+        codes = await readJsonFile(dir, 'codes.json')
+      }
       const texts = {}
       const td = await dir.getDirectoryHandle('texts')
       for await (const [fname, handle] of td.entries()) {
@@ -1555,7 +1609,8 @@ export default function FaultCodeEditor() {
       }
       io.current.kind = 'folder'
       io.current.dir = dir
-      start(name, brand, codes, texts, keep)
+      const view = store ? buildView(name, store, texts) : null
+      start(name, brand, view ? view.codes : codes, view ? view.texts : texts, store ? { ...keep, store } : keep)
     },
     [start],
   )
@@ -1582,7 +1637,7 @@ export default function FaultCodeEditor() {
         if (!names.length) {
           throw new Error('There is no manufacturer in the folder brands')
         }
-        io.current = { kind: 'folder', dir: null, brandsDir }
+        io.current = { kind: 'folder', dir: null, brandsDir, root }
         try {
           const dev = await readJsonFile(await root.getDirectoryHandle('data'), 'devices.json')
           setCatalog(dev.devices ?? [])
@@ -1591,7 +1646,7 @@ export default function FaultCodeEditor() {
         }
         await loadFolderBrand(await brandsDir.getDirectoryHandle(names[0]), names[0], { brands: names })
       } else {
-        io.current = { kind: 'folder', dir: root, brandsDir: null }
+        io.current = { kind: 'folder', dir: root, brandsDir: null, root: null }
         await loadFolderBrand(root, root.name, { brands: [root.name] })
       }
       setStatus(null)
@@ -1614,10 +1669,13 @@ export default function FaultCodeEditor() {
         else if (j && typeof j.lang === 'string') texts[j.lang] = j
         else throw new Error(`${f.name} is not a file of the lists`)
       }
+      if (brand && !codes) {
+        throw new Error('This repository keeps every fault code once in entries/. Open the folder of the repository, or the lists from GitHub, instead of single files.')
+      }
       if (!brand || !codes) {
         throw new Error('brand.json and codes.json are needed')
       }
-      io.current = { kind: 'files', dir: null, brandsDir: null }
+      io.current = { kind: 'files', dir: null, brandsDir: null, root: null }
       start(brand.brand, brand, codes, texts)
       setStatus(null)
     } catch (e) {
@@ -1656,7 +1714,10 @@ export default function FaultCodeEditor() {
         st = s2
         scope = id
       }
-      const row = [f.row[0], f.c, f.a === '' ? null : Number(f.a), f.cls, ...(scope ? [scope] : [])]
+      const add = f.a === '' ? null : Number(f.a)
+      // a new entry gets its key now, from its code and number (see FORMAT.md of the lists)
+      const id = f.isNew ? newKey(st, f.c, add, f.texts[st.brand.default]?.title ?? '', f.cls) : f.row[0]
+      const row = [id, f.c, add, f.cls, ...(scope ? [scope] : [])]
       return saveEntry(st, { isNew: f.isNew, oldRow: f.oldRow, row, texts: f.texts, keepCheckedFor: f.checkedLang })
     })
     setDialog(null)
@@ -1664,7 +1725,13 @@ export default function FaultCodeEditor() {
 
   const reset = () => {
     // what was saved into the folder is the new starting point
-    setS((s) => ({ ...s, orig: clone({ name: s.name, brand: s.brand, codes: s.codes, texts: s.texts }), isNew: false }))
+    setS((s) => ({
+      ...s,
+      // the merged entries are the new starting point, too
+      ...(s.store ? { store: mergeStore(s.name, s, s.store) } : {}),
+      orig: clone({ name: s.name, brand: s.brand, codes: s.codes, texts: s.texts }),
+      isNew: false,
+    }))
   }
 
   const langOptions = S

@@ -50,7 +50,7 @@ Je werk blijft in je browser staan totdat je het verstuurt, ook als je de pagina
 
 ## Voor beheerders
 
-De lijsten staan in `brands/<brand>/` (`brand.json`, `codes.json` en `texts/<lang>.json`); de pakketten in `packs/` zijn daarop gebaseerd. De indeling wordt beschreven in `FORMAT.md` van de repository.
+De foutcodes staan in `entries/` (`codes.json` en `texts/<lang>.json`): elke foutcode staat daar maar één keer, een merk of een groep apparaten verwijst er alleen naar. Geldt een code ook voor een ander merk of apparaat, dan vult de editor dat item aan in plaats van het te kopiëren. De gegevens van een merk (`brand.json`, de klasseteksten en de opmerking in `texts/<lang>.json`) staan in `brands/<brand>/`; de pakketten in `packs/` zijn daarop gebaseerd. De indeling wordt beschreven in `FORMAT.md` van de repository.
 
 - **Suggesties** worden aangemaakt als issues met de titel *Suggestion: ...*, voorzien van het label `suggestion` en een gegevensblok. Kopieer de tekst van de issue naar een bestand en voer `node tools/apply-suggestion.mjs <file> --dry-run` uit, en vervolgens `--dry-run`. Bekijk `git diff`, voer vervolgens `node tools/validate.mjs` en `node tools/build.mjs` uit en voer de wijzigingen door.
 - **Probleemloos opslaan**: kies in de editor *De lijsten openen* met een kloon van de repository en gebruik *Opslaan in de map*, of download de gewijzigde bestanden.

@@ -1,8 +1,10 @@
 // The data model of the fault code editor: the file formats of the lists (see FORMAT.md of the packs
 // repository), the checks, and the changes. Pure functions, no React and no DOM, so they can be tested.
 
-// where the lists are: a repository with brands/<brand>/{brand,codes}.json, brands/<brand>/texts/<lang>.json,
-// index.json and data/devices.json (see FORMAT.md, section 10)
+// where the lists are: a repository with entries/codes.json and entries/texts/<lang>.json (every fault code exists once),
+// brands/<brand>/brand.json, brands/<brand>/texts/<lang>.json (notice and class texts), index.json and
+// data/devices.json (see FORMAT.md, section 10). The older layout (brands/<brand>/codes.json, one copy per brand)
+// is still read and written, for repositories that did not change yet.
 export const DEFAULT_REPO = 'emsesp/faultcodes'
 export const DEFAULT_BRANCH = 'main'
 
@@ -99,10 +101,142 @@ const fmtTexts = (t, order) => {
   return `{\n${lines.join(',\n')}\n}\n`
 }
 
-// the files of one list: { 'brand.json': text, 'codes.json': text, 'texts/xx.json': text }
-export const serialize = (st) => {
+// ---- the entries layout: the list of one brand is a view on entries/ ----
+// store = { rows: [[id, code, number|null, class, applies[]], ...], texts: { lang: { lang, codes: { id: {title,cause,fix} } } } }
+// "applies" holds "<brand>" (main list) and "<brand>:<scope>" (a group of devices).
+export const scopeIn = (applies, brand) => {
+  for (const t of applies) {
+    if (t === brand) {
+      return ''
+    }
+    if (t.startsWith(`${brand}:`)) {
+      return t.slice(brand.length + 1)
+    }
+  }
+  return null
+}
+
+// the list of one brand in the shape the editor works with: codes [id, code, number, class, scope?] and texts per language
+export const buildView = (name, store, brandTexts) => {
+  const codes = []
+  for (const [id, code, add, cls, applies] of store.rows) {
+    const scope = scopeIn(applies, name)
+    if (scope !== null) {
+      codes.push(scope ? [id, code, add, cls, scope] : [id, code, add, cls])
+    }
+  }
+  const texts = {}
+  for (const [lang, bt] of Object.entries(brandTexts)) {
+    const t = { lang: bt.lang ?? lang, classes: bt.classes ?? {}, codes: {} }
+    if (bt.notice !== undefined) {
+      t.notice = bt.notice
+    }
+    for (const [id] of codes) {
+      const x = store.texts[lang]?.codes?.[id]
+      if (x) {
+        t.codes[id] = x
+      }
+    }
+    texts[lang] = t
+  }
+  return { codes, texts }
+}
+
+// takes the list of one brand back into the entries: shared entries stay shared, another brand's tokens are kept,
+// an entry that no brand uses any more is removed. Returns a new store, the old one is not changed.
+export const mergeStore = (name, view, store) => {
+  const mine = (t) => t === name || t.startsWith(`${name}:`)
+  const withToken = (applies, scope) => {
+    const tok = scope ? `${name}:${scope}` : name
+    const i = applies.findIndex(mine)
+    if (i >= 0) {
+      const a = applies.slice()
+      a[i] = tok
+      return a
+    }
+    return [...applies, tok]
+  }
+  const rows = store.rows.map((r) => r.slice())
+  const keep = new Set()
+  let anchor = -1
+  for (const [id, code, add, cls, scope] of view.codes) {
+    keep.add(id)
+    const at = rows.findIndex((r) => r[0] === id)
+    if (at >= 0) {
+      rows[at] = [id, code, add, cls, withToken(rows[at][4], scope)]
+      anchor = at
+    } else {
+      rows.splice(anchor + 1, 0, [id, code, add, cls, withToken([], scope)])
+      anchor += 1
+    }
+  }
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const r = rows[i]
+    if (!r[4].some(mine) || keep.has(r[0])) {
+      continue
+    }
+    const rest = r[4].filter((t) => !mine(t))
+    if (rest.length) {
+      rows[i] = [r[0], r[1], r[2], r[3], rest]
+    } else {
+      rows.splice(i, 1)
+    }
+  }
+  const texts = {}
+  for (const [lang, t] of Object.entries(store.texts)) {
+    texts[lang] = { lang, codes: { ...t.codes } }
+  }
+  for (const [lang, t] of Object.entries(view.texts)) {
+    texts[lang] ??= { lang, codes: {} }
+    for (const [id] of view.codes) {
+      if (t.codes?.[id]) {
+        texts[lang].codes[id] = t.codes[id]
+      }
+    }
+  }
+  return { rows, texts }
+}
+
+// entries/codes.json and entries/texts/<lang>.json, formatted like the tools of the repository do (one entry per line)
+export const storeFiles = (store) => {
+  const files = {
+    'entries/codes.json': `[\n${store.rows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n]\n`,
+  }
+  const order = new Map(store.rows.map((r, i) => [r[0], i]))
+  for (const [lang, t] of Object.entries(store.texts)) {
+    const ids = Object.keys(t.codes)
+      .filter((id) => order.has(id))
+      .sort((a, b) => order.get(a) - order.get(b))
+    const lines = ids.map((id) => `    ${JSON.stringify(id)}: ${JSON.stringify(t.codes[id])}`)
+    files[`entries/texts/${lang}.json`] = `{\n  "lang": ${JSON.stringify(lang)},\n  "codes": {\n${lines.join(',\n')}\n  }\n}\n`
+  }
+  return files
+}
+
+// brands/<brand>/texts/<lang>.json of the entries layout: notice and class texts only
+const fmtBrandTexts = (t) => {
+  const lines = [`  "lang": ${JSON.stringify(t.lang)}`]
+  if (t.notice !== undefined) {
+    lines.push(`  "notice": ${JSON.stringify(t.notice)}`)
+  }
+  const cls = Object.entries(t.classes ?? {}).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
+  lines.push(`  "classes": {\n${cls.join(',\n')}\n  }`)
+  return `{\n${lines.join(',\n')}\n}\n`
+}
+
+// the files of one list. Entries layout (store given): { 'brand.json', 'texts/xx.json' (of the brand),
+// 'entries/codes.json', 'entries/texts/xx.json' }; older layout: { 'brand.json', 'codes.json', 'texts/xx.json' }.
+// Files that start with entries/ belong to the root of the repository, the others to brands/<brand>/.
+export const serialize = (st, store) => {
   if (!st?.brand?.classes) {
     return {}
+  }
+  if (store) {
+    const files = { 'brand.json': fmtBrand(st.brand) }
+    for (const [l, t] of Object.entries(st.texts)) {
+      files[`texts/${l}.json`] = fmtBrandTexts(t)
+    }
+    return { ...files, ...storeFiles(mergeStore(st.name, st, store)) }
   }
   const order = st.codes.map((r) => r[0])
   const files = {
@@ -119,8 +253,8 @@ export const dirtyFiles = (S) => {
   if (!S) {
     return []
   }
-  const now = serialize(S)
-  const was = serialize(S.orig)
+  const now = serialize(S, S.store)
+  const was = serialize(S.orig, S.store)
   return Object.keys(now).filter((f) => now[f] !== was[f])
 }
 
@@ -237,17 +371,36 @@ export const changedEntryIds = (S) => {
   return [...out]
 }
 
-export const nextId = (S) => {
-  const prefix = S.codes[0]?.[0].split('-')[0] ?? S.brand.brand.slice(0, 1)
-  const used = [...S.codes.map((r) => r[0]), ...(S.orig.codes ?? []).map((r) => r[0])]
-  let n = 0
-  for (const id of used) {
-    const m = /-(\d+)$/.exec(id)
-    if (m) {
-      n = Math.max(n, Number(m[1]))
-    }
+// The key of an entry comes from its content: the code and the number ("a11-1039", "0a" without number). A second entry
+// with the same code and number gets "-v" and six characters of a hash of its first title and class. The key never
+// changes afterwards. (Same rule as entryKey() in tools/lib.mjs of the lists.)
+export const entryKey = (code, add, taken, seed = '') => {
+  const base = `${String(code).toLowerCase().replace(/[^a-z0-9]/g, '_')}${add === null || add === undefined || add === '' ? '' : `-${add}`}`
+  if (!taken.has(base)) {
+    return base
   }
-  return `${prefix}-${String(n + 1).padStart(4, '0')}`
+  const h = (x) => {
+    let v = 0x811c9dc5
+    for (let i = 0; i < x.length; i++) {
+      v = Math.imul(v ^ x.charCodeAt(i), 0x01000193)
+    }
+    return (v >>> 0).toString(16).padStart(8, '0').slice(0, 6)
+  }
+  let key = `${base}-v${h(seed)}`
+  for (let i = 1; taken.has(key); i++) {
+    key = `${base}-v${h(`${seed}|${i}`)}`
+  }
+  return key
+}
+
+// the key for a new entry of this list: not used by any entry of the lists (all brands when they are loaded)
+export const newKey = (S, code, add, title, cls) => {
+  const taken = new Set([
+    ...S.codes.map((r) => r[0]),
+    ...(S.orig?.codes ?? []).map((r) => r[0]),
+    ...(S.store?.rows ?? []).map((r) => r[0]),
+  ])
+  return entryKey(code, add, taken, `${cls}|${title}`)
 }
 
 // a new type of message: the manufacturer has more than the list offers. Returns [state, id].
@@ -316,7 +469,7 @@ export const saveEntry = (S, { isNew, oldRow, row, texts, keepCheckedFor }) => {
     } else {
       const same = old && old.title === x.title && old.cause === x.cause && old.fix === x.fix
       const keepMachine = same && old.machine && keepCheckedFor !== l
-      next[row[0]] = keepMachine ? { ...x, machine: true } : x
+      next[row[0]] = keepMachine ? { ...x, machine: true, ...(old.from ? { from: old.from } : {}) } : x
     }
     nextTexts[l] = { ...t, codes: next }
   }
@@ -562,5 +715,6 @@ export const createBrandState = (S, key, lang, source) => {
     brands,
     gh: S?.gh,
     base: S?.base,
+    store: S?.store,
   }
 }

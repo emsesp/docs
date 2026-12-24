@@ -50,7 +50,7 @@ Ihre Arbeit bleibt in Ihrem Browser gespeichert, bis Sie sie absenden – auch w
 
 ## Für Betreuer
 
-Die Listen befinden sich in `brands/<brand>/` (`brand.json`, `codes.json` und `texts/<lang>.json`); die Pakete in `packs/` werden daraus zusammengestellt. Das Format ist in `FORMAT.md` des Repositorys beschrieben.
+Die Fehlercodes befinden sich in `entries/` (`codes.json` und `texts/<lang>.json`): Jeder Fehlercode steht dort nur einmal, eine Marke oder eine Gerätegruppe verweist nur darauf. Gilt ein Code auch für eine andere Marke oder ein anderes Gerät, ergänzt der Editor diesen Eintrag, statt ihn zu kopieren. Die Daten einer Marke (`brand.json`, die Klassentexte und der Hinweis in `texts/<lang>.json`) liegen in `brands/<brand>/`; die Pakete in `packs/` werden daraus zusammengestellt. Das Format ist in `FORMAT.md` des Repositorys beschrieben.
 
 - **Vorschläge** werden als Issues mit dem Titel *Vorschlag: ...* und dem Label `suggestion` sowie einem Datenblock eingereicht. Kopieren Sie den Text des Issues in eine Datei und führen Sie `node tools/apply-suggestion.mjs <file> --dry-run` aus, anschließend `--dry-run`. Sehen Sie sich `git diff` an, führen Sie anschließend `node tools/validate.mjs` und `node tools/build.mjs` aus und führen Sie einen Commit durch.
 - **Problemloses Speichern**: Wählen Sie im Editor bei einem Klon des Repositorys die Option *Listen öffnen* und verwenden Sie *In Ordner speichern* oder laden Sie die geänderten Dateien herunter.
