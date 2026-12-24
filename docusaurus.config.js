@@ -270,7 +270,8 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} EMS-ESP`,
+        // not in i18n/*/footer.json: a translation would fix the year (write-translations adds it, remove it again)
+        copyright: `Copyright © 2020–${new Date().getFullYear()} proddy and the EMS-ESP contributors`,
       },
       prism: {
         theme: lightCodeTheme,
