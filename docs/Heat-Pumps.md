@@ -1,6 +1,6 @@
 ---
 id: Heat-Pumps
-title: Supported Heat Pumps
+title: Heat Pumps
 description: List of supported heat pump modules, heat sources, and ventilation modules from Bosch and Buderus
 ---
 # Heat Pumps

@@ -1,6 +1,6 @@
 ---
 id: Mixer-Modules
-title: Supported Mixer Modules
+title: Mixer Modules
 description: List of supported EMS mixer modules including MM10, MM50, MM100, MM200, and IPM
 ---
 # Mixer Modules

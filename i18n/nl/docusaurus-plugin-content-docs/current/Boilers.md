@@ -1,6 +1,6 @@
 ---
 id: Boilers
-title: Supported Boilers
+title: Boilers
 description: Complete list of supported boiler models from Bosch, Buderus, Nefit, Junkers, Sieger, and Worcester brands
 ---
 

@@ -19,9 +19,9 @@
     "message": "Alle apparaten en entiteiten",
     "description": "The label for the doc item 'All Devices and Entities' in sidebar 'devicesSidebar', linking to the doc All-Entities"
   },
-  "sidebar.docsSidebar.category.Get started": {
+  "sidebar.docsSidebar.category.Getting Started": {
     "message": "Aan de slag",
-    "description": "The label for category 'Get started' in sidebar 'docsSidebar'"
+    "description": "The label for category 'Getting Started' in sidebar 'docsSidebar'"
   },
   "sidebar.docsSidebar.category.Features": {
     "message": "Functies",
@@ -47,9 +47,9 @@
     "message": "Na een crash",
     "description": "The label for link 'After a crash' in sidebar 'docsSidebar', linking to '/FAQ#what-to-do-when-ems-esp-crashes'"
   },
-  "sidebar.docsSidebar.doc.Getting Started": {
-    "message": "Aan de slag",
-    "description": "The label for the doc item 'Getting Started' in sidebar 'docsSidebar', linking to the doc Getting-Started"
+  "sidebar.docsSidebar.doc.Overview": {
+    "message": "Overzicht",
+    "description": "The label for the doc item 'Overview' in sidebar 'docsSidebar', linking to the doc Getting-Started"
   },
   "sidebar.docsSidebar.doc.Installing": {
     "message": "Installatie",
@@ -151,9 +151,9 @@
     "message": "Alarmmodules",
     "description": "The label for the doc item 'Alert Modules' in sidebar 'devicesSidebar', linking to the doc Alert"
   },
-  "sidebar.integrationsSidebar.category.Home automation": {
+  "sidebar.integrationsSidebar.category.Home Automation": {
     "message": "Domotica",
-    "description": "The label for category 'Home automation' in sidebar 'integrationsSidebar'"
+    "description": "The label for category 'Home Automation' in sidebar 'integrationsSidebar'"
   },
   "sidebar.integrationsSidebar.category.Monitoring": {
     "message": "Monitoring",

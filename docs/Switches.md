@@ -1,6 +1,6 @@
 ---
 id: Switches
-title: Supported Switch Modules
+title: Switch Modules
 description: List of supported EMS switch modules including Buderus WM10
 ---
 # Switch Modules

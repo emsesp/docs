@@ -11,9 +11,9 @@
     "message": "Home",
     "description": "Navbar item with label Home"
   },
-  "item.label.Docs": {
-    "message": "Documentatie",
-    "description": "Navbar item with label Docs"
+  "item.label.Guide": {
+    "message": "Handleiding",
+    "description": "Navbar item with label Guide"
   },
   "item.label.Devices": {
     "message": "Apparaten",

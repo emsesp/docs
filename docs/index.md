@@ -33,7 +33,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
   <p className="home-lead">EMS-ESP speaks Bosch EMS. Read every circuit, change a target, keep the history on the gateway, and publish the same values to Home Assistant, Modbus and the API.</p>
   <div className="home-actions">
     <Link className="home-btn home-btn--primary" to="https://demo.emsesp.org">Try the live demo</Link>
-    <Link className="home-btn home-btn--quiet" to="/Getting-Started">Get started</Link>
+    <Link className="home-btn home-btn--quiet" to="/Getting-Started">Getting Started</Link>
   </div>
   <p className="home-facts">Open source · Over 150 devices · 14 languages · Bosch EMS</p>
   <p className="home-brands">Bosch, Buderus, Nefit, Junkers, Worcester, Sieger, elm.leblanc, iVT</p>

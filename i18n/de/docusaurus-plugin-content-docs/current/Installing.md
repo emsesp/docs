@@ -6,7 +6,7 @@ description: Getting started with EMS-ESP. What you need, how to install and do 
 
 import { StableVersion, DevVersion, FirmwareLink } from '@site/src/components/LatestReleases';
 
-# 📦 Installation
+# Installation
 
 Es gibt verschiedene Möglichkeiten, die Firmware auf Ihrem ESP32-Gerät zu installieren und zu aktualisieren:
 

@@ -4,23 +4,23 @@ id: MQTT
 description: Complete guide to MQTT integration with EMS-ESP for home automation systems
 ---
 
-# 📡 MQTT
+# MQTT
 
 Verbinden Sie EMS-ESP mit Ihrem Hausautomatisierungssystem über MQTT.
 
-## 📊 Veröffentlichte Daten
+## Veröffentlichte Daten
 
 Wenn MQTT aktiviert ist, veröffentlicht EMS-ESP MQTT-Themen für jedes Gerät. Die Häufigkeit kann über die WebUI so konfiguriert werden, dass sie entweder gesendet wird, wenn Datenänderungen erkannt werden, oder auf einen bestimmten Zeitraum in Sekunden eingestellt wird, der den Netzwerkverkehr schont.
 
-### 🔍 MQTT Discovery
+### MQTT Discovery
 
 Wenn MQTT Discovery aktiviert ist, erstellt EMS-ESP automatisch spezielle Discovery Topics (mit `/config`) für jede EMS-Geräteeinheit, die einen gültigen Wert erhalten hat.
 
-### 📋 Datenformate
+### Datenformate
 
 In der folgenden Tabelle sind die zu veröffentlichenden Themen aufgeführt. Das angezeigte Format ist das MQTT-Format, wie es in den Einstellungen von EMS-ESP definiert ist. Das Standardformat ist `Nested`, das ein einzelnes Thema verwendet, um mehrere Einträge in der Nutzlast anzuzeigen.
 
-## 📋 MQTT Themen Referenz
+## MQTT Themen Referenz
 
 | Thema | Format | Beschreibung | Nutzdaten Beispiel |
 |-------|--------|-------------|-----------------|
@@ -39,22 +39,22 @@ In der folgenden Tabelle sind die zu veröffentlichenden Themen aufgeführt. Das
 | `analogsensor_data` | verschachtelt | Externe analoge Sensoren | `{"31":{"name":"analog31","value":0}}` |
 | `custom_data` | verschachtelt | Benutzerdefinierte Einheiten | - |
 
-## 📤 MQTT zum Senden von Befehlen verwenden
+## MQTT zum Senden von Befehlen verwenden
 
 Erfahren Sie, wie Sie mit MQTT Befehle an EMS-ESP senden können, um Ihre Heizungsanlage zu steuern.
 
 [View Commands Guide](/Commands#mqtt)
 
-## 📊 Überwachung des MQTT-Verkehrs
+## Überwachung des MQTT-Verkehrs
 
-### 🔍 MQTT Explorer
+### MQTT Explorer
 
 Zur genauen Überwachung des MQTT-Verkehrs empfehle ich [MQTT Explorer](http://mqtt-explorer.com/). Dieses Tool bietet eine visuelle Schnittstelle zur Überwachung aller MQTT-Themen und -Nachrichten.
 
-### 💻 Konsolenbefehle
+### Konsolenbefehle
 
 Verwenden Sie den Konsolenbefehl `show mqtt`, um den Status des MQTT-Dienstes, der Themenabonnements und der Warteschlange für ausgehende Veröffentlichungen anzuzeigen.
 
-### 📈 WebUI Status
+### WebUI Status
 
 In der WebUI können Sie die Größe der Warteschlange sehen und die Gesamtstatistiken sind auf der Seite **Status** verfügbar.

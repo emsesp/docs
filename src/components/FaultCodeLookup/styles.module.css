@@ -111,3 +111,20 @@
 .error {
   color: var(--ifm-color-danger);
 }
+
+/* Badges are quiet labels, so only the buttons look clickable */
+.badge {
+  --ifm-badge-background-color: var(--ifm-color-emphasis-200);
+  --ifm-badge-border-color: var(--ifm-color-emphasis-300);
+  color: var(--ifm-font-color-base);
+}
+
+/* A clearer hover than the default, which is hardly visible */
+.root :global(.button):hover {
+  --ifm-button-background-color: var(--ifm-color-primary-darkest);
+  --ifm-button-border-color: var(--ifm-color-primary-darkest);
+}
+
+.root :global(.button):active {
+  transform: translateY(1px);
+}

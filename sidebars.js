@@ -19,8 +19,8 @@ const group = (label, items, options = {}) => ({
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   docsSidebar: [
-    group('Get started', [
-      doc('Getting-Started', 'Getting Started'),
+    group('Getting Started', [
+      doc('Getting-Started', 'Overview'),
       doc('Installing', 'Installing'),
       doc('Configuring', 'Configuring'),
       doc('WebUI', 'Web interface'),
@@ -65,7 +65,7 @@ const sidebars = {
   ],
 
   integrationsSidebar: [
-    group('Home automation', [
+    group('Home Automation', [
       doc('Home-Assistant', 'Home Assistant'),
       doc('openHAB', 'openHAB'),
       doc('Domoticz', 'Domoticz'),

@@ -188,7 +188,7 @@ const config = {
           {
             type: 'docSidebar',
             sidebarId: 'docsSidebar',
-            label: 'Docs',
+            label: 'Guide',
             position: 'left',
           },
           {

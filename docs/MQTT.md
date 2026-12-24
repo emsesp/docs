@@ -4,23 +4,23 @@ id: MQTT
 description: Complete guide to MQTT integration with EMS-ESP for home automation systems
 ---
 
-# 📡 MQTT
+# MQTT
 
 Connect EMS-ESP to your home automation system via MQTT.
 
-## 📊 Published Data
+## Published Data
 
 When MQTT is enabled, EMS-ESP will publish MQTT topics for each device. The frequency can be configured from the WebUI to be either sent when data changes are detected or set to a specific period in seconds which is kinder on network traffic.
 
-### 🔍 MQTT Discovery
+### MQTT Discovery
 
 When MQTT Discovery is enabled, EMS-ESP will automatically create special Discovery topics (with `/config`) for each EMS device entity that has received a valid value.
 
-### 📋 Data Formats
+### Data Formats
 
 The table below lists the topics being published. The format shown is the MQTT Format as defined in EMS-ESP's settings. Default format is `Nested` which uses a single topic to show multiple entries in the payload.
 
-## 📋 MQTT Topics Reference
+## MQTT Topics Reference
 
 | Topic | Format | Description | Payload Example |
 |-------|--------|-------------|-----------------|
@@ -39,22 +39,22 @@ The table below lists the topics being published. The format shown is the MQTT F
 | `analogsensor_data` | nested | External analog sensors | `{"31":{"name":"analog31","value":0}}` |
 | `custom_data` | nested | Custom entities | - |
 
-## 📤 Using MQTT to Send Commands
+## Using MQTT to Send Commands
 
 Learn how to use MQTT to send commands to EMS-ESP for controlling your heating system.
 
 [View Commands Guide](/Commands#mqtt)
 
-## 📊 Monitoring MQTT Traffic
+## Monitoring MQTT Traffic
 
-### 🔍 MQTT Explorer
+### MQTT Explorer
 
 For precise monitoring of MQTT traffic, I suggest using [MQTT Explorer](http://mqtt-explorer.com/). This tool provides a visual interface to monitor all MQTT topics and messages.
 
-### 💻 Console Commands
+### Console Commands
 
 Use the console command `show mqtt` to display the status of the MQTT service, topic subscriptions, and outbound publishing queue.
 
-### 📈 WebUI Status
+### WebUI Status
 
 In the WebUI you can see the size of the queue and overall stats are available in the **Status** page.

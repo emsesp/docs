@@ -1,6 +1,6 @@
 ---
 id: Connect
-title: Supported Connect Modules
+title: Connect Modules
 description: List of supported EMS connect modules including Easy Connect and OpenTherm converters
 ---
 # Connect Modules
