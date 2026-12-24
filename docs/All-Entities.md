@@ -28,10 +28,10 @@ The following EMS device types are supported:
 - [connect](Connect)
 - [mixer](Mixer-Modules)
 - [controller](Controllers)
-- [switch](Switches)
+- [switch](Other-Modules#switch)
 - [gateway](Gateways)
-- [alert](Alert)
-- [extension](Extension)
+- [alert](Other-Modules#alert)
+- [extension](Other-Modules#extension)
 - water
 - pool
 - generic

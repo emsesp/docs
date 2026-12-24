@@ -24,7 +24,7 @@ image: /media/screenshot/web_home.png
 ---
 
 import Link from '@docusaurus/Link';
-import LatestReleases, { StablePill } from '@site/src/components/LatestReleases';
+import LatestReleases, { ComingSoon, StablePill } from '@site/src/components/LatestReleases';
 
 <div className="home-hero">
   <StablePill label="Stable" />
@@ -51,11 +51,11 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
 
 <section className="home-sums" aria-label="Features">
   <div>
-    <h2>Energieoverzicht</h2>
+    <h2><Link to="/Energy-History">Energieoverzicht</Link></h2>
     <p>Dag, maand en jaar. Een warmtepomp toont elektriciteit, warmte en de dagelijkse COP. Een gasboiler toont de gasmeter of het berekende energieverbruik, en de CSV.</p>
   </div>
   <div>
-    <h2>Wekelijks programma</h2>
+    <h2><Link to="/Weekly-Program">Wekelijks programma</Link></h2>
     <p>Bewerk het programma van een UI800, RC300/RC310 of BC400, en overschrijf of stop het vervolgens via de verwarmingscircuitkaart.</p>
   </div>
   <div>
@@ -71,7 +71,7 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Registratienummers die hetzelfde blijven, en de API.</p>
   </div>
   <div>
-    <h2><Link to="/Configuring#scheduling-actions">Planner</Link></h2>
+    <h2><Link to="/Scheduler">Planner</Link></h2>
     <p>Een actie volgens een schema.</p>
   </div>
   <div>
@@ -83,18 +83,22 @@ import LatestReleases, { StablePill } from '@site/src/components/LatestReleases'
     <p>Van de day-ahead-markt.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#upgrading-the-firmware">Ondertekende firmware</Link></h2>
+    <h2><Link to="/Upgrading">Ondertekende firmware</Link></h2>
     <p>Ondertekend en geïnstalleerd vanuit de browser.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#firmware-rollback">Terugzetten</Link></h2>
+    <h2><Link to="/Upgrading#firmware-rollback">Terugzetten</Link></h2>
     <p>Als een update niet blijft werken.</p>
   </div>
   <div>
-    <h2><Link to="/FAQ#recovery-app">Herstel</Link></h2>
+    <h2><Link to="/Recovery-App">Herstel</Link></h2>
     <p>Een crashdump en herstel wanneer het apparaat niet opstart.</p>
   </div>
 </section>
+
+Energieoverzicht, Weekprogramma, Foutcodes, Waarschuwingen, Spotprijs, ondertekende firmware en de crashdump zijn nieuw in 3.10.0.
+
+<ComingSoon version="3.10.0" />
 
 <section className="home-block">
   <h2>Firmware</h2>

@@ -6,6 +6,10 @@ description: Named multi-write actions you can run from the Web UI, API, MQTT or
 
 # Profielen
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Profielen zijn benoemde bundels van entiteitsschrijfacties (bijvoorbeeld eco, boost of baseline). In plaats van meerdere Commands of Scheduler-rijen aan elkaar te koppelen om ‘in de eco-modus te gaan’, definieer je de stappen één keer en voer je die naam uit via de webinterface, API, MQTT of Scheduler.
 
 Geïntroduceerd in **3.10.0**. Zie ook [Alerts](Alerts) en [Spot Price](Spot-Price).

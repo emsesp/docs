@@ -6,6 +6,10 @@ description: Named multi-write actions you can run from the Web UI, API, MQTT or
 
 # Profiles
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 Profiles are named bundles of entity writes (for example eco, boost or baseline). Instead of chaining several Commands or Scheduler rows for “go into eco mode”, you define the steps once and run that name from the Web UI, API, MQTT or Scheduler.
 
 Introduced in **3.10.0**. See also [Alerts](Alerts) and [Spot Price](Spot-Price).

@@ -6,9 +6,13 @@ description: Threshold rules that notify by email, MQTT or webhook when a value 
 
 # Waarschuwingen
 
-Waarschuwingen houden een live waarde in de gaten en geven een melding wanneer deze een drempelwaarde overschrijdt (en eventueel wanneer deze weer binnen de drempelwaarde komt). Ze zijn bedoeld om waarden **in de gaten te houden**, niet om instelwaarden in te stellen. Gebruik de [Scheduler](Configuring#scheduling-actions) of een [Profile](Profiles) als je automatisering wilt die waarden wijzigt.
+import { ComingSoon } from '@site/src/components/LatestReleases';
 
-Geïntroduceerd in **3.10.0**. Dit staat los van de hardware [Alert Modules](Alert) (bijvoorbeeld EM10) op de EMS-bus.
+<ComingSoon version="3.10.0" />
+
+Waarschuwingen houden een live waarde in de gaten en geven een melding wanneer deze een drempelwaarde overschrijdt (en eventueel wanneer deze weer binnen de drempelwaarde komt). Ze zijn bedoeld om waarden **in de gaten te houden**, niet om instelwaarden in te stellen. Gebruik de [Scheduler](Scheduler) of een [Profile](Profiles) als je automatisering wilt die waarden wijzigt.
+
+Geïntroduceerd in **3.10.0**. Dit staat los van de hardware [Alert Modules](Other-Modules#alert) (bijvoorbeeld EM10) op de EMS-bus.
 
 ## Beperkingen
 

@@ -6,9 +6,13 @@ description: Threshold rules that notify by email, MQTT or webhook when a value 
 
 # Alerts
 
-Alerts watch a live value and notify when it crosses a threshold (and optionally when it recovers). They are for **watching**, not for writing setpoints. Use the [Scheduler](Configuring#scheduling-actions) or a [Profile](Profiles) when you want automation that changes values.
+import { ComingSoon } from '@site/src/components/LatestReleases';
 
-Introduced in **3.10.0**. This is separate from the hardware [Alert Modules](Alert) (for example EM10) on the EMS bus.
+<ComingSoon version="3.10.0" />
+
+Alerts watch a live value and notify when it crosses a threshold (and optionally when it recovers). They are for **watching**, not for writing setpoints. Use the [Scheduler](Scheduler) or a [Profile](Profiles) when you want automation that changes values.
+
+Introduced in **3.10.0**. This is separate from the hardware [Alert Modules](Other-Modules#alert) (for example EM10) on the EMS bus.
 
 ## Limits
 

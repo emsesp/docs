@@ -158,6 +158,9 @@ set_flowtemp $flowtemp
 
 Hier ist der Sensor im neuen Home-Assistant-Vorlagenformat für alle Statuszahlen des Buderus GB192i-19 auf Deutsch:
 
+<details>
+<summary>Vorlage anzeigen</summary>
+
 ```yaml title="Service code number text for Buderus GB192i-19"
 - name: 'Heizungsstatus'
   attributes:
@@ -305,6 +308,8 @@ Hier ist der Sensor im neuen Home-Assistant-Vorlagenformat für alle Statuszahle
     {% set message = mapper[state] if state in mapper %}
     {{ message }}
 ```
+
+</details>
 
 ## Verwendung einer benutzerdefinierten Klimakomponente in Home Assistant
 

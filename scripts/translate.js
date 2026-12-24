@@ -135,8 +135,8 @@ function protectPatterns(text) {
     return placeholder;
   });
 
-  // Protect HTML comments (<!-- comment -->)
-  protectedText = protectedText.replace(/<!--[\s\S]*?-->/g, (match) => {
+  // Protect HTML and MDX comments (<!-- comment -->, {/* comment */})
+  protectedText = protectedText.replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, (match) => {
     const placeholder = `<XCOMMENT${protectedItems.length}X>`;
     protectedItems.push({ original: match, type: 'comment' });
     return placeholder;

@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
+import Admonition from '@theme/Admonition'
+import Link from '@docusaurus/Link'
+import Translate from '@docusaurus/Translate'
 
 const FALLBACK = {
-  stable: { version: '3.8.1' },
-  dev: { version: '3.9.0-dev' },
+  stable: { version: '3.9.1' },
+  dev: { version: '3.10.0-dev' },
 }
 
 function formatDate(dateStr) {
@@ -84,6 +87,30 @@ export function DevVersion() {
     <strong style={{ opacity: loaded ? 1 : 0.7, transition: 'opacity 0.2s' }}>
       v{devVersion}
     </strong>
+  )
+}
+
+/** Says that a version is not released yet. Disappears by itself once the stable release has reached it. */
+export function ComingSoon({ version }) {
+  const { stableVersion, loaded } = useLatestReleases()
+  const released = stableVersion.localeCompare(version, undefined, { numeric: true }) >= 0
+  if (!loaded || released) return null
+  return (
+    <Admonition type="info">
+      <Translate
+        id="comingSoon.text"
+        values={{
+          version,
+          devBuild: (
+            <Link to="https://github.com/emsesp/EMS-ESP32/releases/tag/latest">
+              <Translate id="comingSoon.devBuild">development build</Translate>
+            </Link>
+          ),
+        }}
+      >
+        {'Version {version} is not released yet. Until then, its features are only in the {devBuild}.'}
+      </Translate>
+    </Admonition>
   )
 }
 

@@ -858,3 +858,8 @@ html[data-theme='light'] .navbar__link:hover {
   background-position: right 0.65rem center;
   background-size: 0.75rem;
 }
+
+/* Ids of moved sections in the FAQ: keep the target and its heading clear of the fixed navbar */
+.theme-doc-markdown li > span[id] {
+  scroll-margin-top: 14rem;
+}

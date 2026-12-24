@@ -6,6 +6,10 @@ description: Day-ahead electricity prices that pick a Profile from ordered scena
 
 # Kassakurs
 
+import { ComingSoon } from '@site/src/components/LatestReleases';
+
+<ComingSoon version="3.10.0" />
+
 „Spot Price“ ruft die Day-Ahead-Strompreise für eine Gebotszone ab, wählt dann bei jedem lokalen Stundenwechsel das erste passende **Szenario** aus und wendet ein [Profile](Profiles) an. Es schreibt niemals ad hoc Entitäten. Im optionalen **Shadow-Modus** wird nur das siegreiche Szenario protokolliert.
 
 Eingeführt in **3.10.0**. Nützlich für Wärmepumpen und andere elektrische Heizungen; bei reinen Gasinstallationen kann dieser Punkt weggelassen werden.

@@ -35,17 +35,17 @@
     "message": "Updates en herstel",
     "description": "The label for category 'Updates and recovery' in sidebar 'docsSidebar'"
   },
-  "sidebar.docsSidebar.link.Upgrading the firmware": {
+  "sidebar.docsSidebar.doc.Upgrading the firmware": {
     "message": "De firmware bijwerken",
-    "description": "The label for link 'Upgrading the firmware' in sidebar 'docsSidebar', linking to '/FAQ#upgrading-the-firmware'"
+    "description": "The label for the doc item 'Upgrading the firmware' in sidebar 'docsSidebar', linking to the doc Upgrading"
   },
-  "sidebar.docsSidebar.link.Recovery App": {
+  "sidebar.docsSidebar.doc.Recovery App": {
     "message": "Herstel-app",
-    "description": "The label for link 'Recovery App' in sidebar 'docsSidebar', linking to '/FAQ#recovery-app'"
+    "description": "The label for the doc item 'Recovery App' in sidebar 'docsSidebar', linking to the doc Recovery-App"
   },
-  "sidebar.docsSidebar.link.After a crash": {
+  "sidebar.docsSidebar.doc.After a crash": {
     "message": "Na een crash",
-    "description": "The label for link 'After a crash' in sidebar 'docsSidebar', linking to '/FAQ#what-to-do-when-ems-esp-crashes'"
+    "description": "The label for the doc item 'After a crash' in sidebar 'docsSidebar', linking to the doc Crashes"
   },
   "sidebar.docsSidebar.doc.Overview": {
     "message": "Overzicht",
@@ -138,18 +138,6 @@
   "sidebar.devicesSidebar.doc.Connect Modules": {
     "message": "Connect-modules",
     "description": "The label for the doc item 'Connect Modules' in sidebar 'devicesSidebar', linking to the doc Connect"
-  },
-  "sidebar.devicesSidebar.doc.Switch Modules": {
-    "message": "Schakelmodules",
-    "description": "The label for the doc item 'Switch Modules' in sidebar 'devicesSidebar', linking to the doc Switches"
-  },
-  "sidebar.devicesSidebar.doc.Extension Modules": {
-    "message": "Uitbreidingsmodules",
-    "description": "The label for the doc item 'Extension Modules' in sidebar 'devicesSidebar', linking to the doc Extension"
-  },
-  "sidebar.devicesSidebar.doc.Alert Modules": {
-    "message": "Alarmmodules",
-    "description": "The label for the doc item 'Alert Modules' in sidebar 'devicesSidebar', linking to the doc Alert"
   },
   "sidebar.integrationsSidebar.category.Home Automation": {
     "message": "Domotica",
@@ -290,5 +278,29 @@
   "sidebar.developersSidebar.doc.EMS library": {
     "message": "EMS-bibliotheek",
     "description": "The label for the doc item 'EMS library' in sidebar 'developersSidebar', linking to the doc ems-library"
+  },
+  "sidebar.docsSidebar.doc.Energy History": {
+    "message": "Energieoverzicht",
+    "description": "The label for the doc item 'Energy History' in sidebar 'docsSidebar', linking to the doc Energy-History"
+  },
+  "sidebar.docsSidebar.doc.Weekly Program": {
+    "message": "Weekprogramma",
+    "description": "The label for the doc item 'Weekly Program' in sidebar 'docsSidebar', linking to the doc Weekly-Program"
+  },
+  "sidebar.docsSidebar.doc.Scheduler": {
+    "message": "Planner",
+    "description": "The label for the doc item 'Scheduler' in sidebar 'docsSidebar', linking to the doc Scheduler"
+  },
+  "sidebar.docsSidebar.doc.Sensors": {
+    "message": "Sensoren",
+    "description": "The label for the doc item 'Sensors' in sidebar 'docsSidebar', linking to the doc Sensors"
+  },
+  "sidebar.docsSidebar.doc.Custom Entities": {
+    "message": "Aangepaste entiteiten",
+    "description": "The label for the doc item 'Custom Entities' in sidebar 'docsSidebar', linking to the doc Custom-Entities"
+  },
+  "sidebar.devicesSidebar.doc.Other Modules": {
+    "message": "Overige modules",
+    "description": "The label for the doc item 'Other Modules' in sidebar 'devicesSidebar', linking to the doc Other-Modules"
   }
 }

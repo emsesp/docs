@@ -6,9 +6,13 @@ description: Threshold rules that notify by email, MQTT or webhook when a value 
 
 # Benachrichtigungen
 
-Alarme überwachen einen Live-Wert und geben eine Benachrichtigung aus, wenn dieser einen Schwellenwert überschreitet (und optional auch, wenn er sich wieder normalisiert). Sie dienen der **Überwachung**, nicht zum Festlegen von Sollwerten. Verwenden Sie [Scheduler](Configuring#scheduling-actions) oder [Profile](Profiles), wenn Sie eine Automatisierung wünschen, die Werte ändert.
+import { ComingSoon } from '@site/src/components/LatestReleases';
 
-Eingeführt in **3.10.0**. Dies ist unabhängig von der Hardware [Alert Modules](Alert) (z. B. EM10) am EMS-Bus.
+<ComingSoon version="3.10.0" />
+
+Alarme überwachen einen Live-Wert und geben eine Benachrichtigung aus, wenn dieser einen Schwellenwert überschreitet (und optional auch, wenn er sich wieder normalisiert). Sie dienen der **Überwachung**, nicht zum Festlegen von Sollwerten. Verwenden Sie [Scheduler](Scheduler) oder [Profile](Profiles), wenn Sie eine Automatisierung wünschen, die Werte ändert.
+
+Eingeführt in **3.10.0**. Dies ist unabhängig von der Hardware [Alert Modules](Other-Modules#alert) (z. B. EM10) am EMS-Bus.
 
 ## Grenzen
 

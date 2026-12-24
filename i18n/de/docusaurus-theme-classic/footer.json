@@ -1,8 +1,4 @@
 {
-  "copyright": {
-    "message": "Urheberrecht © 2026 emsesp.org",
-    "description": "The footer copyright"
-  },
   "link.title.Start": {
     "message": "Start",
     "description": "The title of the footer links column with title=Start in the footer"

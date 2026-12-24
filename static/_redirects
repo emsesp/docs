@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects for pages that were merged
+/Switches /Other-Modules#switch 301
+/Switches/ /Other-Modules#switch 301
+/Extension /Other-Modules#extension 301
+/Extension/ /Other-Modules#extension 301
+/Alert /Other-Modules#alert 301
+/Alert/ /Other-Modules#alert 301
+/de/Switches /de/Other-Modules#switch 301
+/de/Switches/ /de/Other-Modules#switch 301
+/de/Extension /de/Other-Modules#extension 301
+/de/Extension/ /de/Other-Modules#extension 301
+/de/Alert /de/Other-Modules#alert 301
+/de/Alert/ /de/Other-Modules#alert 301
+/nl/Switches /nl/Other-Modules#switch 301
+/nl/Switches/ /nl/Other-Modules#switch 301
+/nl/Extension /nl/Other-Modules#extension 301
+/nl/Extension/ /nl/Other-Modules#extension 301
+/nl/Alert /nl/Other-Modules#alert 301
+/nl/Alert/ /nl/Other-Modules#alert 301
