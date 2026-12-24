@@ -85,7 +85,7 @@ Durch die Fernsteuerung der Luftfeuchtigkeit können Sie eine Wärmepumpe so ein
 
 Mit dem EMS-ESP-Scheduler lassen sich die Werte des Fernthermostats dauerhaft beibehalten. Der Thermostat wird nach Ausführung des Befehls neu erstellt und weist einen Anfangswert auf, wie unten dargestellt:
 
-![EMS-SCHEDULE-EDIT](/media/screenshot/scheduler_a.jpg)
+![EMS-SCHEDULE-EDIT](/media/screenshot/web_scheduler_a.jpg)
 
 - `Timer` zu `00:00`, damit die Funktion sofort nach dem Einschalten des EMS-ESP ausgelöst wird
 - `Command` steht für `thermostat/hc1/remotetemp` für Heizkreis 1 (bzw. `thermostat/hc1/remotehum` für einen RC100H)
@@ -96,7 +96,7 @@ Wenn Sie einen externen Dallas-Temperatursensor an das EMS-ESP angeschlossen hab
 
 Wenn sowohl ein Temperatur- als auch ein Feuchtigkeitswert eingestellt sind, würde der emulierte RC100H wie folgt aussehen:
 
-![EMS-SCHEDULE-MAIN](/media/screenshot/scheduler_b.jpg)
+![EMS-SCHEDULE-MAIN](/media/screenshot/web_scheduler_b.jpg)
 
 ## Verwendung der Message-API für erweiterte Logikfunktionen
 

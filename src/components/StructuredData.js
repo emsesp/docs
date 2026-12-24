@@ -76,7 +76,7 @@ export default function StructuredData() {
           'Notification service',
         ],
         license: 'https://opensource.org/licenses/MIT',
-        screenshot: 'https://emsesp.org/media/screenshot/main-screen.png',
+        screenshot: 'https://emsesp.org/media/screenshot/web_main-screen.png',
       },
       {
         '@type': 'BreadcrumbList',

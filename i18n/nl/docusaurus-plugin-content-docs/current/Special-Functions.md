@@ -85,7 +85,7 @@ Door de luchtvochtigheid op afstand in te stellen, kunt u een warmtepomp zo inst
 
 De EMS-ESP Scheduler kan worden gebruikt om de waarden van de thermostaat op afstand permanent vast te houden. De thermostaat wordt opnieuw aangemaakt zodra het commando is uitgevoerd en heeft dan een beginwaarde zoals hieronder weergegeven:
 
-![EMS-SCHEDULE-EDIT](/media/screenshot/scheduler_a.jpg)
+![EMS-SCHEDULE-EDIT](/media/screenshot/web_scheduler_a.jpg)
 
 - `Timer` naar `00:00` om te activeren zodra de EMS-ESP wordt ingeschakeld
 - `Command` staat voor `thermostat/hc1/remotetemp` voor verwarmingscircuit 1 (of `thermostat/hc1/remotehum` voor een RC100H)
@@ -96,7 +96,7 @@ Als je een externe Dallas-temperatuursensor op de EMS-ESP hebt aangesloten, kun 
 
 Als zowel de temperatuur als de luchtvochtigheid zijn ingesteld, zou de geëmuleerde RC100H er als volgt uitzien:
 
-![EMS-SCHEDULE-MAIN](/media/screenshot/scheduler_b.jpg)
+![EMS-SCHEDULE-MAIN](/media/screenshot/web_scheduler_b.jpg)
 
 ## De Message API gebruiken voor geavanceerde logische functies
 
