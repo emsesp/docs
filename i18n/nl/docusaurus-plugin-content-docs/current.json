@@ -203,9 +203,9 @@
     "message": "Systeemserver",
     "description": "The label for the doc item 'System Server' in sidebar 'integrationsSidebar', linking to the doc Modbus-System-Server"
   },
-  "sidebar.helpSidebar.link.Fault code lookup": {
+  "sidebar.helpSidebar.doc.Fault code lookup": {
     "message": "Foutcode opzoeken",
-    "description": "The label for link 'Fault code lookup' in sidebar 'helpSidebar', linking to '/faultcode-lookup'"
+    "description": "The label for the doc item 'Fault code lookup' in sidebar 'helpSidebar', linking to the doc faultcode-lookup"
   },
   "sidebar.helpSidebar.doc.Getting Support": {
     "message": "Ondersteuning krijgen",
