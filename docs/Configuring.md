@@ -170,7 +170,7 @@ To set the pins yourself, turn on **Developer Mode** under [Advanced](#advanced)
   - Holding it for 3 seconds and releasing restarts EMS-ESP.
   - Holding it for 9.5 seconds does a factory reset. The LED flashes yellow for 5 seconds, then all settings are erased and EMS-ESP restarts.
   - Restart and factory reset do nothing when **Disable Factory Reset** is on.
-- **Temperature GPIO**. The pin for external temperature sensors. The Dallas chips DS1822, DS18S20, DS18B20 and DS1825 are supported, including their parasite versions. You can connect up to 100 sensors to one line. 0 turns it off.
+- **Temperature GPIO**. The pin for external temperature sensors. The Dallas chips DS1822, DS18S20, DS18B20 and DS1825 are supported, including their parasite versions. You can connect up to 20 sensors to one line. 0 turns it off.
 - **LED GPIO** and **LED Type** (a normal LED or an RGB-LED). 0 turns it off.
 - **Eth PHY Type** is the Ethernet chip: `LAN8720`, `TLK110` or `RTL8201`. When you choose one, you can also set its power pin (-1 turns it off), I²C address and clock.
 
