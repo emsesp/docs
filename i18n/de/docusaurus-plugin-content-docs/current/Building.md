@@ -8,7 +8,7 @@ description: Guide to building EMS-ESP firmware from source using PlatformIO and
 
 ## Voraussetzungen
 
-Es wird vorausgesetzt, dass Sie über grundlegende Kenntnisse im Programmieren und in der Softwareentwicklung für Mikrocontroller unter Verwendung von Git verfügen, wissen, wie Node und package.json funktionieren, und außerdem über gewisse Kenntnisse des PlatformIO-Frameworks zur Erstellung von Espressif-IDF- und Arduino-Projekten verfügen.
+Es wird vorausgesetzt, dass Sie über grundlegende Kenntnisse im Programmieren und in der Softwareentwicklung für Mikrocontroller unter Verwendung von Git verfügen, wissen, wie Node und package.json funktionieren, und zudem über gewisse Kenntnisse des PlatformIO-Frameworks für die Entwicklung von Espressif-IDF- und Arduino-Projekten verfügen.
 
 Sie können entweder den Befehl [dev container](https://containers.dev/) verwenden (siehe unten) oder alles lokal einrichten. Bei der Ausführung unter Windows wird dringend empfohlen, eine WSL-Linux-Umgebung zu verwenden, da die Kompilierung dort wesentlich schneller erfolgt als unter nativem Windows.
 
@@ -30,7 +30,7 @@ Um die Firmware zu erstellen, führen Sie dann `pio run -e <your_environment_nam
 
 Um die Firmware auf Ihr ESP32-Gerät hochzuladen, können Sie den Befehl `pio run -e upload` verwenden. Es gibt zwei Möglichkeiten, die Firmware hochzuladen: über USB oder über OTA. Um OTA zu verwenden, stellen Sie sicher, dass `upload_protocol` in Ihrer `pio_local.ini`-Datei auskommentiert ist; dann erkennt PlatformIO automatisch den USB-Anschluss (Sie können dies auch mithilfe des Parameters `upload_port` festlegen). Bei Verwendung von OTA setzen Sie `upload_protocol` auf `custom` und `custom_emsesp_ip` auf die IP-Adresse Ihres EMS-ESP-Geräts. Dies ist der schnellste Weg, die Firmware auf Ihr Gerät hochzuladen, setzt jedoch voraus, dass EMS-ESP läuft und erreichbar ist.
 
-Bei 3.10.0 handelt es sich bei einer selbst erstellten Firmware nicht um einen offiziellen EMS-ESP-Build. Wenn Sie diese mit `pio run -t upload` hochladen, wird sie ohne Rückfrage installiert, und auf der Versionsseite wird „Custom build“ angezeigt. Wenn Sie sie stattdessen über die Web-Benutzeroberfläche hochladen, klicken Sie auf „Trotzdem installieren“. Siehe [Official and custom builds](Upgrading.md#official-and-custom-builds).
+Laut 3.10.0 handelt es sich bei einer selbst erstellten Firmware nicht um eine offizielle EMS-ESP-Version. Wenn Sie sie über `pio run -t upload` hochladen, wird sie ohne Rückfrage installiert, und auf der EMS-ESP-Firmware-Seite wird „Benutzerdefinierte Version“ angezeigt. Wenn Sie sie stattdessen über die Web-Benutzeroberfläche hochladen, klicken Sie auf „Trotzdem installieren“. Siehe [Official and custom builds](Upgrading.md#official-and-custom-builds).
 
 ## Lokales Testen
 
@@ -47,7 +47,7 @@ cd mock-api
 pnpm install
 ```
 
-und führen Sie anschließend im Ordner `interface` folgenden Befehl aus:
+und führen Sie dann im Ordner `interface` folgenden Befehl aus:
 
 ```sh
 pnpm standalone
@@ -63,13 +63,13 @@ Sie können EMS-ESP auch ohne ESP32 ausführen (was wir als „Standalone“ bez
 pio run -e standalone -t exec
 ```
 
-Wenn die Standalone-Version läuft, wird die EMS-ESP-Konsole angezeigt. Von hier aus können Sie den Befehl `test` verwenden, um Tests auszuführen. `test general` ist ein allgemeiner Test, der einen Standard-Heizkessel und einen Thermostat mit allen Standard-Entitäten einrichtet. Alle Tests sind in der Datei `test/test.cpp` fest codiert und lassen sich leicht anpassen.
+Wenn die Standalone-Anwendung läuft, wird die EMS-ESP-Konsole angezeigt. Von hier aus können Sie mit dem Befehl `test` Tests ausführen. `test general` ist ein allgemeiner Test, der einen Standard-Heizkessel und einen Thermostat mit allen Standard-Entitäten einrichtet. Alle Tests sind fest in der Datei `test/test.cpp` hinterlegt und lassen sich leicht anpassen.
 
-Außerdem gibt es eine Reihe von Unit-Tests, die ebenfalls aus der pio-Umgebung heraus mit `pio run -e native-test -t exec` ausgeführt werden können. Dies funktioniert auf jeder Plattform nativ und erfordert keine zusätzliche Einrichtung.
+Außerdem gibt es eine Reihe von Unit-Tests, die ebenfalls aus der pio-Umgebung heraus zusammen mit `pio run -e native-test -t exec` ausgeführt werden können. Dies funktioniert auf jeder Plattform nativ und erfordert keine zusätzliche Einrichtung.
 
 ### Verwendung eines Entwicklungscontainers
 
-Du kannst den Dev-Container lokal verwenden oder einen Codespace auf GitHub erstellen. Wenn du den Dev-Container verwendest und die Standalone-Benutzeroberfläche ausführst, musst du das Skript „standalone-devcontainer“ anstelle des standardmäßigen „standalone“-Skripts ausführen. Andernfalls ist dein Vite-Port von deinem Rechner aus nicht erreichbar.
+Sie können den Dev-Container lokal verwenden oder einen Codespace auf GitHub erstellen. Wenn Sie den Dev-Container nutzen und die Standalone-Benutzeroberfläche ausführen, müssen Sie das Skript „standalone-devcontainer“ anstelle des standardmäßigen „standalone“-Skripts ausführen. Andernfalls ist Ihr Vite-Port von Ihrem Rechner aus nicht erreichbar.
 
 ```sh
 pnpm standalone-devcontainer
@@ -87,7 +87,7 @@ Klicken Sie auf „Code“ und dann auf „Codespace auf dev erstellen“, um ei
 | ---------- | ---- | -------- | ------------- | ------------------ | ------------------------------- | ---------------------------------- |
 | Bootloader | | | 0x0000/0x1000 | 0x8000 (32 KB)     | ESP32-S3=0x1000, ESP32=0x1000   | bootloader\*.bin |
 | Partitionen | | | 0x8000 | 0x1000 (4 KB) | für jede Platine gleich | partitions\*.bin |
-| - | | | | | | |
+| - | | | | | |
 | nvs | Daten | nvs | 0x9000 | 0x5000 (20 KB)     | für ESP32 reserviert | |
 | otadata    | data | ota | 0xE000 | 0x2000 (8 KB) | für jede Platine gleich | boot_app0\*.bin |
 | Boot | App  | Factory  | 0x10000 | 0x480000 (4,5 MB)  | Standard-Boot-Partition | EMS-ESP-Firmware \*.bin/loader     |

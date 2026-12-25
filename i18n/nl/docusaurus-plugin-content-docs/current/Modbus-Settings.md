@@ -6,12 +6,14 @@ description: Configuration options for enabling and customizing EMS-ESP Modbus/T
 
 # Modbus-instellingen
 
-Schakel de Modbus-functie in `Settings` -> `Application` -> `Modbus` in. Dit vereist een herstart.
+Schakel **Modbus inschakelen** in onder **Instellingen > Toepassing**, bij Services. EMS-ESP start de Modbus-server zodra je opslaat, zonder dat je het programma opnieuw hoeft op te starten.
 
-## Configureerbare opties
+Voor Modbus is een kaart met PSRAM nodig. Dit is niet opgenomen in de firmware voor kaarten van 4 MB.
 
-| `Option name` | `Description` | `Default value` |
-| ----------- | -------------------------------------------------------- | ------------- |
-| Max clients | Het maximum aantal clients dat verbinding mag maken | 10 |
-| Poort | De poort waarop de Modbus server draait | 502 |
-| Time-out | Milliseconden dat een verbinding inactief mag zijn voordat deze wordt gesloten | 300 |
+## Instelbare opties
+
+| Naam van de optie | Beschrijving | Standaardwaarde |
+| --- | --- | --- |
+| Poort | De poort waarop de Modbus-server draait | 502 |
+| Max. aantal clients | Het maximale aantal clients dat verbinding kan maken, maximaal 50 | 10 |
+| Time-out | Na hoeveel seconden zonder verzoek verbreekt EMS-ESP de verbinding; van 100 tot 20.000 | 300 |

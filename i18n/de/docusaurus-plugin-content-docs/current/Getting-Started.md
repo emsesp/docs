@@ -1,7 +1,7 @@
 ---
 title: Getting Started
 id: Getting-Started
-sidebar_label: Übersicht
+sidebar_label: Overview
 sidebar_position: 1
 description: What you need to run EMS-ESP. An ESP32, a gateway on the EMS bus, and what the status LED is telling you.
 hide_table_of_contents: true
@@ -11,9 +11,9 @@ hide_table_of_contents: true
 
 EMS-ESP läuft auf einem ESP32 mit einem Gateway, das die Platine mit dem Heizungsbus verbindet. Das benötigen Sie, bevor Sie das Firmware-Flash durchführen.
 
-## Der Vorstand
+## Das Board
 
-Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). Unterstützt werden die Modelle ESP32, S2, S3, C3 und C6. Es werden Binärdateien für den ESP32 mit 4 MB (mit [some limitations](Installing#einschränkungen-bei-4-mb-platinen)), 16 MB und 16 MB mit PSRAM sowie für den ESP32-S3 mit 16 MB und PSRAM bereitgestellt. Andere Boards werden mit PlatformIO aus dem Quellcode kompiliert.
+Die Firmware läuft auf einem ESP32 von [Espressif](https://www.espressif.com/en/products/socs). Unterstützt werden die Modelle ESP32, S2, S3, C3 und C6. Es werden Binärdateien für den ESP32 mit 4 MB (mit [some limitations](Installing#limitations-on-4mb-boards)), 16 MB und 16 MB mit PSRAM sowie für den ESP32-S3 mit 16 MB und PSRAM bereitgestellt. Andere Boards werden mit PlatformIO aus dem Quellcode kompiliert.
 
 Bereits getestete Platinen sind unter [this discussion](https://github.com/emsesp/EMS-ESP32/discussions/839#discussioncomment-4493156) aufgeführt.
 
@@ -22,7 +22,6 @@ Bereits getestete Platinen sind unter [this discussion](https://github.com/emses
 Der ESP32 unterstützt EMS von sich aus nicht. Ein separater Schaltkreis übernimmt das Lesen und Schreiben auf dem Bus. [BBQKees Electronics](https://bbqkees-electronics.nl) vertreibt dieses Gateway, das bereits zum Flashen bereit ist.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start'}}>
-  <img src="/media/images/EMS-Gateway-S3.png" alt="EMS Gateway S3" width="300" />
   <img src="/media/images/EMS-Gateway-E32-V2.png" alt="EMS Gateway E32 V2" width="300" />
 </div>
 

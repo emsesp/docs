@@ -122,7 +122,7 @@ Use the **Search Settings** box at the top to find a setting quickly.
 - **Automatically check for firmware updates** looks for a newer version from time to time. Off by default. It doesn't install anything.
 - **Convert temperature values to Fahrenheit**. For our US friends.
 
-### EMS Bus
+### EMS Bus \{#ems-bus\}
 
 - **EMS Tx Mode** is how EMS-ESP sends telegrams on the EMS bus. Choose the mode that works best for your system and watch for Tx errors on the Status page or with `show ems` in the Console. A change works immediately.
   - `Off` sends nothing at all.
@@ -238,7 +238,7 @@ On ESP32 development boards there are often also pins marked RX and TX. However,
 
 Shows your version and installs updates. See [Upgrading the firmware](Upgrading).
 
-## Customizing Entities
+## Customizing Entities \{#customizing-entities\}
 
 **Modules > Customizations** lists all entities of a device, including those without a value. An entity without a value is supported by EMS-ESP but not by your boiler or thermostat, so it isn't shown on the Dashboard or in Home Assistant. From 3.10.0 only admins can change customizations.
 

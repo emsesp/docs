@@ -6,11 +6,11 @@ description: What the EMS-ESP Recovery App can do, how to install it, and how to
 
 # Herstel-app
 
-Vanaf 3.9.0 kan op printplaten met 16 MB of 32 MB flashgeheugen de EMS-ESP Recovery App worden geïnstalleerd. Het is een kleine, afzonderlijke firmware die in een eigen deel van het flashgeheugen staat (de `boot`-partitie), naast de twee partities die EMS-ESP bevatten (`app0` en `app1`). Als EMS-ESP niet meer opstart of als een firmware-update mislukt is, kun je met de Recovery App de gateway via een browser weer aan de praat krijgen, zonder deze via USB aan te sluiten. De 4 MB-kaarten hebben hier geen ruimte voor, zie [Limitations on 4MB boards](Installing#beperkingen-bij-4-mb-kaarten).
+Vanaf 3.9.0 kan op printplaten met 16 MB of 32 MB flashgeheugen de EMS-ESP Recovery App worden geïnstalleerd. Het is een kleine, afzonderlijke firmware die in een eigen deel van het flashgeheugen staat (de `boot`-partitie), naast de twee partities die EMS-ESP bevatten (`app0` en `app1`). Als EMS-ESP niet meer opstart of als een firmware-update mislukt is, kun je met de Recovery App de gateway via een browser weer aan de praat krijgen, zonder deze via USB aan te sluiten. De 4 MB-kaarten hebben hier geen ruimte voor, zie [Limitations on 4MB boards](Installing#limitations-on-4mb-boards).
 
 EMS-ESP 3.9.0 wordt geleverd met de Recovery App 1.0.0, en 3.10.0 met de Recovery App 1.1.0. Voor functies gemarkeerd met **[3.10.0]** is de Recovery App 1.1.0 vereist, zie [What's new in 3.10.0](#whats-new-in-3100).
 
-## Wat het kan
+## Wat het kan doen
 
 Nadat je je hebt aangemeld, toont de Recovery-app een dashboard waarop je het volgende kunt doen:
 
@@ -19,7 +19,7 @@ Nadat je je hebt aangemeld, toont de Recovery-app een dashboard waarop je het vo
 - **Firmware starten**: start het systeem opnieuw op met een van de geïnstalleerde EMS-ESP-firmwareversies. De tabel toont de versie en de installatiedatum van elke firmwareversie en geeft een waarschuwing als een firmwareversie eerder niet kon worden gestart.
 - **Fabrieksinstellingen herstellen**: alle EMS-ESP-instellingen wissen. Deze optie wordt niet weergegeven als het herstellen van de fabrieksinstellingen is uitgeschakeld in de EMS-ESP-instellingen.
   - **[3.10.0]** Ook de volledige bestandssysteempartitie en de crashdump worden gewist, zodat oude wachtwoorden en sleutels niet meer uit het flashgeheugen kunnen worden uitgelezen.
-- **[3.10.0] Crash-dump**: de dump van de laatste crash downloaden of wissen; zie [Reporting a crash](Crashes.md#reporting-a-crash). Dit gedeelte wordt alleen weergegeven als er een dump is.
+- **[3.10.0] Crash-dump**: de dump van de laatste crash downloaden of wissen; zie [Reporting a crash](Crashes.md#reporting-a-crash). Dit gedeelte wordt alleen weergegeven als er een dump beschikbaar is.
 
 Daarnaast wordt ook weergegeven waarom het is gestart, welke chip het bevat, met welk netwerk het is verbonden en welke firmwareversies er zijn geïnstalleerd.
 
@@ -27,7 +27,7 @@ De Recovery-app leest alleen de EMS-ESP-instellingen; deze worden nooit gewijzig
 
 ## Installeren en bijwerken
 
-Open **Instellingen > Versie** in de EMS-ESP-webinterface. Op kaarten die dit ondersteunen, is er een rij **Recovery App** met de geïnstalleerde versie, of "Niet geïnstalleerd". Klik op de installatieknop om de nieuwste versie van GitHub te downloaden. **[3.10.0]** Wanneer er een nieuwere versie beschikbaar is, kun je deze via dezelfde knop bijwerken en wordt in de rij aangegeven of de geïnstalleerde Recovery App een officiële build is. Je kunt het `EMS-ESP-Recovery-<version>-<chip>-16MB[+].bin`-bestand ook downloaden via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en het uploaden zoals normale firmware. Het installeren van de Recovery App zorgt er niet voor dat EMS-ESP opnieuw opstart en heeft geen invloed op je instellingen of de geïnstalleerde EMS-ESP-firmware.
+Open **Instellingen > EMS-ESP-firmware** (**Instellingen > Versie** vóór 3.10.0) in de EMS-ESP-webinterface. Op kaarten die dit ondersteunen, is er een rij **Recovery App** met de geïnstalleerde versie of de melding "Niet geïnstalleerd". Klik op de installatieknop om de nieuwste versie van GitHub te downloaden. **[3.10.0]** Wanneer er een nieuwere versie beschikbaar is, kun je deze via dezelfde knop bijwerken en geeft de regel aan of de geïnstalleerde Recovery App een officiële build is. Je kunt het `EMS-ESP-Recovery-<version>-<chip>-16MB[+].bin`-bestand ook downloaden via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en het uploaden zoals normale firmware. Het installeren van de Recovery App zorgt er niet voor dat EMS-ESP opnieuw opstart en heeft geen invloed op je instellingen of de geïnstalleerde EMS-ESP-firmware.
 
 De Recovery-app kan alleen via EMS-ESP worden geïnstalleerd, niet vanuit de Recovery-app zelf.
 
@@ -35,7 +35,7 @@ De Recovery-app kan alleen via EMS-ESP worden geïnstalleerd, niet vanuit de Rec
 
 De Recovery-app start:
 
-- wanneer je op **Opnieuw opstarten in de Recovery-app** klikt op de pagina **Instellingen > Versie**
+- wanneer je op **Opnieuw opstarten in de Recovery-app** klikt in **Instellingen > EMS-ESP-firmware**
 - Alleen in versie 3.9.x: als je de GPIO-knop ongeveer 10 seconden ingedrukt houdt, tenzij de fabrieksreset is uitgeschakeld in de EMS-ESP-instellingen. Vanaf 3.10.0 wordt er onmiddellijk een fabrieksreset uitgevoerd
 - automatisch, wanneer EMS-ESP na het opnieuw opstarten vijf keer achter elkaar crasht
 - automatisch, wanneer een nieuw geïnstalleerde firmware binnen de eerste 2 minuten vastloopt of opnieuw opstart en er geen eerdere firmwareversie is om naar terug te keren, zie [Firmware rollback](Upgrading.md#firmware-rollback)
@@ -47,7 +47,7 @@ De Recovery-app maakt gebruik van de netwerkinstellingen die door EMS-ESP zijn o
 - het maakt verbinding via Ethernet als dit op je bord is ingesteld, anders via wifi, waarbij het statische IP-adres wordt gebruikt als je dat hebt ingesteld. Open het in een browser met het gebruikelijke IP-adres of `http://<hostname>.local`.
 - er wordt ook altijd een toegangspunt gestart, dat is vernoemd naar je EMS-ESP-toegangspunt met de toevoeging `-recovery`, bijvoorbeeld `ems-esp-recovery`, met hetzelfde wachtwoord als dat van het toegangspunt. Maak hier verbinding mee en open `http://192.168.4.1`, of het IP-adres van het toegangspunt dat je in EMS-ESP hebt ingesteld.
 
-Meld u aan met een bestaande EMS-ESP-beheerdersgebruikersnaam en wachtwoord. Gastgebruikers kunnen zich niet aanmelden. Als de instellingen niet kunnen worden gelezen, bijvoorbeeld na een fabrieksreset, gebruik dan de fabrieksaanmelding `admin`. In dat geval is een fabrieksreset niet beschikbaar.
+Meld u aan met een bestaande EMS-ESP-beheerdersgebruikersnaam en wachtwoord. Gastgebruikers kunnen zich niet aanmelden. Als de instellingen niet kunnen worden gelezen, bijvoorbeeld na een fabrieksreset, gebruik dan de fabrieksaanmelding `admin`. In dat geval is een fabrieksreset niet mogelijk.
 
 **[3.10.0]** Na een aantal mislukte inlogpogingen vraagt de Recovery-app je om een paar minuten te wachten voordat je het opnieuw probeert.
 
@@ -57,7 +57,7 @@ Door de gateway opnieuw op te starten of uit en weer in te schakelen, blijft dez
 
 ## Wat is er nieuw in 3.10.0 \{#whats-new-in-3100\}
 
-De Recovery-app 1.1.0, uitgebracht samen met EMS-ESP 3.10.0, voegt het volgende toe:
+De Recovery-app 1.1.0, uitgebracht samen met EMS-ESP 3.10.0, biedt de volgende extra functies:
 
 - een controle of de geüploade firmware een officiële EMS-ESP-build is, met de optie "Toch installeren" voor een aangepaste build
 - het gedeelte **Crash Dump**, met een overzicht van de crash en knoppen om de dump te downloaden of te wissen
@@ -68,7 +68,7 @@ De Recovery-app 1.1.0, uitgebracht samen met EMS-ESP 3.10.0, voegt het volgende 
 
 :::warning[Werk de Recovery-app bij na het upgraden naar 3.10.0]
 
-Vanaf 3.10.0 slaat EMS-ESP wachtwoorden op in gehasht vorm. De Recovery App 1.0.0 van 3.9.0 kan deze niet lezen, dus je gebruikelijke beheerderswachtwoord werkt daar niet meer. Nadat u EMS-ESP hebt geüpgraded naar 3.10.0, moet u de Recovery App bijwerken via **Instellingen > Versie**.
+Vanaf 3.10.0 slaat EMS-ESP wachtwoorden op in gehasht vorm. De Recovery App 1.0.0 van 3.9.0 kan deze niet lezen, waardoor je gebruikelijke beheerderswachtwoord daar niet meer werkt. Nadat u EMS-ESP hebt geüpgraded naar 3.10.0, moet u de Recovery App bijwerken via **Instellingen > EMS-ESP-firmware**.
 
 Als je niet kunt inloggen op de Recovery App 1.0.0, gebruik dan de volledige opgeslagen hash, beginnend met `$pbkdf2-sha256$`, als wachtwoord. Het consolecommando `show users` in EMS-ESP geeft dit weer, zie [Going back to an older version](Upgrading.md#going-back-to-an-older-version). Als EMS-ESP helemaal niet opstart, flash het dan via USB met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
 

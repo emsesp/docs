@@ -6,81 +6,113 @@ description: Solutions to common EMS-ESP problems including installation, connec
 
 # Problemen oplossen
 
-Hieronder vind je antwoorden op enkele veelvoorkomende problemen.
+Hieronder vindt u oplossingen voor een aantal veelvoorkomende problemen.
 
-## Problemen met de firmware-installatie
+## Problemen bij het installeren van firmware
 
 ### Kan niet uploaden via de webinterface
 
-Als u de firmware uploadt via de webinterface en u ziet de foutmelding "Invalid file extension or incompatible bin file" (Ongeldige bestandsextensie of incompatibel bin-bestand), controleer dan of u het juiste binaire firmwarebestand gebruikt dat overeenkomt met uw bord en ESP32-chipset. Als dat klopt, kan het zijn dat de firmware te groot is voor de opstartpartitie, wat het geval kan zijn als je in bepaalde situaties van 3.6.5 naar 3.7.0 gaat. De oplossing is om een van de flashtools te gebruiken.
+Als je de melding "Uploaden mislukt: verkeerd bestandstype of firmware voor een ander bord" ziet, controleer dan of het firmwarebestand overeenkomt met je bord en de ESP32-chip. Zie [how the firmware files are named](Installing#hoe-de-binaire-firmwarebestanden-worden-benoemd).
 
-### Web Interface toont oude gegevens of fouten in browser na een update
+Als het bestand in orde is, kan het zijn dat de firmware te groot is voor de partitie, bijvoorbeeld wanneer je een upgrade uitvoert van 3.6.5 naar 3.7.0. In dat geval [flash it over USB](Installing#de-firmware-handmatig-flashen).
 
-Dit wordt veroorzaakt doordat de browser de oude bestanden cacht. U kunt dit oplossen door de cache van de browser te wissen en de pagina opnieuw te laden. CTRL-R of CMD-R of F5 op de meeste browsers.
+Vanaf 3.10.0 vraagt firmware die geen officiële EMS-ESP-build is om bevestiging voordat deze wordt geïnstalleerd. Zie [Official and custom builds](Upgrading#official-and-custom-builds).
 
-### EMS-ESP slaagt er niet in verbinding te maken met een verborgen WiFi-netwerk
+### De oude firmware is na een update weer terug
 
-Er is een bekend probleem met sommige WiFi-routers (bijv. Unifi) dat verborgen netwerken niet worden ondersteund met de ESP32. Probeer verbinding te maken met het netwerk via de BSSID-naam (soms het MAC-adres van het toegangspunt).
+Vanaf 3.10.0 kan EMS-ESP terugkeren naar de vorige versie als de nieuwe firmware binnen de eerste 2 minuten crasht of de stroom uitvalt. Dit werkt alleen als de 3.10.0-bootloader is geïnstalleerd. Zie [Firmware rollback](Upgrading#firmware-rollback).
+
+### De webinterface toont na een update verouderde gegevens of er treden fouten op in de browser
+
+Dit komt doordat de browser de oude bestanden in de cache opslaat. Om dit te verhelpen, moet je de cache van de browser leegmaken en de pagina opnieuw laden. In de meeste browsers doe je dit met CTRL-R, CMD-R of F5.
+
+### EMS-ESP kan geen verbinding maken met een verborgen wifi-netwerk
+
+Sommige wifi-routers (bijvoorbeeld Unifi) hebben een bekend probleem met verborgen netwerken en de ESP32. Voer de naam van het netwerk in als SSID en het MAC-adres van het toegangspunt als BSSID in onder **Instellingen > Netwerk**.
 
 ## Stabiliteit
 
-### EMS-ESP kan geen verbinding maken met de WiFi
+### EMS-ESP kan geen verbinding maken met het wifi-netwerk
 
-De EMS-ESP staat waarschijnlijk in Access Point-modus. Zoek naar een wifi SSID `ems-esp`, maak hiermee verbinding en open een browser naar 'http://192.168.4.1'. Als je een wifi-client hebt geconfigureerd, heeft je router een IP-adres toegewezen via DHCP. Je zou dan verbinding moeten kunnen maken via https://ems-esp of https://ems-esp.local.
+EMS-ESP maakt alleen verbinding met 2,4 GHz wifi-netwerken. Als het geen verbinding kan maken, start het zijn eigen toegangspunt, tenzij je dat hebt uitgeschakeld:
 
-Op borden met Ethernet wordt Ethernet uitgeschakeld als er een WiFi-SSID bestaat. Als je Ethernet wilt gebruiken, moet je deze instelling wissen.
+1. Maak verbinding met het wifi-netwerk `ems-esp` en open `http://192.168.4.1` in een browser.
+2. Controleer de wifi-instellingen onder **Instellingen > Netwerk**.
+3. Zodra EMS-ESP is aangesloten, open je `http://ems-esp` of `http://ems-esp.local`, of zoek je het IP-adres ervan op in je router.
 
-### De LED knippert constant
+Als je geen verbinding kunt maken met het toegangspunt, dubbelklik dan op de knop op de gateway. Hierdoor wordt de wifi-naam gewist, zodat EMS-ESP het toegangspunt start.
 
-Een snelle puls van de LED betekent dat het systeem opstart of in de installatiemodus staat. Maak verbinding via WiFi met het Access Point (`ems-esp`) om de configuratie te voltooien.
+Op kaarten met Ethernet probeert EMS-ESP eerst verbinding te maken via Ethernet en schakelt het over op wifi als er geen Ethernet-verbinding is.
 
-Een langzame puls betekent dat er geen WiFi-verbinding is of dat EMS-ESP niet kan lezen van de EMS-bus. Ga in dit geval naar de webinterface en probeer een andere Tx Mode-instelling.
+### Het LED-lampje knippert continu
 
-Zie voor meer informatie over wat de knipperende LED's betekenen het gedeelte [Getting Started](Getting-Started.md).
+De LED knippert een korte reeks keer wanneer er niets is aangesloten. Een gewone LED knippert even vaak, maar dan zonder de kleuren.
+
+| Signalen | Betekenis | Wat te doen |
+| --- | --- | --- |
+| Eén blauw | Geen verbinding met de EMS-bus | Controleer de kabel, de EMS Tx-modus en het bordprofiel. Zie [EMS Bus is not connecting](#de-ems-bus-maakt-geen-verbinding) |
+| Twee rode | Geen netwerkverbinding | Zie [EMS-ESP can not connect to the WiFi](#ems-esp-kan-geen-verbinding-maken-met-het-wifi-netwerk) |
+| Twee rode, één blauwe | Geen EMS-bus en geen netwerk | Dit is normaal gedurende de eerste paar seconden na een herstart. Als dit blijft aanhouden, controleer dan het bordprofiel |
+| Snel geel | De knop is lang genoeg ingedrukt gehouden voor een fabrieksreset | Alle instellingen worden na 5 seconden gewist |
+
+Zie [the status LED](Getting-Started#de-status-led) voor meer informatie.
 
 ### EMS-ESP start vaak opnieuw op
 
-Een gezond gateway/interface bord met EMS-ESP zou lange tijd probleemloos moeten werken zonder spontaan opnieuw op te starten, dus als het jouwe met willekeurige tussenpozen opnieuw opstart, dan is er iets niet in orde.
+Een goed functionerend gateway/interface-bord waarop EMS-ESP draait, zou lange tijd probleemloos moeten werken zonder spontaan opnieuw op te starten. Als jouw bord dus met willekeurige tussenpozen vanzelf opnieuw opstart, is er iets niet in orde.
 
-Registreer hoe vaak het crasht en of er een verband is met activiteit op het netwerk (bijvoorbeeld wifi of mqtt die opnieuw verbinding maakt) of iets incoming/outgoing aan een van de EMS-apparaten. Een goede manier om dit te zien is om Home Assistant of een eenvoudige MQTT Verkenner te gebruiken om de up-tijd van het systeem te bekijken.
+Noteer hoe vaak het systeem crasht en of er een verband bestaat met activiteit op het netwerk (bijvoorbeeld het opnieuw verbinden via wifi of MQTT) of iets incoming/outgoing met een van de EMS-apparaten. Een goede manier om dit op te merken is door Home Assistant of de eenvoudige MQTT Explorer te gebruiken om de uptime van het systeem in de gaten te houden.
 
-Dingen die je moet controleren:
+Op de **Status**-pagina wordt de reden voor de laatste herstart weergegeven, bijvoorbeeld een crash, een watchdog of een brownout. Een brownout duidt op een stroomprobleem. Zie [What to do when EMS-ESP crashes](Crashes) na een crash.
 
-#### Het kan stroomgerelateerd zijn
+Vanaf 3.10.0 start EMS-ESP zichzelf opnieuw op als het ongeveer 2 minuten vastgelopen is. In het systeemlogboek verschijnt dan `Restarted because the main loop was stuck`.
 
-- Schakel de gateway uit en controleer of de bedrading goed is aangesloten. Controleer of de ESP32, DC-DC converter en eventuele jumpers op de gateway goed op hun connectoren zitten.
-- Probeer de gateway te voeden via de USB-aansluiting van de ESP32 (kijk in de [wiki](https://bbqkees-electronics.nl/wiki/) hoe je dit op jouw specifieke gateway-model doet). Als de herstarts stoppen, dan is er een probleem met de externe voedingsbron (BUS of service jack) of de DC-DC converter in de gateway.
-- Als je WiFi gebruikt, probeer dan de WiFi Tx Power te verlagen naar 10 dBm op de `Network Settings` pagina en kijk of dat helpt.
+Te controleren punten:
 
-#### Het kan met het geheugen te maken hebben
+#### Het kan te maken hebben met de stroomvoorziening
 
-De ESP32 heeft zeer beperkt RAM, verdeeld tussen de run-time stack en de heap. De heap kan snel gefragmenteerd raken, waardoor de maximale grootte van een buffer afneemt, en we gebruiken HEEL VEEL buffers om al die mooie JSON-bestanden klaar te maken voor verzending naar MQTT en om de webpagina's te vullen. Als de ESP32 niet meer beschikbaar is, start hij zichzelf gewoon opnieuw op. Dingen om te controleren:
+- Schakel de gateway uit en controleer of alle kabels goed zijn aangesloten. Controleer of de ESP32, de DC-DC-omvormer en eventuele jumpers op de gateway goed in hun aansluitingen zitten.
+- Probeer de gateway via de USB-aansluiting van de ESP32 van stroom te voorzien (raadpleeg de [wiki](https://bbqkees-electronics.nl/wiki/) voor instructies over hoe je dit bij jouw specifieke gateway-model moet doen). Als de herstarts dan ophouden, is er een probleem met de externe stroombron (BUS of serviceaansluiting) of met de DC-DC-omvormer in de gateway.
+- Als je via wifi verbonden bent, probeer dan een lager **Tx-vermogen** in te stellen onder **Instellingen > Netwerk**, bijvoorbeeld ongeveer 10 dBm, en kijk of dat helpt.
 
-- Als de WebUI toegankelijk is, ga dan naar `Status->Hardware` en kijk naar de Heap. Als het vrije geheugen lager is dan 90 KB of de maximale toewijzing lager dan 45 KB, dan kan dat een probleem zijn en moet u services uitschakelen, het opnieuw proberen en dit melden. Begin met het een voor een uitschakelen van mDNS en SysLog (indien actief) en kijk of dat helpt.
-- Zorg ervoor dat de Max. Buffergrootte van het systeemlogboek in `Status->System Log` op zijn laagst (25) staat.
-- Elk netwerkprotocol (Ethernet, Wifi, AP) verbruikt geheugen. Als je alleen Ethernet gebruikt (bijvoorbeeld een BBQKees E32 Gateway) schakel dan WiFi en het Access Point uit (gebruik een lege WiFI ssid).
-- Als u veel EMS-entiteiten hebt, gebruikt u de pagina Aanpassingen en stelt u alle ongebruikte entiteiten (weergegeven door een lege waarde) in op "verwijderen uit geheugen".
+#### Het kan te maken hebben met het geheugen
 
-#### Het kan codegerelateerd zijn
+De ESP32 heeft zeer beperkt RAM-geheugen, dat verdeeld is over de runtime-stack en de heap. De heap kan snel gefragmenteerd raken, waardoor de maximale grootte van een buffer afneemt, en we gebruiken HEEL VEEL buffers om al die mooie JSON-bestanden voor te bereiden voor verzending naar MQTT en het vullen van de webpagina's. Wanneer de ESP32 geen beschikbare geheugenruimte meer heeft, zal hij zichzelf gewoon opnieuw opstarten. Te controleren zaken:
 
-- Ga naar `Status->System Log` en stel `Log Level` in op `INFO`. Dit zorgt ervoor dat je bij de volgende herstart het logboek bovenaan ziet staan. Het zal iets laten zien dat lijkt op `2022-12-30 11:58:02.000    INFO 0:      [emsesp]     Last system reset reason Core0: Software reset CPU, Core1: Software reset CPU`.
-- En tenslotte, als geen van bovenstaande werkt, dan is het probleem de core die de inkomende telegrammen verwerkt. Probeer wat logs op te vangen vlak voordat het crasht (SysLog gebruiken is hier goed voor) en post de informatie in een nieuw GitHub probleem.
+- Ga naar **Status > Hardware** en bekijk de Heap. Als er weinig vrij geheugen is, schakel dan de diensten die je niet gebruikt, zoals mDNS en SysLog, één voor één uit en kijk of dat helpt. Bij minder dan 60 KB vrij geheugen (inclusief PSRAM) stopt EMS-ESP met publiceren naar MQTT en registreert het `Publish failed: low memory`.
+- Bij kaarten met PSRAM moet je de **Max. buffergrootte** in **Status > Systeemlogboek** instellen op de laagste waarde (25). Kaarten zonder PSRAM passen deze waarde zelf aan.
+- Elk netwerkprotocol (Ethernet, wifi, toegangspunt) neemt geheugen in beslag. Als je alleen Ethernet gebruikt, laat het wifi-SSID-veld dan leeg.
+- Als u veel EMS-entiteiten hebt, ga dan naar de pagina ‘Aanpassingen’ en stel ongebruikte entiteiten (herkenbaar aan een lege waarde) in op ‘uit het geheugen verwijderen’.
+
+#### Het zou aan de code kunnen liggen
+
+- Ga naar **Status > Systeemlogboek** en stel het **logboekniveau** in op `INFO`, de standaardinstelling. Na het opnieuw opstarten is een van de eerste berichten `Last system reset reason`.
+- Als geen van de bovenstaande oplossingen werkt, probeer dan het logbestand vast te leggen vlak voordat het programma crasht (SysLog is hiervoor geschikt) en meld dit zoals beschreven in [Reporting a crash](Crashes#reporting-a-crash).
 
 ### EMS-ESP reageert niet meer
 
-Als de EMS-ESP niet meer reageert en je geen toegang krijgt tot de WebUI, volg dan deze stappen:
+Als de EMS-ESP niet meer reageert en u geen toegang hebt tot de WebUI, volgt u deze stappen:
 
-- Controleer je netwerkrouter om te zien of ems-esp nog actief is. Als je een Mesh van WiFi-toegangspunten gebruikt, kan het zijn dat deze naar een nieuwe locatie zijn verplaatst of van WiFi-kanaal zijn gewisseld. De work-around hiervoor is het instellen van een BSSID in EMS-ESP (alleen WiFI).
-- Kijk naar de on-board LED, als je die niet hebt uitgeschakeld. Als de LED knippert of constant brandt, betekent dit dat EMS-ESP nog steeds actief is.
-- Controleer vervolgens de EMS-ESP services. Kun je Telnet gebruiken op poort 25 om toegang te krijgen tot de Console? Worden er nog steeds MQTT-berichten verzonden, indien ingeschakeld?
-- Als je de Ethernet-poort gebruikt, zie je dan de LED op de poort knipperen om verkeer in en uit te laten gaan?
-- Als EMS-ESP zichzelf opnieuw heeft opgestart, controleer dan de systeemlogboeken voor de Reset Reden. Dit zal een van de eerste berichten zijn. Zie hierboven.
-- Sluit het bord aan op een computer via USB, zonder opnieuw op te starten na het uitschakelen van EMS-ESP en ga naar de seriële console om te zien of er fouten zijn.
-- Log tenslotte een GitHub probleem in met de [Support Information](Support) en details van je opstelling.
+- Controleer je netwerkrouter om te zien of ems-esp nog actief is. Als je een mesh-netwerk van wifi-toegangspunten gebruikt, is het mogelijk dat het naar een nieuwe locatie is verplaatst of van wifi-kanaal is gewisseld. Je kunt dit oplossen door een BSSID in te stellen in EMS-ESP (alleen wifi).
+- Kijk naar het LED-lampje op het bord, als je dit niet hebt uitgeschakeld. Als het LED-lampje knippert of continu brandt, betekent dit dat EMS-ESP nog steeds actief is.
+- Controleer vervolgens de EMS-ESP-diensten. Heb je via telnet op poort 23 toegang tot [Console](Console), als je die hebt ingeschakeld? Worden er nog steeds MQTT-berichten verzonden, als deze functie is ingeschakeld?
+- Als je de ethernetpoort gebruikt, zie je dan dat het lampje op de poort knippert om aan te geven dat er gegevens in en uit gaan?
+- Als EMS-ESP zichzelf opnieuw heeft opgestart, controleer dan de reden voor de laatste herstart. Zie [above](#ems-esp-start-vaak-opnieuw-op).
+- Sluit het bord via USB aan op een computer, zonder de EMS-ESP opnieuw op te starten na het uitschakelen, en open de seriële console om te controleren of er fouten zijn.
+- Maak ten slotte een GitHub-issue aan met de [Support Information](Support) en de details van je configuratie.
 
-### U bent het beheerderswachtwoord vergeten
+### Je bent het beheerderswachtwoord vergeten
 
-Als je het beheerderswachtwoord vergeten bent, kun je het opnieuw instellen via de console met het commando `set admin password`.
+Als er nog een beheerdersgebruiker is, log dan in op de WebUI als die gebruiker en wijzig het wachtwoord onder **Instellingen > Beveiliging > Gebruikers**.
+
+Als dat niet het geval is, moet je vanuit 3.10.0 alle instellingen wissen en EMS-ESP opnieuw instellen:
+
+- Voer een [factory reset](FAQ#hoe-zet-je-de-ems-esp-terug-naar-de-fabrieksinstellingen) uit met de knop op de gateway.
+- Als er geen knop is of als het terugzetten naar de fabrieksinstellingen is uitgeschakeld, wis dan de flash via USB met `esptool erase-flash` en vervolgens met [flash the firmware again](Installing#de-firmware-handmatig-flashen).
+
+De console kan hier niets aan doen, omdat `su` ook het wachtwoord van een beheerdersgebruiker nodig heeft.
+
+Vóór 3.10.0 kun je nog steeds een nieuw wachtwoord instellen in de [Console](Console), als je het `su`-wachtwoord kent (`ems-esp-neo`, tenzij je het hebt gewijzigd):
 
 ```sh
 ems-esp:$ su
@@ -91,123 +123,123 @@ ems-esp:# set admin password
 
 ### Niet alle EMS-apparaten worden herkend
 
-Experimenteer met het wijzigen van de waarde Tx Mode op de pagina Instellingen. De standaard EMS werkt voor oudere EMS1.0 systemen, EMS2 of EMSPlus systemen en HT3 voor Junkers/Worcester die het Heatronics protocol gebruiken.
+Probeer een andere **EMS Tx-modus** in **Instellingen > Toepassing**. De standaardinstelling is `Auto`, waarmee je kunt kiezen tussen `EMS`, `EMS+` en `HT3`. Je kunt er ook zelf een kiezen: `EMS` voor oudere EMS1.0-systemen, `EMS+` voor EMS2- en EMS+-systemen, en `HT3` voor Junkers/Worcester met het Heatronics-protocol. `Hardware` werkt alleen op sommige systemen. Zie [EMS Bus](Configuring#ems-bus).
 
-Als je EMS-apparaten hebt die mogelijk nog niet worden ondersteund door EMS-ESP, gebruik dan `scan` of `scan deep` in de console om hun details te achterhalen en plaats vervolgens een onderhoudsprobleem op GitHub. Onthoud dat het `su` wachtwoord standaard `ems-esp-neo` is, tenzij dit is gewijzigd via de console (`passwd`) of in de WebUI (`Security->Security Settings`). Bijvoorbeeld:
+Als je EMS-apparaten hebt die mogelijk nog niet door EMS-ESP worden ondersteund, gebruik dan `scan` uit de [Console](Console) om de details ervan te achterhalen en dien vervolgens een verzoek tot verbetering in op GitHub. Hiervoor heb je [admin rights](Console#admin-rights) nodig. Bijvoorbeeld:
 
 ```sh
-ems-esp:$ su
-Password:
-000+00:01:38.291 N 0: [shell] Admin session opened on console
 ems-esp:# scan
-000+00:01:41.034 N 1: [emsesp] Unrecognized EMS device (device ID 0x08, product ID 123). Please report on GitHub.
+000+00:01:41.034 N 1: [emsesp] Unrecognized EMS device (deviceID 0x08, productID 123). Please report on GitHub.
 ems-esp:#
 ```
 
-Als je de EMS-gegevens wilt zien binnenkomen, gebruik dan de opdracht `watch`. Zie [Console](Console#het-ems-verkeer-bewaken).
+Als je de binnenkomende EMS-gegevens wilt bekijken, gebruik dan het `watch`-commando. Zie [Console](Console#het-ems-verkeer-monitoren).
 
-### Ik mis bepaalde gegevens van een EMS-apparaat
+### Er ontbreken bepaalde gegevens van een EMS-apparaat
 
-Als er gegevens ontbreken, hebben we uw hulp nodig om onze database uit te breiden. Probeer te achterhalen welk telegram de gegevens zou kunnen bevatten door de wijziging door te voeren op het apparaat (bijv. ketel of thermostaat) terwijl EMS-ESP actief is en kijk naar het systeemlogboek in de traceermodus om te zien welke commando's worden verzonden en wat de nieuwe waarden zijn van binnenkomende telegrammen.
+Als er gegevens ontbreken, hebben we hier uw hulp nodig om onze database uit te breiden. Probeer te achterhalen welk telegram de gegevens zou kunnen bevatten door de wijziging door te voeren op het apparaat (bijv. de ketel of thermostaat) waarop EMS-ESP draait, en kijk in de systeemlogboek in de Trace-modus om te zien welke commando's worden verzonden en wat de nieuwe waarden zijn in de binnenkomende telegrammen.
 
-Als je het telegram hebt gelokaliseerd, zoek dan de offset en gebruik de `Custom Entities` pagina in de WebUI om een nieuwe entiteit te maken die je vervolgens kunt testen. Let op de maateenheid. Maak dan een screenshot van dit scherm en post het in een nieuw GitHub issue, samen met een geschikte 'lange' naam en een 'korte' naam in het Engels en je moedertaal, zodat we het snel kunnen implementeren in de code.
+Zodra je het telegram hebt gevonden, zoek je de offset op en gebruik je de `Custom Entities`-pagina in de WebUI om een nieuwe entiteit aan te maken die je vervolgens kunt testen. Let goed op de maateenheid. Maak vervolgens een screenshot van dit scherm en plaats dit in een nieuwe GitHub-issue, samen met een geschikte ‘lange’ naam en een ‘korte’ naam in het Engels en je moedertaal, zodat we dit snel in de code kunnen implementeren.
 
-Merk op dat niet alle EMS-apparaten toestaan dat hun gegevens worden gepubliceerd op de EMS-bus, bijvoorbeeld de slimme thermostaten zoals de Nefit Easy en Buderus Easy Control CT200 die alleen de huidige kamer- en setpointtemperaturen verzenden als alleen-lezen attributen.
+Houd er rekening mee dat niet alle EMS-apparaten toestaan dat hun gegevens op de EMS-bus worden gepubliceerd. Dit geldt bijvoorbeeld voor slimme thermostaten zoals de Nefit Easy en de Buderus Easy Control CT200, die alleen de huidige kamer- en insteltemperatuur als alleen-lezen-attributen doorgeven.
 
-Zie dit artikel over [Decoding EMS Telegrams](FAQ#wat-is-een-ems-telegram) voor meer informatie.
+Zie dit artikel op [Decoding EMS Telegrams](FAQ#wat-is-een-ems-telegram) voor meer informatie.
 
 ### Veel Rx-fouten
 
-Het is heel gebruikelijk om een paar waarschuwingen in het logboek te zien over onvolledige telegrammen. Dit kan het gevolg zijn van interferentie op de lijn, onvoldoende vermogen of een verkeerde Tx Mode. De waarschuwingen zijn meestal onschuldig omdat EMS-ESP zal wachten op de volgende uitzending of zal blijven proberen om het telegram op te halen. Als je een Rx-kwaliteit van minder dan 80% ziet, probeer het dan:
+Een paar onvolledige telegrammen zijn normaal en onschadelijk, omdat EMS-ESP wacht op de volgende uitzending of het telegram opnieuw ophaalt. Vanaf 3.10.0 worden ze alleen op trace-niveau in het logboek weergegeven. Als meer dan 5% onvolledig is, verschijnt de waarschuwing `Poor EMS bus Rx quality` in het logboek. Dit kan te wijten zijn aan storing op de lijn, onvoldoende stroom of een verkeerde zendmodus. Probeer het volgende:
 
-- een andere Tx-modus, bijvoorbeeld schakelen tussen EMS+ en EMS.
-- voeding van de EMS-ESP via USB of service-jack. We hebben voorbeelden gezien waarbij een ruisende of falende DC-voeding RX Fail of onvolledige telegrammen kan veroorzaken en het proberen van USB-voeding (controleer hoe over te schakelen op USB-voeding in de [BBQKees wiki](https://bbqkees-electronics.nl/wiki/)) kan helpen om dit op te sporen.
-- storingen op de buslijn van emc, reflecties, andere apparaten verwijderen. Sluit de EMS-ESP aan op een ander apparaat op de bus. Over het algemeen is een niet eerder aangesloten bus-uitgang op een apparaat zoals MM100 beter dan een gesplitste aansluiting op een reeds gebruikte connector.
+- een andere zendmodus, bijvoorbeeld schakelen tussen EMS+ en EMS.
+- het EMS-ESP-systeem van stroom voorzien via USB of de service-aansluiting. We hebben voorbeelden gezien waarbij een storingsgevoelige of defecte gelijkstroomvoeding kan leiden tot een ‘RX Fail’-melding of onvolledige telegrammen; het gebruik van USB-voeding (zie de instructies voor het overschakelen naar USB-voeding in de [BBQKees wiki](https://bbqkees-electronics.nl/wiki/)) kan helpen om de oorzaak hiervan op te sporen.
+- het wegnemen van storingen op de buslijn veroorzaakt door EMC, reflecties en andere apparaten. Sluit de EMS-ESP aan op een ander apparaat op de bus. Over het algemeen is een voorheen niet-aangesloten bus-uitgang op een apparaat zoals de MM100 beter dan een gesplitste aansluiting op een reeds gebruikte connector.
 
-### EMS-bus maakt geen verbinding
+### De EMS-bus maakt geen verbinding
 
-Als je de EMS-draden gebruikt, is op sommige systemen de volgorde belangrijk. Probeer ze om te wisselen!
+Als je de EMS-kabels gebruikt, is de volgorde bij sommige systemen van belang. Probeer ze eens om te wisselen!
 
-Een BBQKees Gateway is DCE en de ESP32's zijn DTE, dus je moet TX(esp)-TX(gateway) en RX-RX aansluiten. TX op de ESP32 is het verzenden van gegevens, TX op de gateway is de ingang voor het verzenden van gegevens naar de ems-bus. Let op: een gekruiste (nullmodem) verbinding wordt alleen gebruikt voor DTE-DTE verbindingen.
+Een BBQKees-gateway is een DCE en de ESP32’s zijn DTE, dus je moet TX(esp)-TX(gateway) en RX-RX met elkaar verbinden. TX op de ESP32 verzendt gegevens; TX op de gateway is de ingang voor het verzenden van gegevens naar de ems-bus. Let op: een gekruiste (nullmodem) verbinding wordt alleen gebruikt voor DTE-DTE-verbindingen.
 
-De meest voorkomende bedradingsfout is echter dat wanneer mensen het interfacebord aansluiten op een ESP32-module, ze het aansluiten op de pennen TX en RX op de ESP32-module. Als je niet zeker weet welke pinnen je moet gebruiken, ga dan naar EMS-ESP Settings, selecteer het Interface Board Profile voor je bord en selecteer 'Custom' om de standaard toegewezen GPIO's te bekijken.
+De meest voorkomende bedradingsfout is echter dat mensen, wanneer ze de interfacekaart op een ESP32-module aansluiten, deze verbinden met de pinnen die op de ESP32-module zijn gemarkeerd als TX en RX. Als je niet zeker weet welke pinnen je moet gebruiken, ga dan naar **Instellingen > Toepassing**, selecteer het bordprofiel voor je bord en selecteer vervolgens `Custom` om de standaard GPIO's te bekijken. `Custom` wordt alleen weergegeven wanneer **Ontwikkelaarsmodus** is ingeschakeld.
 
-### Een waarde wijzigen op een EMS-apparaat werkt niet
+### Het wijzigen van een waarde op een EMS-apparaat lukt niet
 
-Als je merkt dat setting/writing een EMS-apparaatwaarde geen effect heeft, stel dan in de WebUI het System Log-niveau in op DEBUG en herhaal de actie, waarbij je eventuele fouten of waarschuwingen in het System Log opmerkt. Voor een grondigere analyse gebruik je de Telnet Console, `su`, dan `log debug` en herhaal je de actie met het `call` commando. Post de uitvoer naar een nieuw GitHub issue zoals beschreven in de [Support Section](Support).
+Als je merkt dat setting/writing een waarde van een EMS-apparaat geen effect heeft, stel dan via de WebUI het systeemlogboekniveau in op DEBUG en herhaal de handeling, waarbij je let op eventuele fouten of waarschuwingen in het systeemlogboek. Voor een grondigere analyse gebruik je de [Console](Console) in combinatie met [admin rights](Console#admin-rights), typ je `log debug` en herhaal je de handeling met het `call`-commando. Plaats de uitvoer in een nieuwe GitHub-issue zoals beschreven in de [Support Section](Support).
 
-Merk op dat op sommige systemen met bijvoorbeeld een gateway of controller aangesloten, elke verandering zal worden gereset of overschreven. Dit is gewoon het gedrag van de andere mastercontrollers en we kunnen er niet veel aan doen.
+Let op: op sommige systemen waarop bijvoorbeeld een gateway of controller is aangesloten, worden wijzigingen teruggedraaid of overschreven. Dit is gewoon hoe de andere hoofdcontrollers werken en daar kunnen we niet veel aan doen.
 
-### Een waarde wijzigen werkt eerst, maar wordt daarna teruggezet naar de oorspronkelijke waarde
+### Het wijzigen van een waarde lukt in eerste instantie, maar de waarde wordt daarna weer teruggezet naar de oorspronkelijke waarde
 
-In sommige scenario's kan het voorkomen dat EMS-wijzigingen worden overschreven of genegeerd door een ander aangesloten EMS-apparaat. Bijvoorbeeld wanneer `heatingactivated` wordt gebruikt om de verwarming uit te schakelen. Een oplossing hiervoor is om elke paar seconden een 0 naar `boiler/selflowtemp` te sturen.
+In bepaalde situaties kan het voorkomen dat EMS-wijzigingen worden overschreven of genegeerd door een ander aangesloten EMS-apparaat. Bijvoorbeeld wanneer `heatingactivated` wordt gebruikt om de verwarming uit te schakelen. Een oplossing hiervoor is om `boiler/heatingoff` in te schakelen. EMS-ESP verstuurt dan elke minuut een waarde van 0 als aanvoertemperatuur. Zie [Force Heating Off](Special-Functions#force-heating-off).
 
-Bepaalde ketels met handmatige temperatuur knobs/dials zullen alle EMS-ESP-instellingen opheffen. Als u een temperatuurwaarde wilt wijzigen via EMS-ESP, zorg er dan voor dat de waarde die u verstuurt lager is dan de waarde waarop de ketel psychisch is ingesteld via de draaiknop. De ketel zal zichzelf elke 2 minuten resetten naar de ingestelde waarde, dus gebruik EMS-ESP's Scheduler om de temperatuurwaarde automatisch elke minuut te resetten.
+Bepaalde ketels met een handmatig ingestelde temperatuur knobs/dials hebben voorrang op alle instellingen van de EMS-ESP. Als je een temperatuurwaarde via de EMS-ESP wilt wijzigen, zorg er dan voor dat de waarde die je verstuurt lager is dan de waarde waarop de ketel fysiek is ingesteld via de draaiknop. De ketel stelt zichzelf elke 2 minuten opnieuw in op de ingestelde waarde, dus gebruik de Scheduler van EMS-ESP om de temperatuurwaarde elke minuut automatisch opnieuw in te stellen.
 
-### Er worden onjuiste waarden van een specifiek apparaat weergegeven
+### Er worden onjuiste waarden weergegeven van een bepaald apparaat
 
-Als je merkt dat bepaalde waarden onjuist worden weergegeven, hetzij in de WebUI, Console of MQTT, help ons dan dit te corrigeren door een GitHub probleem te loggen, samen met de verwachte waarde. Als er gevraagd wordt om debug-informatie te geven, ga dan naar de Telnet console en doe
+Als je merkt dat bepaalde waarden onjuist worden weergegeven, hetzij in de WebUI, de console of via MQTT, help ons dan alstublieft dit te corrigeren door een GitHub-issue aan te maken, samen met de verwachte waarde. Wanneer je wordt gevraagd om debug-informatie te verstrekken, ga dan naar de [Console](Console), zorg ervoor dat je [admin rights](Console#admin-rights) hebt en typ
 
 ```sh
-% su
-% log trace
+ems-esp:# log trace
 ```
 
-en dan een `read` of `watch`, bijvoorbeeld `read 21 2D8` om alle gegevens van HC2 op een MM100 Mix weer te geven.
+en vervolgens ofwel een `read` of `watch`, bijvoorbeeld `read 21 2D8` om alle gegevens van HC2 weer te geven op een Mixing MM100.
 
-## Temperatuursensoren
+## Temperatuursensoren \{#temperature-sensors\}
 
 ### Ongebruikelijke sensorwaarden
 
-Als je ongebruikelijke metingen van de Dallas-sensor ziet (gekke negatieve temperaturen, plotselinge pieken in de metingen enz:
+Als je ongebruikelijke meetwaarden van de Dallas-sensor waarneemt (extreem lage temperaturen, plotselinge pieken in de meetwaarden enz.), controleer dan het volgende:
 
-- Bedrading naar de JST-connector op de gateway.
-- Dat je de juiste voedingsmodus gebruikt voor je toepassing: parasitair of niet-parasitair
-- Of voeding via USB het probleem verhelpt (in de [wiki](https://bbqkees-electronics.nl/wiki/) wordt uitgelegd hoe u to/from USB-voeding voor uw model gateway kunt omschakelen). Als dit het geval is, kan dit duiden op een probleem met de voeding naar de gateway vanaf de BUS of service jack connectors.
+- Aansluiting op de JST-connector op de gateway.
+- Dat je de juiste voedingsmodus voor je toepassing hebt gekozen: parasitair of niet-parasitair
+- Of het probleem wordt opgelost door de gateway via USB van stroom te voorzien (in [wiki](https://bbqkees-electronics.nl/wiki/) wordt uitgelegd hoe je de USB-voeding van to/from voor jouw gateway-model kunt inschakelen). Als dat het geval is, kan dit wijzen op een probleem met de stroomtoevoer naar de gateway via de BUS- of service-aansluitingen.
 
 ## MQTT
 
 ### Berichten komen niet altijd binnen via MQTT
 
-Als je merkt dat MQTT-berichten niet aankomen bij de MQTT broker/server probeer:
+Als je merkt dat MQTT-berichten niet aankomen bij de MQTT broker/server, probeer dan het volgende:
 
-- Controleer de logboeken van EMS-ESP op fouten. Als u "laag geheugen" fouten ziet, lees dan [It may be memory related](#het-kan-met-het-geheugen-te-maken-hebben) om te zien hoe u het geheugengebruik kunt verminderen
-- Controleer de MQTT broker op fouten. Mogelijk heb je onjuiste referenties of dubbele Client ID's die een verbindingsconflict veroorzaken
-- Stel het EMS-ESP-systeemlogniveau in op ALL (via web of console) en controleer het verkeer
-- Gebruik de Telnet Console om een publicatie te forceren om te zien wat er gebeurt. (`log debug`, `su` en `publish`)
-- Verhoog de publicatietijd. Misschien zijn er te veel berichten en wordt de wachtrij overspoeld
-- Als het nog steeds mislukt, voer dan een lokale kopie van de MQTT mosquitto broker uit en controleer de uitvoer zoals:
+- Controleer de EMS-ESP-logbestanden op fouten. Als je fouten met de melding "weinig geheugen" ziet, lees dan [It may be memory related](#het-kan-te-maken-hebben-met-het-geheugen) om te zien hoe je het geheugengebruik kunt verminderen
+- Controleer of er fouten zijn bij de MQTT-broker. Mogelijk zijn je inloggegevens onjuist of zijn er dubbele client-ID’s, wat een verbindingsconflict veroorzaakt
+- Stel het logniveau van het EMS-ESP-systeem in op ALL (via de webinterface of de console) en houd het verkeer in de gaten
+- Gebruik de [Console](Console) in combinatie met [admin rights](Console#admin-rights) om een publicatie te forceren en kijk wat er gebeurt: `log debug`, en vervolgens `call system publish`
+- Verhoog de **publicatie-intervallen** in **Instellingen > MQTT**. Misschien zijn er te veel berichten en raakt de wachtrij overbelast
+- Als het dan nog steeds niet lukt, start dan een lokale kopie van de MQTT-mosquitto-broker en houd de uitvoer in de gaten, bijvoorbeeld als volgt:
   - download de nieuwste versie van Mosquitto van `https://mosquitto.org/download/`
-  - een nieuw `mosquitto.conf`-bestand maken of een bestaand bestand bijwerken met net:
+  - maak een nieuw `mosquitto.conf`-bestand aan of werk een bestaand bestand bij met slechts:
 
   ```yaml
   listener 1883
   allow_anonymous true
   ```
 
-  - uitvoeren met de -v vlag zodat je alle verbose berichten ziet, bijvoorbeeld op Windows its:
+  - voer het uit met de optie -v, zodat je alle gedetailleerde berichten te zien krijgt; onder Windows is dat bijvoorbeeld:
 
   ```txt
   "C:\Program Files\mosquitto\mosquitto.exe" -v -c "C:\Program Files\mosquitto\mosquitto.conf"
   ```
 
-  Let op, het uitvoeren met allow_anonymous true wordt niet aangeraden voor productieomgevingen.
+  Let op: het wordt afgeraden om in productieomgevingen met `allow_anonymous` op `true` te draaien.
 
-### Commando's verzonden via MQTT werken niet
+### Commando's die via MQTT worden verzonden, werken niet
 
-Gebruik de Console om de commando's handmatig te testen, met inloggen. Probeer bijvoorbeeld als het wijzigen van de thermostaattemperatuur niet werkt:
+Van 3.10.0:
+
+- Commando's die met de vlag `retain` worden gepubliceerd, worden genegeerd. In het logboek wordt `Ignoring retained command` weergegeven. Publiceer ze zonder de vlag `retain`.
+- Systeemopdrachten, zoals een herstart, zijn standaard uitgeschakeld. Pas **Opdrachten ontvangen via MQTT** aan in **Instellingen > MQTT** als je ze nodig hebt. Zie [Securing](Securing).
+
+Gebruik [Console](Console) samen met [admin rights](Console#admin-rights) om de opdrachten handmatig te testen, waarbij de logboekgegevens worden bijgehouden. Probeer bijvoorbeeld het volgende als het aanpassen van de thermostaattemperatuur niet lukt:
 
 ```sh
-ems-esp:$ su
 ems-esp:# log debug
 ems-esp:# call thermostat seltemp 15
 ```
 
-Je zou een log statement in de console moeten zien verschijnen zoals `[thermostat] Setting thermostat temperature to 15.0 for heating circuit 1, mode auto` gevolgd door welke telegrammen worden verzonden. Als je logfouten ziet, maak dan een GitHub probleem aan (zie [Support](Support)).
+De console geeft vervolgens weer welke telegrammen zijn verzonden en of er fouten zijn opgetreden. Als je fouten ziet, maak dan een GitHub-issue aan (zie [Support](Support)).
 
-### Integratie met Home Assistant verbreekt wanneer MQTT-broker opnieuw start
+### De integratie met Home Assistant werkt niet meer wanneer de MQTT-broker opnieuw wordt opgestart
 
-De integratie met Home Assistant gebruikt MQTT Discovery die 'bewaarde' topics zijn in de MQTT broker. Als de MQTT service stopt en opnieuw opstart en de MQTT server slaat de topics niet op in een database, dan gaan deze berichten uiteraard verloren en wordt de integratie met Home Assistant verwijderd. Om dit op te lossen voeg je persistance toe aan je MQTT service. Bijvoorbeeld met Mosquitto zou een `.conf` bestand er als volgt uitzien:
+De integratie met Home Assistant maakt gebruik van MQTT Discovery, waarbij het gaat om ‘behouden’ onderwerpen in de MQTT-broker. Als de MQTT-service wordt gestopt en opnieuw wordt gestart en de MQTT-server de onderwerpen niet in een database opslaat, gaan deze berichten uiteraard verloren en wordt de integratie met Home Assistant verwijderd. Om dit op te lossen, moet je je MQTT-service voorzien van persistentie. Bij gebruik van Mosquitto zou een `.conf`-bestand er bijvoorbeeld als volgt uitzien:
 
 ```
 listener 1883
@@ -217,38 +249,47 @@ persistence_location /mosquitto/data/
 log_dest file /mosquitto/log/mosquitto.log
 ```
 
-Ga voor meer informatie naar [this article](https://pagefault.blog/2020/02/05/how-to-set-up-persistent-storage-for-mosquitto-mqtt-broker).
+Ga voor meer informatie hierover naar [this article](https://pagefault.blog/2020/02/05/how-to-set-up-persistent-storage-for-mosquitto-mqtt-broker).
 
-Een alternatieve optie zonder gebruik te maken van persistance op de MQTT server is om EMS-ESP te vertellen om alle Home Assistant MQTT topics opnieuw te publiceren. Je kunt dit doen via de EMS-ESP WebUI vanaf versie 3.4 en hoger.
+Een alternatieve optie zonder persistentie op de MQTT-server is om EMS-ESP de Home Assistant-onderwerpen opnieuw te laten publiceren. Dit gebeurt telkens wanneer er verbinding wordt gemaakt met de broker. Om dit zelf te doen, typ je `call system publish ha` in de [Console](Console).
 
-## Home Assistent
+## API
 
-### HA toont fouten zoals _"Bericht ontvangen over illegaal zoekonderwerp"_ of _"Waarschuwing sjabloonvariabele: 'dict object' heeft geen attribuut..."_
+### Oproepen naar /api worden geweigerd
 
-Dit kan gebeuren wanneer je een upgrade uitvoert vanaf een eerdere EMS-ESP-versie en sommige namen van entiteiten voor apparaten kunnen zijn veranderd. Gebruik een tool zoals MQTTExplorer om alle `homeassistant/sensor/ems-esp/*` en `homeassistant/*/ems-esp/*` topics van je MQTT broker te verwijderen en herstart EMS-ESP.
+Vanaf 3.10.0 is voor elke aanroep naar `/api` een API-sleutel vereist, ook om waarden te lezen. Maak er een aan in **Instellingen > Beveiliging > API-sleutels** en stuur deze mee in de `Authorization`-header. Zie [Commands](Commands#http) en [Upgrading](Upgrading#home-assistant) voor Home Assistant.
 
-### HA heeft dubbele entiteiten, voorafgegaan door ##_2
+Een webpagina op een ander adres, zoals je eigen dashboard, heeft ook [CORS](Configuring#diensten) nodig.
 
-Zie swa72's fix [here](https://github.com/swa72/home-assistant/blob/main/README-mqtt.md).
+## Home Assistant
 
-### HA heeft de namen van mijn entiteiten verknoeid
+### HA geeft foutmeldingen weer zoals _"Bericht ontvangen op ongeldig discovery-onderwerp"_ of _"Waarschuwing sjabloonvariabele: 'dict-object' heeft geen attribuut..."_
 
-Dit gebeurt wanneer HA wijzigingen aanbrengt in MQTT Discovery. Er is een handig hulpprogramma genaamd [homeassistant-entity-renamer](https://github.com/saladpanda/homeassistant-entity-renamer) dat je kan helpen dit te herstellen.
+Dit kan gebeuren wanneer je een upgrade uitvoert vanaf een eerdere versie van EMS-ESP en sommige namen van apparaatentiteiten mogelijk zijn gewijzigd. Gebruik een tool zoals MQTTExplorer om alle `homeassistant/*/ems-esp/*`-topics uit je MQTT-broker te verwijderen en start EMS-ESP vervolgens opnieuw op.
+
+### HA bevat dubbele entiteiten, voorafgegaan door het voorvoegsel \_2
+
+Zie de oplossing van swa72 [here](https://github.com/swa72/home-assistant/blob/main/README-mqtt.md).
+
+### HA heeft de namen van mijn entiteiten door elkaar gehaald
+
+Dit gebeurt wanneer HA wijzigingen aanbrengt in MQTT Discovery. Er is een handige tool genaamd [homeassistant-entity-renamer](https://github.com/saladpanda/homeassistant-entity-renamer) die je kan helpen dit op te lossen.
 
 ## Specifieke EMS-instellingen
 
 ### Thermostaat Date/Time
 
-De juiste indeling voor het instellen van de thermostaattijd is:
+EMS-ESP zorgt ervoor dat de klok van de thermostaat correct blijft lopen. Schakel NTP in en **stel de klok van de thermostaat in** via **Instellingen > NTP**. Vanaf 3.10.0 is deze functie standaard uitgeschakeld bij nieuwe installaties. EMS-ESP corrigeert vervolgens de klok wanneer deze meer dan 15 seconden afwijkt.
+
+Om de klok zelf in te stellen, schrijf je een waarde naar `thermostat/datetime`:
 
 ```
-< NTP | dd.mm.yyyy-hh:mm:ss-day(0-6)-dst(0/1) >
+NTP
+dd.mm.yyyy-hh:mm
+dd.mm.yyyy-hh:mm:ss
+dd.mm.yyyy-hh:mm:ss-day(0-6)-dst(0/1)
 ```
 
-De thermostaat heeft een instelling van weekdag en zomertijd nodig. Bosch dag-van-de-week is Mo-0, Su-6, in tegenstelling tot unix-tijd.
-
-Als je NTP hebt ingeschakeld kun je gewoon "NTP" invoeren en wordt de ntp-tijd ingesteld op de thermostaat.
-
-Met NTP ingeschakeld wordt de thermostaatklok ook automatisch ingesteld door EMS-ESP als deze afwijkt van de ntp-tijd.
-
-Let op of je de zomertijd wel of niet wilt inschakelen. Dit moet overeenkomen met de instelling op je thermostaat.
+- `NTP` maakt gebruik van de tijd van EMS-ESP.
+- Als je de dag van de week en de zomertijd niet opgeeft, berekent EMS-ESP deze zelf. Als je de dag wel opgeeft, is maandag 0 en zondag 6.
+- De zomertijd moet overeenkomen met de instelling op uw thermostaat.

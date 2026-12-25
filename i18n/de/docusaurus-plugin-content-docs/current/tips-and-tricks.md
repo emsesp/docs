@@ -16,17 +16,17 @@ In einer sehr einfachen Konfiguration versorgt ein Heizkessel einen Heizkreis mi
 
 Sobald der Wert von `current flow temperature` den Wert von `selected flow temperature` + `temperature hysteresis off` überschreitet, wird die Heizung abgeschaltet, bis der Wert von `current flow temperature` unter den Wert von `selected flow temperature` + `temperature hysteresis on` fällt (was in der Regel ein negativer Wert ist).
 
-Um die Heizung zu aktivieren, müssen Sie daher `heatingactivated` auf `on` einstellen und einen geeigneten Wert für `flowtemp` festlegen. Letzterer sollte sich aus dem `heating temperature setting` ableiten, der über den physikalischen Regler dial/control am Heizkessel eingestellt werden kann. Er sollte als maximale Vorlauftemperatur betrachtet werden. Sie können auch eine niedrigere Vorlauftemperatur verwenden, um nach Abschluss der anfänglichen Aufheizung eine konstante Raumtemperatur aufrechtzuerhalten.
+Um die Heizung zu aktivieren, müssen Sie daher `heatingactivated` auf `on` einstellen und einen geeigneten Wert für `selflowtemp` festlegen. Letzterer sollte sich aus dem `heating temperature setting` ableiten, der über den physikalischen Regler dial/control am Heizkessel eingestellt werden kann. Er sollte als maximale Vorlauftemperatur betrachtet werden. Sie können auch eine niedrigere Vorlauftemperatur verwenden, um nach Abschluss der anfänglichen Aufheizung eine konstante Raumtemperatur aufrechtzuerhalten.
 
 Weitere Informationen von Michael:
 
-Mit EMS-ESP können Sie die Vorlauftemperatur direkt am Heizkessel einstellen, ohne einen Thermostat zu verwenden. Viele Nutzer gehen so vor. Hier einige Hinweise:
+Sie können die Vorlauftemperatur (`selflowtemp`) mit EMS-ESP direkt am Heizkessel einstellen, ohne einen Thermostat zu verwenden. Viele Nutzer gehen so vor. Einige Hinweise:
 
-- Der Flowtemp-Wert am Bedienfeld muss höher eingestellt werden, da die über den EMS-Bus übermittelte Temperatur nur akzeptiert wird, wenn sie einen niedrigeren Wert aufweist
+- Der Flowtemp-Wert am Bedienfeld muss höher eingestellt werden, da der über den EMS-Bus übermittelte Temperaturwert nur akzeptiert wird, wenn er niedriger ist
 - Sie müssen mindestens einmal pro Minute einen Wert übermitteln, um die Vorlauftemperatur aufrechtzuerhalten; andernfalls wechselt der Heizkessel automatisch auf den höheren Sollwert, der über das Bedienfeld eingestellt wurde.
-- Es gibt eine spezielle EMS-ESP-Einheit namens `forceheatingoff`, die den Wert für die Vorlauftemperatur automatisch jede Minute auf 0 für den Heizkessel einstellt. Andere Nutzer ziehen es hingegen vor, stattdessen ein on/off-Regelelement zu verwenden.
+- Es gibt eine spezielle EMS-ESP-Entität namens `heatingoff`, die den Wert für die Vorlauftemperatur automatisch jede Minute auf 0 setzt. Andere Benutzer ziehen es hingegen vor, stattdessen ein on/off-Regler zu verwenden.
 
-Der Boiler „OneTime“ verfügt über eine spezielle Logik. Er lädt nicht bei Bedarf nach, wie die meisten Menschen erwarten. Er überprüft die aktuelle Temperatur und lädt nur nach, wenn diese außerhalb des Sollwertbereichs (Sollwert-Hysterese) liegt. Wenn die Warmwasserversorgung auf automatische Nachladung eingestellt ist, funktioniert dies nie, sondern nur im Warmwasser-Eco-Modus und bei niedriger Warmwasserspeichertemperatur. Um eine Nachladung auszulösen, müssen Sie die Nachladefunktion des Thermostats verwenden. Dadurch wird der Warmwasser-Sollwert vorübergehend auf einen höheren Wert gesetzt, sodass der Heizkessel eine Nachladung auslöst, und anschließend wieder auf den alten Sollwert zurückgesetzt.
+Der „Boiler OneTime“ verfügt über eine spezielle Logik. Er lädt nicht auf Abruf nach, wie die meisten Menschen erwarten. Er überprüft die aktuelle Temperatur und lädt nur nach, wenn diese außerhalb des Sollwertbereichs (Sollwert-Hysterese) liegt. Wenn die Warmwasserbereitung auf automatische Nachladung eingestellt ist, funktioniert dies nie, sondern nur im Warmwasser-Eco-Modus und bei niedriger Warmwasserspeichertemperatur. Um eine Nachladung auszulösen, müssen Sie die Nachladefunktion des Thermostats nutzen. Dadurch wird der Warmwasser-Sollwert vorübergehend auf einen höheren Wert gesetzt, sodass der Heizkessel eine Nachladung auslöst, und anschließend wieder auf den alten Sollwert zurückgesetzt.
 
 ## Daten über REST mit PHP abrufen
 
@@ -47,7 +47,7 @@ _(by IanC)_
 
 In einem Discord-Beitrag schrieb IanC:
 
-_„Bei einem Worcester-Bosch-Heizkessel aus dem Jahr ~2012 wird die Hausheizung über ein EvoHome-System gesteuert, das erkennt, welche Bereiche des Hauses wie viel Wärme benötigen; allerdings kann es zur Steuerung des Heizkessels für Raum- und Warmwasserbereitung nur ein on/off-Relais verwenden. Das bedeutet, dass es die Vorlauftemperatur nicht direkt regeln kann; diese wurde bisher über einen Drehregler an der Vorderseite des Heizkessels dauerhaft auf 65 °C eingestellt, um bei Bedarf Warmwasser bereitzustellen. Ich bin sehr froh, mein System um EMS-ESP erweitert zu haben, um die Vorlauftemperaturen besser steuern zu können. Ich habe ein einfaches C-Programm geschrieben, das auf meinem OpenWrt-Internetrouter läuft und die EvoHome-Nachrichten abfängt, um nützliche Informationen darüber zu erfassen, wie viel Wärme für Raum- und Warmwasserbereitung benötigt wird, und diese in einfachen TXT-Dateien unter /tmp. zu speichern. Anschließend plane ich alle 4 Minuten ein Shell-Skript ein, das in wenigen Schritten eine Vorlauftemperatur : Zunächst wird ein wetterkompensierter Wert auf Basis der Außentemperatur aus einem Online-Dienst verwendet; dieser wird je nach EvoHome-Raumwärmebedarf um bis zu 25 % nach oben oder unten angepasst; falls erforderlich, wird dieser Wert zur Warmwasserbereitung außer Kraft gesetzt. Die ausgewählte Vorlauftemperatur und eine maximale Brennerstufe werden dann per curl an ein BBQKees-Gerät gesendet, auf dem EMS-ESP läuft, das wiederum den Heizkessel steuert. Bislang scheint es wie beabsichtigt zu funktionieren, ohne dass der Wohnkomfort beeinträchtigt wird, wobei jedoch deutlich niedrigere Vorlauftemperaturen beobachtet werden, um den Betrieb des Heizkessels im Brennwertbereich zu fördern. Es ist sehr schwer zu sagen, ob sich dies auf den Gasverbrauch auswirkt – was ich mir allerdings wünschen würde :-). Die größte Herausforderung besteht für mich nach wie vor darin, zu verhindern, dass EvoHome häufige on/off-Zyklen des Heizkessels auslöst, während es weiterhin versucht, die TPI-Durchflussregelung zu nutzen."_
+_„Bei einem Worcester-Bosch-Heizkessel aus dem Jahr ~2012 wird die Hausheizung über ein EvoHome-System gesteuert, das erkennt, welche Bereiche des Hauses wie viel Wärme benötigen; allerdings kann es zur Steuerung des Heizkessels für Raum- und Warmwasserbereitung nur ein on/off-Relais nutzen. Das bedeutet, dass es die Vorlauftemperatur nicht direkt regeln kann; diese wurde bisher über einen Drehregler an der Vorderseite des Heizkessels dauerhaft auf 65 °C eingestellt, um bei Bedarf Warmwasser bereitzustellen. Ich bin sehr froh, mein System um EMS-ESP erweitert zu haben, um die Vorlauftemperaturen besser steuern zu können. Ich habe ein einfaches C-Programm geschrieben, das auf meinem OpenWrt-Internetrouter läuft und die EvoHome-Nachrichten abfängt, um nützliche Informationen darüber zu erfassen, wie viel Wärme für Raumheizung und Warmwasser benötigt wird, und diese in einfachen TXT-Dateien unter /tmp. zu speichern. Anschließend plane ich alle 4 Minuten ein Shell-Skript ein, das in wenigen Schritten eine Vorlauftemperatur : Zunächst wird ein wetterkompensierter Wert auf Basis der Außentemperatur aus einem Online-Dienst verwendet; dieser wird je nach EvoHome-Raumwärmebedarf um bis zu 25 % nach oben oder unten angepasst; falls erforderlich, wird dieser Wert zur Warmwasserbereitung außer Kraft gesetzt. Die ausgewählte Vorlauftemperatur und eine maximale Brennerstufe werden dann per curl an ein BBQKees-Gerät gesendet, auf dem EMS-ESP läuft, das wiederum den Heizkessel steuert. Bislang scheint es wie beabsichtigt zu funktionieren, ohne dass der Wohnkomfort beeinträchtigt wird, wobei jedoch deutlich niedrigere Vorlauftemperaturen zu beobachten sind, um den Betrieb des Heizkessels im Brennwertbereich zu fördern. Es ist sehr schwer zu sagen, ob sich dies auf den Gasverbrauch auswirkt – was ich mir allerdings wünschen würde :-). Die größte Herausforderung besteht für mich nach wie vor darin, zu verhindern, dass EvoHome häufige on/off-Zyklen des Heizkessels verursacht, während es weiterhin versucht, die TPI-Durchflussregelung zu nutzen."_
 
 ![1.5.0](/media/examples/ian_setflowtemp.png)
 
@@ -315,46 +315,44 @@ Hier ist der Sensor im neuen Home-Assistant-Vorlagenformat für alle Statuszahle
 
 _(by elRadix)_ von [this comment](https://github.com/emsesp/EMS-ESP32/discussions/790#discussioncomment-4895520)
 
-In diesem Beispiel werden mithilfe einer benutzerdefinierten HACS-Karte in HA mit dem Namen [simple thermostat](https://github.com/nervetattoo/simple-thermostat) zwei Klimakomponenten für die Warmwasserversorgung mit ihrem Betriebsmodus und ihrem Heizklima eingerichtet, und zwar wie folgt:
+In diesem Beispiel werden mithilfe einer benutzerdefinierten HACS-Karte in HA mit dem Namen [simple thermostat](https://github.com/nervetattoo/simple-thermostat) zwei Klimakomponenten für die Warmwasserversorgung mit ihrem Betriebsmodus und ihrem Heizklima eingerichtet. Dazu ist das Standard-MQTT-Format `Nested in a single topic` erforderlich. Das Ergebnis sieht wie folgt aus:
 
 ![customha](/media/examples/ha_custom_climate.jpg)
 
 ```yaml title="configuration.yaml"
 mqtt:
-  sensor:
-
   climate:
     - name: boiler
       unique_id: bosh_boiler
       min_temp: 35
       max_temp: 60
       temp_step: 5
-      current_temperature_topic: 'ems-esp/boiler_data_ww'
-      temperature_state_topic: 'ems-esp/boiler_data_ww'
-      temperature_command_topic: 'ems-esp/boiler/dhw.seltemp'
+      current_temperature_topic: 'ems-esp/boiler_data'
+      temperature_state_topic: 'ems-esp/boiler_data'
+      temperature_command_topic: 'ems-esp/boiler'
       temperature_command_template: >
-        {{ '{"cmd":"dhw.seltemp ","data":'}}
+        {{ '{"cmd":"dhw/seltemp","data":'}}
         {{ value }}
         {{ '}'}}
       current_temperature_template: '{{ value_json.dhw.curtemp }}'
       temperature_state_template: '{{ value_json.dhw.seltemp }}'
       mode_state_template: "{% if value_json.dhw.activated == 'off' %} off {% else %} heat {% endif %}"
-      mode_state_topic: 'ems-esp/boiler_data_ww'
-      mode_command_topic: 'ems-esp/boiler/dhw.activated'
+      mode_state_topic: 'ems-esp/boiler_data'
+      mode_command_topic: 'ems-esp/boiler'
       mode_command_template: >
-        {{ '{"cmd":"dhw.activated","data":"'}}
+        {{ '{"cmd":"dhw/activated","data":"'}}
         {%- if value == 'off' -%}off{% else %}on{%- endif -%}
         {{'"}'}}
       modes:
         - 'heat'
         - 'off'
       # use fan mode as proxy to set comfort mode
-      fan_mode_command_topic: 'ems-esp/boiler/wwcomfort'
+      fan_mode_command_topic: 'ems-esp/boiler'
       fan_mode_command_template: >
-        {{ '{"cmd":"wwcomfort","data":"'}}
+        {{ '{"cmd":"dhw/comfort","data":"'}}
         {%- if value == 'eco' -%}eco{%-elif value == 'hot' -%}hot{%- else -%}intelligent{%- endif -%}
         {{'"}'}}
-      fan_mode_state_topic: 'ems-esp/boiler_data_ww'
+      fan_mode_state_topic: 'ems-esp/boiler_data'
       fan_mode_state_template: '{{ value_json.dhw.comfort }}'
       fan_modes:
         - 'eco'
@@ -430,21 +428,21 @@ view_layout:
 
 ## Automatisierung des on/off der Wärmepumpe in Home Assistant
 
-`waengr` hat in unserem Discord-Kanal einen [message](https://discord.com/channels/816637840644505620/816958041345884180/1287897271148609566)-Beitrag darüber gepostet, wie man einen einfachen Schalter zum Ein- und Ausschalten der Wärmepumpe automatisieren kann. Er verweist dabei auf die GitHub-Issues [1600](https://github.com/emsesp/EMS-ESP32/discussions/1600) und [1717](https://github.com/emsesp/EMS-ESP32/issues/1717).
+`waengr` hat in unserem Discord-Kanal einen [message](https://discord.com/channels/816637840644505620/816958041345884180/1287897271148609566) gepostet, in dem es darum geht, wie man einen einfachen Schalter zum Ein- und Ausschalten der Wärmepumpe automatisieren kann. Er verweist dabei auf die GitHub-Issues [1600](https://github.com/emsesp/EMS-ESP32/discussions/1600) und [1717](https://github.com/emsesp/EMS-ESP32/issues/1717).
 
 Nach seinen eigenen Worten hat er Folgendes getan:
 
-„Ich habe mich daran gehalten, die binäre Eingabezeichenfolge wie vorgeschlagen zu analysieren, die von EMS-ESP im `text.boiler_hpin1opt` bereitgestellt wurde, wie in Home Assistant angezeigt. Ich habe die Schalter auf der Benutzeroberfläche der Pumpe umgelegt und beobachtet, wie sich die Zeichenfolge änderte. Anschließend habe ich die Zeichenfolge in Home Assistant manuell geändert und beobachtet, wie sich die Benutzeroberfläche der Pumpe entsprechend änderte. Die bidirektionale Kommunikation ist also möglich!
+„Ich habe mich daran gehalten, die binäre Eingabezeichenfolge wie vorgeschlagen zu analysieren, die von EMS-ESP im `text.boiler_hpin1opt` bereitgestellt wurde, wie in Home Assistant angezeigt. Ich habe die Schalter auf der Benutzeroberfläche der Pumpe umgelegt und beobachtet, wie sich die Zeichenfolge änderte. Anschließend habe ich die Zeichenfolge in Home Assistant manuell geändert und beobachtet, wie sich die Benutzeroberfläche der Pumpe entsprechend anpasste. Die bidirektionale Kommunikation ist also möglich!“
 
 Ich habe noch nicht alle Optionen ausprobiert, aber hier sind ein paar Anmerkungen:
 
-- Ich hielt mich für schlau, weil ich vorausgedacht hatte, und habe daher bei der Auswahl von „Kompressorbetr. sperren“ (Kompressorbetrieb sperren) auch „Zuheizerbetr. sperren“ (Zusatzheizbetrieb sperren) ausgewählt. ABER – ich verarsch dich nicht – tatsächlich ging NUR die Zusatzheizung an und verschwendete eine Menge Strom (zumindest für ein paar Minuten).
-- Die Option „Heizbetrieb sperren“ schaltet auch die Umwälzpumpe ab, was ich jedoch nicht möchte, da ich einen 500-Liter-Pufferspeicher habe.
-- „EVU-Sperrzeit 1“ funktioniert bisher gut (wofür sind die anderen EVU-Sperrzeiten gedacht?)
+- Ich hielt mich für schlau, weil ich vorausgedacht hatte, und habe daher bei der Auswahl von „Kompressorbetr. sperren“ (Kompressorbetrieb sperren) auch „Zuheizerbetr. sperren“ (Zusatzheizbetrieb sperren) ausgewählt. ABER – ich versichere euch, das ist kein Scherz – tatsächlich ging NUR die Zusatzheizung an und verschwendete eine Menge Strom (zumindest für ein paar Minuten).
+- Die Option „Heizbetrieb sperren“ schaltet auch die Umwälzpumpe ab, was ich aber nicht möchte, da ich einen 500-Liter-Pufferspeicher habe.
+- „EVU-Sperrzeit 1“ funktioniert bisher gut (wofür sind die anderen EVU-Sperrzeiten eigentlich gedacht?)
 
 Als Nächstes ging es darum, die Saite mithilfe von Automatisierungen zu wechseln.
 
-Vorerst halte ich mich an feste Zeiten: Eine Heizphase in der Nacht, wenn wir den Niedertarif haben, und dann eine weitere gegen Mittag, wenn ich möglicherweise überschüssigen PV-Strom habe. Später kann ich dann daran herumprobieren, das System an die tatsächliche PV-Produktion anzupassen. Ich ändere gerade den ersten Teil, nämlich die Umkehrung des Eingangs „Eingang invertiert“, der immer ausgeschaltet ist, wie vorgeschlagen. Der zweite Teil ist „EVU-Sperrzeit 1“.
+Vorerst arbeite ich mit festen Zeiten: Eine Heizphase in der Nacht, wenn wir den Niedertarif haben, und dann eine weitere gegen Mittag, wenn ich möglicherweise überschüssigen PV-Strom habe. Später kann ich dann daran herumtüfteln, das System an die tatsächliche PV-Produktion anzupassen. Ich ändere gerade den ersten Teil, nämlich die Umkehrung des Eingangs „Eingang invertiert“, der immer ausgeschaltet ist, wie vorgeschlagen. Der zweite Teil ist „EVU-Sperrzeit 1“.
 
 ```yaml
 automation heating:
@@ -482,8 +480,8 @@ Hier ist mein Dashboard in Home Assistant, an dem ich gerade arbeite:
 
 ![Dashboard](/media/screenshot/PV_HA_dash.png)
 
-- links: `text.boiler_hpin1opt` und die oben genannten Automatisierungen, um den Status auf „ein“ und „aus“ umzuschalten.
-- oben rechts: eine handgezeichnete Übersicht, in der ich versuche, einige der über 200 Werte aus EMS-ESP darzustellen.
+- links: `text.boiler_hpin1opt` und die oben genannten Automatisierungen, um den Status auf „ein“ und „aus“ umzustellen.
+- oben rechts: ein handgezeichnetes Schema, in dem ich versuche, einige der über 200 Werte aus EMS-ESP darzustellen.
 - unten rechts: die Werte über 200.
 
 Als Nächstes untersucht er, wie man einen genauen Leistungswert (in W) ermitteln kann, der angibt, wie viel Leistung die Wärmepumpe derzeit verbraucht.
@@ -492,11 +490,11 @@ Als Nächstes untersucht er, wie man einen genauen Leistungswert (in W) ermittel
 
 _(by oliof)_
 
-Hier ist eine einfache Automatisierung, die durch einen Doppelklick auf einen Zigbee-basierten Taster die Warmwasserzufuhr umschaltet. Dieser Auslöser könnte bei Bedarf problemlos durch einen Sprachbefehl oder das Scannen eines QR-Codes ersetzt werden.
+Hier ist eine einfache Automatisierung, die durch einen Doppelklick auf einen Zigbee-Taster die Warmwasserzufuhr umschaltet. Dieser Auslöser könnte bei Bedarf problemlos durch einen Sprachbefehl oder das Scannen eines QR-Codes ersetzt werden.
 
 ![image](https://github.com/user-attachments/assets/da3795fd-5bba-411c-a533-49fe5efc70c3)
 
-## Optimierung eines Buderus GB172-Gaskessels im Niedriglastbetrieb
+## Optimierung eines Buderus GB172-Gaskessels im Teillastbetrieb
 
 _(by oliof with additional input by tz)_
 
@@ -511,37 +509,37 @@ Durch diese Optimierung bei geringer Last lässt sich der Gasverbrauch um 15–2
 ### Voraussetzungen
 
 - Ein hochauflösendes Thermometer mit hoher Aktualisierungsfrequenz.
-- Dieses Thermometer als [Remote Thermostat](https://emsesp.org/Special-Functions/#remote-thermostats) einrichten.
+- Einrichten dieses Thermometers als [Remote Thermostat](Special-Functions#remote-thermostats).
 - Ein Heizkessel, bei dem die Einstellung von `Heating Activated` auf `off` die Heizung tatsächlich deaktiviert. Dies scheint bei Gaskesseln der Fall zu sein, funktioniert jedoch höchstwahrscheinlich
-  nicht bei Wärmepumpen. Verwenden Sie in diesem Fall die Entität `forceheatingoff`.
+  nicht bei Wärmepumpen. Verwenden Sie in diesem Fall die Entität `heatingoff`.
 
 ### Abgeleitete Sensoren und Automatisierungen
 
-Einer der Nachteile eines hochauflösenden Thermometers ist, dass die Temperaturmesswerte ein gewisses Rauschen aufweisen. Sie können einen Filter verwenden,
+Einer der Nachteile eines hochauflösenden Thermometers besteht darin, dass die Temperaturmesswerte ein gewisses Rauschen aufweisen. Sie können einen Filter verwenden,
 um eine geglättete Kurve zu erhalten (mit einer gewissen Verzögerung). Zum Beispiel (Auszug aus dem `configuration.yaml` von HomeAssistant):
 
 ```yaml
 sensor:
-  -platform: filter
-   name: "filtered reference room temperature"
-   entity_id: sensor.reference_room_temperature
-   unique_id: filtered_reference_room_temperature
-   filters:
-     - filter: outlier
-       window_size: 4
-       radius: 2.0
-     - filter: lowpass
-       time_constant: 10
-     - filter: time_simple_moving_average
-       window_size: "00:15"
-       precision: 2
+  - platform: filter
+    name: "filtered reference room temperature"
+    entity_id: sensor.reference_room_temperature
+    unique_id: filtered_reference_room_temperature
+    filters:
+      - filter: outlier
+        window_size: 4
+        radius: 2.0
+      - filter: lowpass
+        time_constant: 10
+      - filter: time_simple_moving_average
+        window_size: "00:15"
+        precision: 2
 ```
 
 In der folgenden Abbildung sehen Sie die verrauschten Rohdaten der Temperaturen und die gefilterten Temperaturwerte. Passen Sie den `lowpass`-Filter `time_constant` und den `simple_moving_average`-Filter `window_size` an, um die Kurve bei Bedarf besser anzupassen.
 
 ![image](https://github.com/user-attachments/assets/cfe1cf9c-d825-4693-80ce-28e8684b9ecf)
 
-Mit dem gefilterten Sensor ist es nun möglich, Automatisierungen so einzurichten, dass die Heizung ein- und ausgeschaltet wird, sobald die Referenzraumtemperatur einen Schwellenwert überschreitet. Das `temperature`-Attribut des Thermostats wird als Schwellenwert verwendet, sodass Sie die Zieltemperatur weiterhin auf die gewohnte Weise einstellen können.
+Mit dem gefilterten Sensor ist es nun möglich, Automatisierungen so einzurichten, dass die Heizung ein- und ausgeschaltet wird, sobald die Referenzraumtemperatur einen Schwellenwert überschreitet. Das `temperature`-Attribut des Thermostats wird als Schwellenwert verwendet, sodass Sie die Zieltemperatur weiterhin auf die übliche Weise einstellen können.
 
 Ab HA 2025.01 lässt der numerische Trigger von Home Assistant nur noch Werte mit einfacher Genauigkeit als Auslöser zu. Da wir unsere Zweipunktregelung näher am Sollwert halten möchten, verwenden wir einen benutzerdefinierten Vorlagen-Trigger:
 
@@ -560,7 +558,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'on'
     for:
       hours: 0
@@ -570,16 +568,16 @@ actions:
   - action: switch.turn_off
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
 
-Bitte beachten Sie, dass wir die Heizung bereits ein kleines bisschen unterhalb der Solltemperatur abschalten, damit wir nicht zu weit darüber hinausgehen.
-Der Wert `-0.02` muss wahrscheinlich an Ihre Heizungsanlage und Ihre Vorlieben angepasst werden. Mit dem gefilterten Sensor benötigen wir den
-`for:`-Block vielleicht nicht unbedingt, aber es ist eine weitere kleine Sicherheitsmaßnahme, dort etwas einzufügen. Es gibt eine zusätzliche Verzögerung von 5
-Minuten vor der Auslösung, um ein Schwanken zu vermeiden. Passen Sie dies nach Bedarf an Ihr System an (möglicherweise nicht erforderlich bei der
-gefilterten Referenztemperatur).
+Bitte beachten Sie, dass wir die Heizung bereits ein kleines bisschen unterhalb der Sollwerttemperatur abschalten, damit wir nicht zu stark darüber hinausgehen.
+Der `-0.02`-Wert muss wahrscheinlich an Ihre Heizungsanlage und Ihre Präferenzen angepasst werden. Mit dem gefilterten Sensor benötigen wir den
+`for:`-Block vielleicht nicht unbedingt, aber es ist eine zusätzliche kleine Sicherheitsmaßnahme, dort etwas einzufügen. Es gibt eine zusätzliche Verzögerung von 5
+Minuten vor der Auslösung, um ein „Hüpfen“ zu vermeiden. Passen Sie dies je nach Bedarf an Ihr System an (bei der
+gefilterten Referenztemperatur möglicherweise nicht erforderlich).
 
 Die Automatisierung zur erneuten Aktivierung der Heizung folgt dem gleichen Muster (mit einem anderen Anpassungsfaktor von `-0.05`, den Sie
 an Ihre Bedürfnisse anpassen sollten):
@@ -598,7 +596,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'off'
     for:
       hours: 0
@@ -608,7 +606,7 @@ actions:
   - action: switch.turn_on
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
@@ -622,9 +620,9 @@ etwa ±0,1 K, wobei die Heizung über lange Zeiträume ausgeschaltet war (zu and
 Der in der Automatisierung verwendete Taster ist ein einfacher Aqara-Zigbee-Taster.
 
 :::info
-Ich verwende ein [MH0-C40IN thermometer](https://pvvx.github.io/MHO_C401N/) in Kombination mit dem [pvvx firmware](https://github.com/pvvx/ATC_MiThermometer), da es eine Genauigkeit von zwei Stellen bietet und etwa ein- bis zweimal pro Minute aktualisiert wird.  
+Ich verwende ein [MH0-C40IN thermometer](https://pvvx.github.io/MHO_C401N/) in Verbindung mit dem [pvvx firmware](https://github.com/pvvx/ATC_MiThermometer), da es eine Genauigkeit von zwei Stellen bietet und etwa ein- bis zweimal pro Minute aktualisiert wird.  
  Bitte beachten Sie, dass Thermometer mit geringer Auflösung und niedriger Aktualisierungsfrequenz Ihre Fähigkeit beeinträchtigen, schnell auf Temperaturänderungen zu reagieren.  
- Wenn Sie möchten, können Sie mit Tasmota und einem DS18B20- oder BME820-Sensor ein hochauflösendes, häufig aktualisiertes Thermometer bauen.
+Wenn Sie möchten, können Sie mit Tasmota und einem DS18B20- oder BME820-Sensor ein hochauflösendes, häufig aktualisiertes Thermometer bauen.
 :::
 
 ## Optimierung für Wärmepumpen
@@ -639,7 +637,9 @@ Wenn Sie möchten, klicken Sie auf [contribute, read this further information](h
 
 _(by DiZil1)_ von https://github.com/emsesp/EMS-ESP32/discussions/1953#discussioncomment-15387910
 
-„Um Ihnen einen Einblick zu geben, warum dies für mich so wichtig ist und nicht nur ein nettes Extra: Ich muss dies genau im Auge behalten, da A31-Fehler in meiner Konfiguration dazu neigen, sich im Laufe der Zeit zu kritischen, systemblockierenden Fehlern zu entwickeln, die schließlich zum Abschalten des Heizsystems führen.“
+„Um Ihnen einen Einblick zu geben, warum dies für mich so wichtig ist und nicht nur ein nettes Extra: Ich muss dies genau im Auge behalten, da A31-Fehler in meiner Konfiguration dazu neigen, sich im Laufe der Zeit zu kritischen, systemblockierenden Fehlern zu entwickeln, die schließlich zum Ausfall des Heizsystems führen.“
+
+In diesem Beispiel besteht `ems_esp_token` in `secrets.yaml` aus dem Wort `Bearer`, einem Leerzeichen und einem „Read and Write“-[API key](Commands#begriffsbestimmungen). Nach einem Neustart sendet EMS-ESP erneut an den Bus. Über 3.10.0 können Sie das Senden dauerhaft deaktivieren, indem Sie unter **Einstellungen > Anwendung** den **EMS-Tx-Modus** auf „Aus“ setzen.
 
 ```yaml
 # =========================

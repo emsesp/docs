@@ -93,7 +93,7 @@ If using a [BBQKees Electronics Gateway](https://bbqkees-electronics.nl) board, 
 | Gateway S32 V2        | >02-22 &lt;01-23 | No           | <FirmwareLink variant="ESP32-16MB" />    |
 | Gateway S32 V1        | >02-21 &lt;02-22 | No           | <FirmwareLink variant="ESP32-4MB" />     |
 
-### Limitations on 4MB boards
+### Limitations on 4MB boards \{#limitations-on-4mb-boards\}
 
 The 4MB firmware has less room, so some features are left out or reduced:
 

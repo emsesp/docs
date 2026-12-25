@@ -18,7 +18,7 @@ import { ComingSoon } from '@site/src/components/LatestReleases';
 
 :::warning[Geen fabrieksreset nodig]
 
-Wanneer je een ontwikkelingsversie 3.9.0 of hoger installeert via de webinterface van een 3.8.x-versie, wordt in het dialoogvenster aangegeven dat voor de upgrade een fabrieksreset nodig is. Dit is niet het geval, dus negeer dat deel van het bericht. Uw instellingen blijven behouden en worden overgezet. Bij een upgrade naar 3.10.0 verschijnt dit bericht niet.
+Wanneer je een ontwikkelingsversie 3.9.0 of hoger installeert via de webinterface van een 3.8.x-versie, wordt in het dialoogvenster aangegeven dat voor de upgrade een fabrieksreset nodig is. Dit is niet het geval, dus negeer dat deel van het bericht. Uw instellingen blijven behouden en worden overgezet. Bij het upgraden naar 3.10.0 verschijnt dit bericht niet.
 
 Houd er ook rekening mee dat het MAC-adres zal veranderen en dat het door DHCP toegewezen IP-adres waarschijnlijk ook zal veranderen. Gebruik mDNS (`name.local`) of je router om het nieuwe adres te achterhalen.
 
@@ -32,8 +32,8 @@ Voordat je de upgrade uitvoert:
 Na de upgrade:
 
 1. **Stel nieuwe wachtwoorden in als u nog steeds de standaardwachtwoorden gebruikt.** Een beheerder die zich aanmeldt met een standaardwachtwoord, moet een nieuw beheerderswachtwoord instellen voordat de webinterface kan worden gebruikt, en bovendien een nieuw wachtwoord voor het toegangspunt als er nog geen wifi-netwerk is ingesteld.
-2. **Maak voor elke integratie een API-sleutel aan** onder Beveiliging > API-sleutels en verstuur deze als `Authorization: Bearer <key>`. Kies "Lezen" voor integraties die alleen waarden lezen, en "Lezen en schrijven" voor integraties die instellingen of waarden wijzigen. Om een waarde in een browser te lezen, opent u het `/api`-adres en meldt u zich aan wanneer de browser daarom vraagt.
-3. **Controleer wat gastgebruikers kunnen doen.** Alleen beheerders kunnen de Scheduler, Commands, Profiles, Alerts, Spot Price, Custom Entities en Modules wijzigen. Commands en Profiles van vóór de upgrade (of waarbij 'Gasten mogen uitvoeren' is aangevinkt) kunnen nog steeds door gasten worden uitgevoerd; vink die optie voor nieuwe Commands en Profiles aan als dat de bedoeling is.
+2. **Maak voor elke integratie een API-sleutel aan** onder Beveiliging > API-sleutels en verstuur deze als `Authorization: Bearer <key>`. Kies 'Lezen' voor integraties die alleen waarden lezen, en 'Lezen en schrijven' voor integraties die instellingen of waarden wijzigen. Om een waarde in een browser te lezen, opent u het `/api`-adres en meldt u zich aan wanneer de browser daarom vraagt.
+3. **Controleer wat gastgebruikers kunnen doen.** Alleen beheerders kunnen de Scheduler, Commando's, Profielen, Waarschuwingen, Spotprijs, Aangepaste entiteiten en Modules wijzigen. Commando's en Profielen van vóór de upgrade (of waarbij 'Gasten mogen uitvoeren' is aangevinkt) kunnen nog steeds door gasten worden uitgevoerd; vink die optie voor nieuwe commando's en profielen aan als dat de bedoeling is.
 4. **Controleer de Scheduler en Commands op vermeldingen die u niet zelf hebt aangemaakt.** Vóór 3.10.0 konden gastgebruikers en oproepen zonder token deze toevoegen, en deze zijn bij de upgrade behouden gebleven. Scheduler-vermeldingen worden uitgevoerd met beheerdersrechten. Verwijder alles wat u niet herkent en schakel bij opdrachten die gasten niet nodig hebben het vinkje bij "Gasten mogen deze opdracht uitvoeren" uit.
 
 ### Home Assistant
@@ -55,12 +55,14 @@ Zie [Home Assistant](Home-Assistant#een-waarde-ophalen-via-de-api) voor volledig
 
 ### ioBroker
 
-De [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp) (7.0.8 en oudere versies) leest waarden zonder een sleutel te verzenden, en verzendt het token pas wanneer een waarde verandert. De API-sleutel is op twee plaatsen nodig:
+Gebruik versie 7.0.10 of nieuwer van de [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp). De auteur raadt af om die versie te installeren voordat EMS-ESP zelf op 3.10.0 draait.
 
-1. Maak onder Beveiliging > API-sleutels een sleutel met de bevoegdheid „Lezen en schrijven” aan voor ioBroker.
-2. Wijzig in de instellingen van de adapter het EMS-ESP-adres zodanig dat het de sleutel bevat, bijvoorbeeld `http://iobroker:emsesp_...@192.168.1.10`. De naam vóór de `:` kan willekeurig zijn. Hierdoor kan de adapter waarden uitlezen.
-3. Plak dezelfde sleutel in het veld ‘EMS-ESP-toegangstoken’ van de adapter en vervang daarmee het oude toegangstoken. Hierdoor kan de adapter waarden wijzigen.
+1. Maak onder **Instellingen > Beveiliging > API-sleutels** een sleutel met "Lees- en schrijftoegang" aan voor ioBroker.
+2. Werk de adapter bij.
+3. Plak de sleutel in het veld **EMS-ESP-toegangstoken** in de instellingen van de adapter en vervang daarmee het oude toegangstoken.
 4. Sla de instellingen op en start de adapterinstantie opnieuw op.
+
+Als je versie 7.0.8 of ouder blijft gebruiken, verstuurt de adapter de sleutel niet wanneer hij waarden uitleest. Wijzig in dat geval ook het EMS-ESP-adres in de instellingen van de adapter zodat de sleutel wordt opgenomen, bijvoorbeeld `http://iobroker:emsesp_...@192.168.1.10`. De naam vóór `:` mag willekeurig zijn.
 
 Je hoeft je back-up na de upgrade niet te uploaden. Bewaar deze voor het geval je terug wilt naar versie 3.8.x of 3.9.x. De volledige lijst met ingrijpende wijzigingen vind je in de [ChangeLog](Version-Release-History.md).
 
@@ -70,7 +72,7 @@ Vanaf 3.10.0 worden wachtwoorden in gehasht vorm opgeslagen. Oudere versies inte
 
 ### 1. Installeer de oudere versie
 
-Download de `.bin` voor je bord via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en upload deze via Instellingen > Versie, of via de [Recovery App](Recovery-App.md). Versies ouder dan 3.10.0 zijn niet ondertekend, dus EMS-ESP geeft de melding „Dit is geen officiële EMS-ESP-build”: klik op „Toch installeren”, zie [Official and custom builds](#official-and-custom-builds). Je kunt het ook via USB flashen met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
+Download de `.bin` voor je bord via de [release page](https://github.com/emsesp/EMS-ESP32/releases) en upload deze via **Instellingen > EMS-ESP-firmware**, of via de [Recovery App](Recovery-App.md). Versies ouder dan 3.10.0 zijn niet ondertekend, dus EMS-ESP geeft de melding „Dit is geen officiële EMS-ESP-build”: klik op „Toch installeren”, zie [Official and custom builds](#official-and-custom-builds). Je kunt de firmware ook via USB flashen met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher).
 
 ### 2. Meld je opnieuw aan
 
@@ -78,11 +80,11 @@ Download de `.bin` voor je bord via de [release page](https://github.com/emsesp/
 
 1. Voer een fabrieksreset uit. Je kunt nog geen aanmelding uitvoeren via de webinterface, dus gebruik een van de volgende opties:
    - in versie 3.9.x met de [Recovery App](Recovery-App.md) (16 MB-kaarten): de Recovery-app 1.1.0 blijft geïnstalleerd wanneer je teruggaat en accepteert nog steeds je gebruikelijke beheerderswachtwoord. Houd de GPIO-knop ongeveer 10 seconden ingedrukt om het programma te starten, log in en klik op **Factory Reset**.
-   - bij versie 3.8.x: houd de GPIO-knop ongeveer 10 seconden ingedrukt, waarna het apparaat onmiddellijk naar de fabrieksinstellingen wordt teruggezet.
+   - bij versie 3.8.x: houd de GPIO-knop ongeveer 10 seconden ingedrukt, waarna de fabrieksinstellingen onmiddellijk worden hersteld.
    - de seriële console: `su` met het wachtwoord `ems-esp-neo` (zie hieronder), en vervolgens `call system format`.
 2. Maak verbinding met het EMS-ESP-toegangspunt, log in met de standaardgebruikersnaam `admin` en het standaardwachtwoord `admin`, en upload de back-up via Instellingen > Download/Upload.
 
-**Als je die back-up niet hebt, of als je je instellingen wilt behouden zonder de fabrieksinstellingen te herstellen**, log dan in via de seriële console via USB; zie [Console](Console.md):
+**Als je die back-up niet hebt, of als je je instellingen wilt behouden zonder een fabrieksreset**, log dan in via de seriële console via USB; zie [Console](Console.md):
 
 1. Maak verbinding met de seriële console op 115200 baud, druk op CTRL-D en typ `su`. Het wachtwoord is `ems-esp-neo`, aangezien 3.10.0 het Super User-wachtwoord uit de instellingen heeft verwijderd.
 2. Typ `show users`. Het wachtwoord van elke gebruiker wordt weergegeven als een lange tekst die begint met `$pbkdf2-sha256$`.
@@ -93,7 +95,7 @@ Anders kun je met een fabrieksreset weer toegang krijgen, maar worden alle inste
 
 ### 3. Verbind je integraties opnieuw
 
-Oudere versies beschikken niet over API-sleutels. Voor integraties zoals Home Assistant REST-sensoren, Node-RED of scripts is opnieuw een toegangstoken nodig: ga naar Beveiliging > Gebruikers, klik op het sleutelpictogram naast een gebruiker en gebruik dat token in plaats van de API-sleutel. Maak de tokens aan nadat je het wachtwoord van de supergebruiker hebt gewijzigd, aangezien de bestaande tokens na deze wijziging niet meer werken.
+Oudere versies beschikken niet over API-sleutels. Voor integraties zoals Home Assistant REST-sensoren, Node-RED of scripts is opnieuw een toegangstoken nodig: ga naar Beveiliging > Gebruikers, klik op het sleutelpictogram naast een gebruiker en gebruik dat token in plaats van de API-sleutel. Maak de tokens aan nadat je het wachtwoord van de supergebruiker hebt gewijzigd, aangezien de bestaande tokens niet meer werken zodra je het wachtwoord wijzigt.
 
 :::warning[Oudere versies hebben bekende beveiligingsproblemen]
 
@@ -101,11 +103,11 @@ In versies ouder dan 3.10.0 zijn de beveiligingsproblemen verholpen die in 3.10.
 
 :::
 
-## Standaard- en aangepaste configuraties \{#official-and-custom-builds\}
+## Standaard- en aangepaste versies \{#official-and-custom-builds\}
 
-Vanaf 3.10.0 controleert EMS-ESP of de firmware een officiële build is wanneer je een firmwarebestand uploadt via de webinterface, een versie installeert vanuit de versielijst van de webinterface of een bestand uploadt via de Recovery-app. Officiële releases en ontwikkelingsversies van [GitHub](https://github.com/emsesp/EMS-ESP32/releases) zijn ondertekend door EMS-ESP en worden direct geïnstalleerd. Op de pagina ‘Versie’ wordt naast de versie ‘Officiële versie’ weergegeven.
+Vanaf 3.10.0 controleert EMS-ESP of de firmware een officiële build is wanneer je een firmwarebestand uploadt via de webinterface, een versie installeert vanuit de versielijst van de webinterface of een bestand uploadt via de Recovery-app. Officiële releases en ontwikkelingsversies van [GitHub](https://github.com/emsesp/EMS-ESP32/releases) zijn ondertekend door EMS-ESP en worden direct geïnstalleerd. Op de EMS-ESP-firmwarepagina staat naast de versie ‘Officiële versie’ vermeld.
 
-Al het andere is een aangepaste build, bijvoorbeeld een die je zelf hebt samengesteld, een community-build, een versie die ouder is dan 3.10.0, of een bestandssysteemimage. De webinterface geeft dan de melding „Dit is geen officiële EMS-ESP-build“ weer voordat er iets wordt geïnstalleerd. Klik op „Toch installeren“ om het te installeren, of laat het staan als je dit niet had verwacht. Op de versiepagina wordt dan „Aangepaste build“ weergegeven.
+Al het andere is een aangepaste build, bijvoorbeeld een die je zelf hebt samengesteld, een community-build, een versie ouder dan 3.10.0, of een bestandssysteem-image. De webinterface geeft dan de melding „Dit is geen officiële EMS-ESP-build” weer voordat er iets wordt geïnstalleerd. Klik op „Toch installeren“ om het te installeren, of laat het staan als je dit niet had verwacht. Op de EMS-ESP-firmwarepagina wordt dan „Aangepaste build“ weergegeven.
 
 Installeer een aangepaste versie alleen als je zeker weet dat deze uit een betrouwbare bron afkomstig is. Als je een officiële versie verwachtte, is het bestand mogelijk gewijzigd of beschadigd, bijvoorbeeld door een browser of downloadmanager. Download het dan opnieuw vanaf de releasepagina.
 
@@ -113,7 +115,7 @@ Het flashen via USB met de [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-F
 
 Als je je eigen firmware bouwt, raadpleeg dan [Installing your own build](https://github.com/emsesp/EMS-ESP32/blob/dev/CONTRIBUTING.md#installing-your-own-build).
 
-## Waarom wordt mij opnieuw om mijn wachtwoord gevraagd? \{#why-am-i-asked-for-my-password-again\}
+## Waarom moet ik mijn wachtwoord opnieuw invoeren? \{#why-am-i-asked-for-my-password-again\}
 
 Vanaf 3.10.0 vraagt de webinterface opnieuw om je wachtwoord voordat wijzigingen worden doorgevoerd die de controle over het apparaat kunnen overnemen of je de toegang tot het apparaat kunnen ontzeggen:
 
@@ -123,7 +125,7 @@ Vanaf 3.10.0 vraagt de webinterface opnieuw om je wachtwoord voordat wijzigingen
 - gebruikers en wachtwoorden toevoegen, wijzigen of verwijderen, en API-sleutels aanmaken of intrekken
 - CORS inschakelen, toegestane hostnamen toevoegen of telnet inschakelen
 
-Zodra je de gegevens hebt ingevoerd, wordt er gedurende 5 minuten niet meer om gevraagd in die browser. Dit wordt beëindigd als je opnieuw inlogt of EMS-ESP opnieuw opstart.
+Zodra je de gegevens hebt ingevoerd, wordt er gedurende 5 minuten niet meer om gevraagd in die browser. Als je opnieuw inlogt of EMS-ESP opnieuw opstart, wordt dit beëindigd.
 
 Scripts die deze wijzigingen doorvoeren via een aanmelding via de webinterface, krijgen HTTP-status 428. Ze moeten het wachtwoord eerst verzenden met `POST /rest/confirmPassword` en de body met `{"password":"..."}`, waarbij hetzelfde token wordt gebruikt. Integraties met API-sleutels en MQTT ondervinden hier geen hinder van.
 
@@ -131,7 +133,7 @@ Scripts die deze wijzigingen doorvoeren via een aanmelding via de webinterface, 
 
 Vanaf 3.10.0 kan firmware alleen worden geïnstalleerd via een URL van een EMS-ESP-release op GitHub, die begint met `https://github.com/emsesp/EMS-ESP32/releases/`. De versielijst van de webinterface maakt altijd gebruik van deze URL’s. Als het om een ander bestand gaat, moet je het eerst downloaden en vervolgens uploaden via de webinterface.
 
-## Firmware terugzetten \{#firmware-rollback\}
+## Firmware terugzetten naar \{#firmware-rollback\}
 
 Vanaf 3.9.1 wordt een nieuw geïnstalleerde firmware pas behouden als deze 2 minuten heeft gedraaid. Als de firmware eerder crasht of opnieuw opstart, keert de gateway terug naar de firmware die daarvoor draaide. Als er geen firmware aanwezig is, starten kaarten met de [Recovery App](Recovery-App.md) in plaats daarvan de Recovery App. Dit werkt op alle kaarten, ook die met 4 MB, aangezien EMS-ESP altijd twee firmwarepartities heeft (`app0` en `app1`).
 
@@ -140,7 +142,7 @@ Dit geldt voor firmware die wordt geïnstalleerd terwijl EMS-ESP of de Recovery 
 Elke herstart binnen de eerste 2 minuten telt mee, ook als je zelf op ‘Herstarten’ klikt, dus wacht tot de firmware is bevestigd. Er zijn twee uitzonderingen:
 
 - wanneer EMS-ESP de instellingen uit een oudere versie overzet en opnieuw opstart om ze toe te passen, wordt de nieuwe firmware als eerste gebruikt
-- als je binnen de eerste 2 minuten andere firmware installeert, blijft de firmware die op dat moment actief is, eerst behouden
+- als je binnen de eerste 2 minuten andere firmware installeert, blijft de firmware die op dat moment actief is, eerst in gebruik
 
 Het systeemlogboek laat zien wat er gebeurt:
 

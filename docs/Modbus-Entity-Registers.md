@@ -4871,7 +4871,7 @@ This file has been auto-generated. Do not modify.
 | hc1.boost | boost mode | boolean |   | true | HC | 53 | 1 | 1 |
 | hc1.boosttime | boost time | uint8 | hours | true | HC | 54 | 1 | 1 |
 | hc1.switchprogmode | switch program mode | enum |   | true | HC | 55 | 1 | 1 |
-| hc1.switchtime | program switchtime | string |   | false | HC | 118 | 8 | 1 |
+| hc1.switchtime | program switchtime | string |   | true | HC | 118 | 8 | 1 |
 | hc1.redthreshold | reduction threshold | int8 (&gt;=12&lt;=22) | C | true | HC | 56 | 1 | 1/2 |
 | hc1.solarinfl | solar influence | int8 (&gt;=-5&lt;=0) | C | true | HC | 57 | 1 | 1 |
 | hc1.currsolarinfl | current solar influence | int8 | C | false | HC | 58 | 1 | 1/10 |

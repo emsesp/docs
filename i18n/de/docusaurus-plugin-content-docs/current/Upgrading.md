@@ -4,11 +4,11 @@ title: Upgrading the firmware
 description: How to upgrade EMS-ESP to a new version, go back to an older one, use custom builds, and what firmware rollback does
 ---
 
-# Aktualisierung der Firmware
+# Firmware-Update
 
 Bei einem Upgrade oder Downgrade zwischen verschiedenen EMS-ESP-Versionen übernimmt EMS-ESP die Migration der Einstellungen, um die Kompatibilität mit der neu installierten Version zu gewährleisten. Eine Rückkehr von 3.10.0 zu einer älteren Version bildet hier eine Ausnahme; siehe [Going back to an older version](#going-back-to-an-older-version).
 
-Lesen Sie vor dem Upgrade stets den [ChangeLog](Version-Release-History.md), um sich über die Versionshinweise und etwaige Hinweise auf kompatibilitätsbeeinträchtigende Änderungen zu informieren.
+Lesen Sie vor dem Upgrade stets den [ChangeLog](Version-Release-History.md), um sich über die Versionshinweise und etwaige Änderungen, die Kompatibilitätsprobleme verursachen könnten, zu informieren.
 
 ## Upgrade auf 3.10.x
 
@@ -27,7 +27,7 @@ Beachten Sie außerdem, dass sich die MAC-Adresse ändert und sich wahrscheinlic
 Bevor Sie das Upgrade durchführen:
 
 1. **Erstellen Sie eine Systemsicherung** unter „Einstellungen“ > Download/Upload. Nach dem Upgrade werden Passwörter in gehashter Form gespeichert und können von älteren Versionen nicht gelesen werden. Für einen Rückfall auf 3.8.x oder 3.9.x ist diese Sicherung daher erforderlich.
-2. **Beachten Sie, welche Integrationen die API nutzen**, beispielsweise Home Assistant-REST-Sensoren, Prometheus, Node-RED, Dashboards oder Skripte, einschließlich solcher, die Werte nur ohne Token auslesen. Nach dem Upgrade ist für jeden Aufruf von `/api` ein API-Schlüssel erforderlich, und Zugriffstoken funktionieren nicht mehr.
+2. **Beachten Sie, welche Integrationen die API nutzen**, wie beispielsweise Home Assistant-REST-Sensoren, Prometheus, Node-RED, Dashboards oder Skripte, einschließlich solcher, die Werte nur ohne Token auslesen. Nach dem Upgrade ist für jeden Aufruf von `/api` ein API-Schlüssel erforderlich, und Zugriffstoken funktionieren nicht mehr.
 
 Nach dem Upgrade:
 
@@ -40,7 +40,7 @@ Nach dem Upgrade:
 
 Geräte, die Home Assistant über MQTT Discovery erkennt, funktionieren weiterhin wie bisher; an deren Konfiguration muss nichts geändert werden. Lediglich die Teile Ihrer Konfiguration, die `/api` direkt aufrufen, wie beispielsweise `rest`-Sensoren und `rest_command`, benötigen einen API-Schlüssel:
 
-1. Erstellen Sie unter „Sicherheit > API-Schlüssel“ einen Schlüssel für Home Assistant. Wählen Sie „Lesen“, wenn Sie nur `rest`-Sensoren verwenden, und „Lesen und Schreiben“, wenn Sie auch `rest_command` nutzen, um Werte zu ändern.
+1. Erstellen Sie unter „Sicherheit > API-Schlüssel“ einen Schlüssel für Home Assistant. Wählen Sie „Lesen“, wenn Sie nur `rest`-Sensoren verwenden, und „Lesen und Schreiben“, wenn Sie auch `rest_command` zum Ändern von Werten nutzen.
 2. Fügen Sie den Schlüssel als Header zu jedem `rest`-Sensor und jedem `rest_command` hinzu, der EMS-ESP aufruft, auch zu denen, die nur lesen:
 
    ```yaml
@@ -55,14 +55,16 @@ Vollständige Beispiele finden Sie unter [Home Assistant](Home-Assistant#einen-w
 
 ### ioBroker
 
-Der [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp) (7.0.8 und ältere Versionen) liest Werte aus, ohne einen Schlüssel zu senden, und sendet das Token erst, wenn sich ein Wert ändert. Der API-Schlüssel wird an zwei Stellen benötigt:
+Verwenden Sie die Version 7.0.10 oder eine neuere Version von [ioBroker ems-esp adapter](https://github.com/tp1de/ioBroker.ems-esp). Der Autor rät davon ab, diese Version zu installieren, bevor EMS-ESP selbst auf 3.10.0 läuft.
 
-1. Erstellen Sie unter „Sicherheit > API-Schlüssel“ einen Schlüssel mit „Lese- und Schreibzugriff“ für ioBroker.
-2. Ändern Sie in den Adapter-Einstellungen die EMS-ESP-Adresse so, dass sie den Schlüssel enthält, zum Beispiel `http://iobroker:emsesp_...@192.168.1.10`. Der Name vor dem `:` kann beliebig gewählt werden. Dadurch kann der Adapter Werte auslesen.
-3. Fügen Sie denselben Schlüssel in das Feld „EMS-ESP-Zugriffstoken“ des Adapters ein und ersetzen Sie damit das alte Zugriffstoken. Dadurch kann der Adapter Werte ändern.
+1. Erstellen Sie unter **Einstellungen > Sicherheit > API-Schlüssel** einen Schlüssel mit „Lese- und Schreibzugriff“ für ioBroker.
+2. Aktualisieren Sie den Adapter.
+3. Fügen Sie den Schlüssel in das Feld **EMS-ESP-Zugriffstoken** in den Adapter-Einstellungen ein und ersetzen Sie damit das alte Zugriffstoken.
 4. Speichern Sie die Änderungen und starten Sie die Adapterinstanz neu.
 
-Sie müssen Ihr Backup nach dem Upgrade nicht hochladen. Bewahren Sie es auf, falls Sie wieder auf 3.8.x oder 3.9.x zurückwechseln möchten. Die vollständige Liste der inkompatiblen Änderungen finden Sie unter [ChangeLog](Version-Release-History.md).
+Wenn Sie bei der Version 7.0.8 oder einer älteren Version bleiben, sendet der Adapter den Schlüssel beim Auslesen von Werten nicht mit. Ändern Sie in diesem Fall auch die EMS-ESP-Adresse in den Adaptereinstellungen so, dass sie den Schlüssel enthält, zum Beispiel `http://iobroker:emsesp_...@192.168.1.10`. Der Name vor dem `:` kann beliebig sein.
+
+Sie müssen Ihr Backup nach dem Upgrade nicht hochladen. Bewahren Sie es auf, falls Sie wieder auf 3.8.x oder 3.9.x zurückwechseln möchten. Die vollständige Liste der kompatibilitätsbrechenden Änderungen finden Sie unter [ChangeLog](Version-Release-History.md).
 
 ## Zurück zu einer älteren Version \{#going-back-to-an-older-version\}
 
@@ -70,7 +72,7 @@ Ab 3.10.0 werden Passwörter in gehashteter Form gespeichert. Ältere Versionen 
 
 ### 1. Installieren Sie die ältere Version
 
-Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://github.com/emsesp/EMS-ESP32/releases) herunter und laden Sie sie unter „Einstellungen > Version“ oder über den [Recovery App](Recovery-App.md) hoch. Versionen vor 3.10.0 sind nicht signiert, daher meldet EMS-ESP: „Dies ist kein offizieller EMS-ESP-Build“: Klicken Sie auf „Trotzdem installieren“, siehe [Official and custom builds](#official-and-custom-builds). Sie können die Datei auch über USB mit dem [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) flashen.
+Laden Sie die `.bin`-Datei für Ihr Board über den [release page](https://github.com/emsesp/EMS-ESP32/releases) herunter und laden Sie sie unter **Einstellungen > EMS-ESP-Firmware** oder über den [Recovery App](Recovery-App.md) hoch. Versionen vor 3.10.0 sind nicht signiert, daher zeigt EMS-ESP die Meldung „Dies ist kein offizieller EMS-ESP-Build“ an: Klicken Sie auf „Trotzdem installieren“, siehe [Official and custom builds](#official-and-custom-builds). Sie können die Firmware auch über USB mit dem [EMS-ESP Flasher](https://github.com/emsesp/EMS-ESP-Flasher) flashen.
 
 ### 2. Melden Sie sich erneut an
 
@@ -103,9 +105,9 @@ In den Versionen vor 3.10.0 wurden die in 3.10.0 behobenen Sicherheitsprobleme b
 
 ## Offizielle und benutzerdefinierte Builds \{#official-and-custom-builds\}
 
-Ab 3.10.0 prüft EMS-ESP, ob es sich bei der Firmware um einen offiziellen Build handelt, wenn Sie eine Firmware-Datei über die Web-Benutzeroberfläche hochladen, eine Version aus der Versionsliste der Web-Benutzeroberfläche installieren oder diese über die Recovery-App hochladen. Offizielle Releases und Entwicklungsversionen von [GitHub](https://github.com/emsesp/EMS-ESP32/releases) sind von EMS-ESP signiert und werden sofort installiert. Auf der Seite „Version“ wird neben der Versionsnummer „Offizielle Version“ angezeigt.
+Ab 3.10.0 prüft EMS-ESP, ob es sich bei der Firmware um einen offiziellen Build handelt, wenn Sie eine Firmware-Datei über die Web-Benutzeroberfläche hochladen, eine Version aus der Versionsliste der Web-Benutzeroberfläche installieren oder diese über die Recovery-App hochladen. Offizielle Releases und Entwicklungsversionen von [GitHub](https://github.com/emsesp/EMS-ESP32/releases) werden von EMS-ESP signiert und sofort installiert. Auf der EMS-ESP-Firmware-Seite wird neben der Version „Offizielle Version“ angezeigt.
 
-Alles andere ist ein benutzerdefinierter Build, zum Beispiel einer, den Sie selbst erstellt haben, ein Community-Build, eine Version, die älter ist als 3.10.0, oder ein Dateisystem-Image. Die Web-Benutzeroberfläche zeigt dann vor der Installation die Meldung „Dies ist kein offizieller EMS-ESP-Build“ an. Klicken Sie auf „Trotzdem installieren“, um die Installation fortzusetzen, oder lassen Sie es sein, wenn Sie dies nicht erwartet haben. Auf der Versionsseite wird dann „Benutzerdefinierte Version“ angezeigt.
+Alles andere ist ein benutzerdefinierter Build, zum Beispiel einer, den Sie selbst erstellt haben, ein Community-Build, eine Version, die älter ist als 3.10.0, oder ein Dateisystem-Image. Die Web-Benutzeroberfläche zeigt dann vor der Installation die Meldung „Dies ist kein offizieller EMS-ESP-Build“ an. Klicken Sie auf „Trotzdem installieren“, um die Installation fortzusetzen, oder lassen Sie es sein, wenn Sie dies nicht erwartet haben. Auf der EMS-ESP-Firmware-Seite wird dann „Benutzerdefinierte Version“ angezeigt.
 
 Installieren Sie eine benutzerdefinierte Version nur, wenn Sie der Quelle vertrauen. Falls Sie eine offizielle Version erwartet haben, wurde die Datei möglicherweise verändert oder beschädigt, beispielsweise durch einen Browser oder einen Download-Manager. Laden Sie sie erneut von der Release-Seite herunter.
 
@@ -148,8 +150,8 @@ Das Systemprotokoll zeigt, was passiert:
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | `New firmware, it will be confirmed after running for 120 seconds` | wird beim Start angezeigt; die neue Firmware befindet sich in der Testphase |
 | `New firmware confirmed as working` | Die 2 Minuten sind abgelaufen, die Firmware bleibt erhalten |
-| `Firmware in partition app1 failed to start and was rolled back`   | Die Firmware in `app1` (oder `app0`) hielt nicht einmal zwei Minuten durch, das Gateway wechselte wieder zur anderen Version zurück |
+| `Firmware in partition app1 failed to start and was rolled back`   | Die Firmware in `app1` (oder `app0`) hielt nicht einmal zwei Minuten durch, das Gateway wechselte wieder zur anderen zurück |
 
 Die Überprüfung erfolgt durch den Bootloader, das kleine Programm am Anfang des Flash-Speichers, das auswählt, welche Firmware gestartet werden soll. Bei der Installation der Firmware über die Web-Benutzeroberfläche wird der Bootloader niemals ersetzt; dies geschieht nur beim Flashen über USB. Gateways, die über USB mit 3.9.0 geflasht wurden, verfügen über einen Bootloader ohne Rollback-Funktion. Sie funktionieren weiterhin normal, aber ein fehlgeschlagenes Update wird nicht rückgängig gemacht. Wenn nach der Installation einer neuen Firmware über die Web-Benutzeroberfläche die erste Meldung nicht angezeigt wird, flashen Sie 3.9.1 oder eine neuere Version einmal über USB, um einen Bootloader mit Rollback zu erhalten.
 
-Nachdem die Firmware bestätigt wurde, überwacht EMS-ESP Systemabstürze: Auf Boards mit der Recovery-App startet es diese, nachdem es fünfmal hintereinander zu einem Systemabsturz gekommen ist (siehe [When it starts](Recovery-App.md#when-it-starts)).
+Nachdem die Firmware bestätigt wurde, überwacht EMS-ESP Systemabstürze: Auf Boards mit der Recovery-App startet es diese, nachdem es fünfmal hintereinander zu einem Systemabsturz gekommen ist (siehe [When it starts](Recovery-App#wenn-es-mit-when-it-starts-beginnt)).

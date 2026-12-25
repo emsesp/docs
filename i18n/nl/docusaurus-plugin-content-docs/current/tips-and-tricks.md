@@ -12,21 +12,21 @@ description: Community-contributed tips, tricks, and code snippets for advanced 
 
 _(by Oderik)_
 
-In een heel eenvoudige opstelling voorziet een ketel één verwarmingscircuit van warmte. Als `heating activated` gelijk is aan `on`, houdt de ketel de `selected flow temperature` op peil door de brander en de warmtepomp te regelen.
+In een zeer eenvoudige opstelling voorziet een ketel één verwarmingscircuit van warmte. Als `heating activated` gelijk is aan `on`, houdt de ketel de `selected flow temperature` op peil door de brander en de warmtepomp te regelen.
 
 Zodra de `current flow temperature` de `selected flow temperature` + `temperature hysteresis off` overschrijdt, wordt de verwarming uitgeschakeld totdat de `current flow temperature` onder de `selected flow temperature` + `temperature hysteresis on` daalt (wat doorgaans een negatieve waarde is).
 
-Om de verwarming in te schakelen, moet u dus `heatingactivated` instellen op `on` en een geschikte waarde voor `flowtemp` instellen. Deze laatste moet worden afgeleid van de `heating temperature setting`, die kan worden ingesteld met behulp van de fysieke dial/control op de ketel. Deze waarde moet worden beschouwd als de maximale aanvoertemperatuur. U kunt ook een lagere aanvoertemperatuur gebruiken om een constante kamertemperatuur te handhaven zodra de initiële opwarming is voltooid.
+Om de verwarming in te schakelen, moet u dus `heatingactivated` instellen op `on` en een geschikte waarde voor `selflowtemp` instellen. Deze laatste moet worden afgeleid van de `heating temperature setting`, die kan worden ingesteld met behulp van de fysieke dial/control op de ketel. Deze waarde moet worden beschouwd als de maximale aanvoertemperatuur. U kunt ook een lagere aanvoertemperatuur gebruiken om een constante kamertemperatuur te handhaven zodra de initiële opwarming is voltooid.
 
 Aanvullende informatie van Michael:
 
-Je kunt de aanvoertemperatuur met EMS-ESP rechtstreeks op de ketel instellen zonder een thermostaat te gebruiken. Veel gebruikers doen dit. Enkele tips:
+U kunt de aanvoertemperatuur (`selflowtemp`) met EMS-ESP rechtstreeks op de ketel instellen zonder een thermostaat te gebruiken. Veel gebruikers doen dit. Enkele tips:
 
 - de flowtemp-waarde op het bedieningspaneel moet hoger worden ingesteld, aangezien de via de EMS-bus verzonden temperatuur alleen wordt geaccepteerd als deze een lagere waarde heeft
 - je moet minstens elke minuut een waarde doorgeven om de aanvoertemperatuur op peil te houden; anders schakelt de ketel automatisch terug naar het hogere instelpunt dat via het bedieningspaneel is ingesteld.
-- Er is een speciale EMS-ESP-entiteit met de naam `forceheatingoff` die de flowtemp-waarde elke minuut automatisch op 0 zet voor de boiler. Andere gebruikers geven er de voorkeur aan om in plaats daarvan een on/off-regelaar te gebruiken.
+- Er is een speciale EMS-ESP-entiteit met de naam `heatingoff` die de waarde van de aanvoertemperatuur elke minuut automatisch op 0 zet voor de ketel. Andere gebruikers geven er de voorkeur aan om in plaats daarvan een on/off-regelaar te gebruiken.
 
-De boiler ‘OneTime’ werkt volgens een speciale logica. Hij vult de boiler niet bij op verzoek, zoals de meeste mensen verwachten. Hij controleert de huidige temperatuur en vult de boiler alleen bij als deze buiten het instelpuntbereik valt (instelpunt-hysterese). Als de warmwatervoorziening is ingesteld op automatisch bijvullen, werkt dit nooit; het werkt alleen in de warmwater-eco-modus en bij een lage warmwateropslagtemperatuur. Om alleen bij te vullen, moet u de bijvulfunctie van de thermostaat gebruiken. Daarmee wordt het instelpunt voor warm water tijdelijk op een hogere waarde ingesteld, zodat de ketel een bijvulcyclus start, waarna het instelpunt weer wordt teruggezet naar de oude waarde.
+De boiler ‘OneTime’ werkt volgens een speciale logica. Hij vult de boiler niet bij op verzoek, zoals de meeste mensen verwachten. Hij controleert de huidige temperatuur en vult de boiler alleen bij als deze buiten het instelpuntbereik valt (instelpunt-hysterese). Als de warmwatervoorziening is ingesteld op automatisch bijvullen, werkt dit nooit; het werkt alleen in de warmwater-eco-modus en bij een lage warmwateropslagtemperatuur. Om alleen bij te vullen, moet u de bijvulfunctie van de thermostaat gebruiken. Hiermee wordt het instelpunt voor warm water tijdelijk op een hogere waarde ingesteld, zodat de ketel een bijvulcyclus start, waarna het instelpunt weer wordt teruggezet naar de oude waarde.
 
 ## Gegevens ophalen via REST met PHP
 
@@ -47,7 +47,7 @@ _(by IanC)_
 
 In het Discord-bericht zei IanC:
 
-_"Met een Worcester Bosch-ketel uit circa 2012 wordt de verwarming van het huis geregeld door een EvoHome-systeem dat weet welke delen van het huis hoeveel warmte nodig hebben, maar het kan alleen een on/off-relais gebruiken om de ketel aan te sturen voor ruimteverwarming en warmwatervoorziening. Dit betekent dat het de aanvoertemperatuur niet rechtstreeks kan regelen, en in het verleden werd deze via een draaiknop aan de voorkant van de ketel continu ingesteld op 65 °C om waterverwarming mogelijk te maken wanneer dat nodig was. Ik ben erg blij dat ik EMS-ESP aan mijn systeem heb toegevoegd om de aanvoertemperaturen te helpen beheren. Ik heb een eenvoudig C-programma geschreven dat op mijn OpenWrt-internetrouter draait en dat EvoHome-berichten afluistert om nuttige informatie over de benodigde hoeveelheid warmte voor ruimteverwarming en warm water vast te leggen in eenvoudige txt-bestanden in /tmp.. Vervolgens plan ik elke 4 minuten een shellscript in dat in een paar stappen een aanvoertemperatuur selecteert : begin met een weersgecompenseerde waarde op basis van de buitentemperatuur van een online dienst; pas deze naar boven of beneden aan met maximaal 25% op basis van de EvoHome-vraag naar ruimteverwarming; overschrijf dit indien nodig om warm water te verwarmen. De geselecteerde aanvoertemperatuur en een maximaal branderniveau worden vervolgens via curl verzonden naar een BBQKees-apparaat waarop EMS-ESP draait, dat op zijn beurt de ketel aanstuurt. Tot nu toe lijkt het te werken zoals bedoeld, zonder dat dit ten koste gaat van het wooncomfort, maar met veel lagere aanvoertemperaturen om de ketel aan te moedigen in de condensatiezone te werken. Het is erg moeilijk te zeggen of dit invloed heeft op het gasverbruik – wat ik wel graag zou willen :-). De grootste uitdaging die ik nog zie, is hoe ik kan voorkomen dat EvoHome frequente on/off-cycli van de ketel veroorzaakt terwijl het nog steeds probeert gebruik te maken van TPI-aansturing van de aanvoertemperatuur."_
+_"Met een Worcester Bosch-ketel uit circa 2012 wordt de verwarming van het huis geregeld door een EvoHome-systeem dat weet welke delen van het huis hoeveel warmte nodig hebben, maar het kan alleen een on/off-relais gebruiken om de ketel aan te sturen voor ruimteverwarming en warmwatervoorziening. Dit betekent dat het de aanvoertemperatuur niet rechtstreeks kan regelen, en in het verleden werd deze via een draaiknop aan de voorkant van de ketel continu ingesteld op 65 °C om waterverwarming mogelijk te maken wanneer dat nodig was. Ik ben erg blij dat ik EMS-ESP aan mijn systeem heb toegevoegd om de aanvoertemperaturen te helpen beheren. Ik heb een eenvoudig C-programma geschreven dat op mijn OpenWrt-internetrouter draait en dat EvoHome-berichten afluistert om nuttige informatie vast te leggen over de benodigde hoeveelheid warmte voor ruimteverwarming en warm water, en deze op te slaan in eenvoudige txt-bestanden in /tmp.. Vervolgens plan ik elke 4 minuten een shellscript in dat in een paar stappen een aanvoertemperatuur selecteert : begin met een weersgecompenseerde waarde op basis van de buitentemperatuur van een online dienst; pas deze met maximaal 25% naar boven of beneden aan op basis van de EvoHome-vraag naar ruimteverwarming; overschrijf dit indien nodig om warm water te verwarmen. De geselecteerde aanvoertemperatuur en een maximaal branderniveau worden vervolgens via curl verzonden naar een BBQKees-apparaat waarop EMS-ESP draait, dat op zijn beurt de ketel aanstuurt. Tot nu toe lijkt het te werken zoals bedoeld, zonder dat dit ten koste gaat van het wooncomfort, maar met veel lagere aanvoertemperaturen om de ketel aan te moedigen in de condensatiezone te werken. Het is erg moeilijk te zeggen of dit invloed heeft op het gasverbruik – wat ik wel graag zou willen :-). De grootste uitdaging die ik nog zie, is hoe ik kan voorkomen dat EvoHome frequente on/off-cycli van de ketel veroorzaakt terwijl het nog steeds probeert gebruik te maken van TPI-aansturing van de aanvoertemperatuur."_
 
 ![1.5.0](/media/examples/ian_setflowtemp.png)
 
@@ -159,7 +159,7 @@ set_flowtemp $flowtemp
 Hier is de sensor in het nieuwe Home-Assistant-sjabloonformaat voor alle statusnummers van de Buderus GB192i-19 in het Duits:
 
 <details>
-<summary>Sjabloon tonen</summary>
+<summary>Het sjabloon weergeven</summary>
 
 ```yaml title="Service code number text for Buderus GB192i-19"
 - name: 'Heizungsstatus'
@@ -315,46 +315,44 @@ Hier is de sensor in het nieuwe Home-Assistant-sjabloonformaat voor alle statusn
 
 _(by elRadix)_ van [this comment](https://github.com/emsesp/EMS-ESP32/discussions/790#discussioncomment-4895520)
 
-In dit voorbeeld worden twee klimaatentiteiten voor warm water ingesteld, inclusief hun modus en verwarmingsklimaat, met behulp van een aangepaste HACS-kaart in HA met de naam [simple thermostat](https://github.com/nervetattoo/simple-thermostat), bijvoorbeeld:
+In dit voorbeeld worden twee klimaatentiteiten voor warm water ingesteld, inclusief hun modus en verwarmingsklimaat, met behulp van een aangepaste HACS-kaart in HA met de naam [simple thermostat](https://github.com/nervetattoo/simple-thermostat). Hiervoor is het standaard MQTT-formaat `Nested in a single topic` vereist. Het resultaat ziet er als volgt uit:
 
 ![customha](/media/examples/ha_custom_climate.jpg)
 
 ```yaml title="configuration.yaml"
 mqtt:
-  sensor:
-
   climate:
     - name: boiler
       unique_id: bosh_boiler
       min_temp: 35
       max_temp: 60
       temp_step: 5
-      current_temperature_topic: 'ems-esp/boiler_data_ww'
-      temperature_state_topic: 'ems-esp/boiler_data_ww'
-      temperature_command_topic: 'ems-esp/boiler/dhw.seltemp'
+      current_temperature_topic: 'ems-esp/boiler_data'
+      temperature_state_topic: 'ems-esp/boiler_data'
+      temperature_command_topic: 'ems-esp/boiler'
       temperature_command_template: >
-        {{ '{"cmd":"dhw.seltemp ","data":'}}
+        {{ '{"cmd":"dhw/seltemp","data":'}}
         {{ value }}
         {{ '}'}}
       current_temperature_template: '{{ value_json.dhw.curtemp }}'
       temperature_state_template: '{{ value_json.dhw.seltemp }}'
       mode_state_template: "{% if value_json.dhw.activated == 'off' %} off {% else %} heat {% endif %}"
-      mode_state_topic: 'ems-esp/boiler_data_ww'
-      mode_command_topic: 'ems-esp/boiler/dhw.activated'
+      mode_state_topic: 'ems-esp/boiler_data'
+      mode_command_topic: 'ems-esp/boiler'
       mode_command_template: >
-        {{ '{"cmd":"dhw.activated","data":"'}}
+        {{ '{"cmd":"dhw/activated","data":"'}}
         {%- if value == 'off' -%}off{% else %}on{%- endif -%}
         {{'"}'}}
       modes:
         - 'heat'
         - 'off'
       # use fan mode as proxy to set comfort mode
-      fan_mode_command_topic: 'ems-esp/boiler/wwcomfort'
+      fan_mode_command_topic: 'ems-esp/boiler'
       fan_mode_command_template: >
-        {{ '{"cmd":"wwcomfort","data":"'}}
+        {{ '{"cmd":"dhw/comfort","data":"'}}
         {%- if value == 'eco' -%}eco{%-elif value == 'hot' -%}hot{%- else -%}intelligent{%- endif -%}
         {{'"}'}}
-      fan_mode_state_topic: 'ems-esp/boiler_data_ww'
+      fan_mode_state_topic: 'ems-esp/boiler_data'
       fan_mode_state_template: '{{ value_json.dhw.comfort }}'
       fan_modes:
         - 'eco'
@@ -438,13 +436,13 @@ Volgens zijn eigen woorden heeft hij het volgende gedaan:
 
 Ik heb nog niet alle opties uitgeprobeerd, maar hier zijn alvast een paar opmerkingen:
 
-- Ik dacht dat ik slim was door vooruit te denken, dus toen ik "Kompressorbetr. sperren" (compressorblokkering) selecteerde, heb ik ook "Zuheizerbetr. sperren" (hulpverwarming blokkeren) geselecteerd. MAAR – ik meen het echt – ALLEEN de bijverwarming ging aan en verspilde veel stroom (in ieder geval een paar minuten lang).
+- Ik dacht dat ik slim was door vooruit te denken, dus toen ik "Kompressorbetr. sperren" (compressorblokkering) selecteerde, heb ik ook "Zuheizerbetr. sperren" (hulpverwarming blokkeren) geselecteerd. MAAR – ik maak geen grapje – ALLEEN de bijverwarming ging aan en verspilde zo veel stroom (in ieder geval een paar minuten lang).
 - Met „Heizbetrieb sperren“ (verwarmingsmodus uitschakelen) wordt ook de circulatiepomp uitgeschakeld, en dat is niet wat ik wil, aangezien ik een buffertank van 500 liter heb.
-- "EVU-Sperrzeit 1" (blokkeertijd 1 van het energiebedrijf) werkt tot nu toe prima (waar dienen de andere EVU-Sperrzeiten dan voor?)
+- "EVU-Sperrzeit 1" (blokkeringstijd 1 van het energiebedrijf) werkt tot nu toe prima (waar dienen de andere EVU-Sperrzeiten dan voor?)
 
-Vervolgens was het aan de beurt om de reeks met automatiseringen aan te passen.
+Vervolgens was het de beurt aan het aanpassen van de snaar met automatiseringen.
 
-Voorlopig houd ik het bij vaste tijden: een verwarmingsperiode ’s nachts, wanneer het dagtarief geldt, en vervolgens nog een rond het middaguur, wanneer ik mogelijk wat overtollige PV-stroom heb. Later kan ik nog wat experimenteren om het systeem af te stemmen op de daadwerkelijke PV-productie. Ik pas alleen het eerste deel aan, namelijk het omkeren van de altijd uitgeschakelde ingang „Eingang invertiert“ (ingangsomkering), zoals voorgesteld. Het tweede deel is „EVU-Sperrzeit 1“.
+Voorlopig houd ik het bij vaste tijden: een verwarmingsperiode ’s nachts, wanneer het tarief laag is, en vervolgens nog een rond het middaguur, wanneer ik wellicht wat overtollige PV-stroom heb. Later kan ik nog wat experimenteren om het af te stemmen op de daadwerkelijke PV-productie. Ik pas alleen het eerste deel aan, namelijk het omkeren van de altijd uitgeschakelde ingang „Eingang invertiert“ (ingangsomkering), zoals voorgesteld. Het tweede deel is „EVU-Sperrzeit 1“.
 
 ```yaml
 automation heating:
@@ -478,11 +476,11 @@ automation heating:
           value: '110000000000000'
 ```
 
-Dit is mijn dashboard in Home Assistant, dat nog in ontwikkeling is:
+Dit is mijn dashboard in Home Assistant, waaraan ik nog werk:
 
 ![Dashboard](/media/screenshot/PV_HA_dash.png)
 
-- links: `text.boiler_hpin1opt` en de hierboven genoemde automatiseringen om dit in te stellen op "aan" en "uit".
+- links: `text.boiler_hpin1opt` en de bovenstaande automatiseringen om dit in te stellen op "aan" en "uit".
 - rechtsboven: een handgetekend schema waarin ik probeer een aantal van de meer dan 200 waarden uit EMS-ESP in kaart te brengen.
 - rechtsonder: de waarden boven de 200.
 
@@ -511,9 +509,9 @@ Deze optimalisatie bij lage belasting kan het gasverbruik met 15-20% verminderen
 ### Vereisten
 
 - Een thermometer met hoge resolutie en frequente bijwerking.
-- Deze thermometer instellen als een [Remote Thermostat](https://emsesp.org/Special-Functions/#remote-thermostats).
+- Deze thermometer instellen als een [Remote Thermostat](Special-Functions#remote-thermostats).
 - Een verwarmingsketel waarbij het instellen van `Heating Activated` op `off` de verwarming daadwerkelijk uitschakelt. Dit lijkt te gelden voor gasketels, maar zal hoogstwaarschijnlijk
-  niet werken bij warmtepompen. Gebruik in dat geval de entiteit `forceheatingoff`.
+  niet werken bij warmtepompen. Gebruik in dat geval de entiteit `heatingoff`.
 
 ### Afgeleide sensoren en automatiseringen
 
@@ -522,28 +520,28 @@ om een vloeiende curve te krijgen (met enige vertraging). Bijvoorbeeld (fragment
 
 ```yaml
 sensor:
-  -platform: filter
-   name: "filtered reference room temperature"
-   entity_id: sensor.reference_room_temperature
-   unique_id: filtered_reference_room_temperature
-   filters:
-     - filter: outlier
-       window_size: 4
-       radius: 2.0
-     - filter: lowpass
-       time_constant: 10
-     - filter: time_simple_moving_average
-       window_size: "00:15"
-       precision: 2
+  - platform: filter
+    name: "filtered reference room temperature"
+    entity_id: sensor.reference_room_temperature
+    unique_id: filtered_reference_room_temperature
+    filters:
+      - filter: outlier
+        window_size: 4
+        radius: 2.0
+      - filter: lowpass
+        time_constant: 10
+      - filter: time_simple_moving_average
+        window_size: "00:15"
+        precision: 2
 ```
 
-In de onderstaande afbeelding zie je de ruwe temperaturen met ruis en de gefilterde temperatuur. Pas indien gewenst de `lowpass`-filter `time_constant` en de `simple_moving_average`-filter `window_size` aan om de curve zo goed mogelijk te laten aansluiten.
+In de onderstaande afbeelding zie je de ruwe temperatuurwaarden met ruis en de gefilterde temperatuurwaarde. Pas de `lowpass`-instelling van het `time_constant`-filter en de `simple_moving_average`-instelling van het `window_size`-filter aan om de curve desgewenst beter te laten aansluiten.
 
 ![image](https://github.com/user-attachments/assets/cfe1cf9c-d825-4693-80ce-28e8684b9ecf)
 
 Met de gefilterde sensor is het nu mogelijk om automatiseringen in te stellen waarmee de verwarming wordt in- en uitgeschakeld zodra de referentiekamertemperatuur een drempelwaarde overschrijdt. Het `temperature`-attribuut van de thermostaat wordt als drempelwaarde gebruikt, zodat je de streeftemperatuur nog steeds op de gebruikelijke manier kunt aanpassen.
 
-Vanaf HA 2025.01 kunnen bij de numerieke trigger van Home Assistant alleen waarden met enkele precisie als trigger worden gebruikt. Omdat we onze tweepuntsregeling dichter bij het instelpunt willen houden, gebruiken we een aangepaste sjabloontrigger:
+Vanaf HA 2025.01 kunnen numerieke triggers in Home Assistant alleen worden geactiveerd door waarden met enkele precisie. Omdat we onze tweepuntsregeling dichter bij het instelpunt willen houden, gebruiken we een aangepaste sjabloontrigger:
 
 ```yaml
 alias: Deactivate Heating
@@ -560,7 +558,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'on'
     for:
       hours: 0
@@ -570,19 +568,19 @@ actions:
   - action: switch.turn_off
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
 
 Houd er rekening mee dat we de verwarming iets onder de ingestelde temperatuur uitschakelen, zodat we daar niet te ver boven uitkomen.
-De `-0.02`-waarde moet waarschijnlijk worden aangepast aan uw verwarmingssysteem en voorkeuren. Met de gefilterde sensor hebben we het
-`for:`-blok misschien niet strikt nodig, maar het is een extra veiligheidsmaatregel om daar iets in te hebben. Er is een extra vertraging van 5
-minuten voordat het systeem in werking treedt, om schommelingen te voorkomen. Pas dit indien nodig aan voor uw systeem (dit is mogelijk niet nodig bij de
+De `-0.02`-waarde moet waarschijnlijk worden aangepast aan uw verwarmingssysteem en voorkeuren. Met de gefilterde sensor is het `for:`-blok misschien niet
+strikt noodzakelijk, maar het biedt extra zekerheid om er iets in te hebben staan. Er is een extra vertraging van 5
+minuten voordat de verwarming wordt ingeschakeld om schommelingen te voorkomen. Pas dit indien nodig aan voor uw systeem (mogelijk niet nodig bij de
 gefilterde referentietemperatuur).
 
-De automatisering om de verwarming weer in te schakelen volgt hetzelfde patroon (met een andere aanpassingsfactor van `-0.05`, die je
-naar eigen behoefte moet aanpassen):
+De automatisering om de verwarming weer in te schakelen volgt hetzelfde patroon (met een andere aanpassingsfactor van `-0.05` die je
+naar behoefte moet aanpassen):
 
 ```yaml
 alias: Activate Heating
@@ -598,7 +596,7 @@ triggers:
       seconds: 0
 conditions:
   - condition: state
-    entity_id: switch.boiler_heating_activated
+    entity_id: switch.boiler_heatingactivated
     state: 'off'
     for:
       hours: 0
@@ -608,13 +606,13 @@ actions:
   - action: switch.turn_on
     target:
       entity_id:
-        - switch.boiler_heating_activated
+        - switch.boiler_heatingactivated
     data: {}
 mode: single
 ```
 
 Dit is een voorbeeldgrafiek waarin de `Heating activated`-entiteit en de temperatuur in de referentieruimte worden weergegeven, met een streeftemperatuur van
-20,5 °C, die tegen het einde van de weergegeven periode is aangepast naar 20 °C. Zoals u kunt zien, bedraagt de temperatuurafwijking, ondanks het primitieve regelalgoritme,
+20,5 °C, die tegen het einde van de weergegeven periode is gewijzigd naar 20 °C. Zoals u kunt zien, bedraagt de temperatuurafwijking, ondanks het primitieve regelalgoritme,
 ongeveer ±0,1 K, waarbij het verwarmingssysteem gedurende lange perioden uitgeschakeld was (op andere momenten daalde de afwijking tot ongeveer -0,25 K, maar herstelde zich nog steeds vrij snel. YMMV).
 
 ![image](https://github.com/user-attachments/assets/76cdbdcd-2010-493b-85f8-4253220888d9)
@@ -622,7 +620,7 @@ ongeveer ±0,1 K, waarbij het verwarmingssysteem gedurende lange perioden uitges
 De knop die in de automatisering wordt gebruikt, is een eenvoudige Aqara Zigbee-knop.
 
 :::info
-Ik gebruik een [MH0-C40IN thermometer](https://pvvx.github.io/MHO_C401N/) in combinatie met de [pvvx firmware](https://github.com/pvvx/ATC_MiThermometer), omdat deze een nauwkeurigheid van twee cijfers biedt en ongeveer één tot twee keer per minuut wordt bijgewerkt.  
+Ik gebruik een [MH0-C40IN thermometer](https://pvvx.github.io/MHO_C401N/) in combinatie met de [pvvx firmware](https://github.com/pvvx/ATC_MiThermometer), omdat deze twee cijfers nauwkeurigheid biedt en ongeveer één tot twee keer per minuut wordt bijgewerkt.  
  Houd er rekening mee dat thermometers met een lage resolutie en een lage bijwerkfrequentie uw vermogen om snel op temperatuurveranderingen te reageren, zullen beïnvloeden.  
  Als u dat wilt, kunt u met Tasmota en een DS18B20- of BME820-sensor een thermometer met hoge resolutie bouwen die regelmatig wordt bijgewerkt.
 :::
@@ -635,11 +633,13 @@ Zie [here](https://bosch-buderus-wp.github.io/docs/smarthome/ai) voor meer infor
 Er is ook een [metrics-page](https://bosch-buderus-wp.github.io/metrics/) waar de waarden van de warmtepomp worden opgeslagen en weergegeven.
 Als je wilt, kun je [contribute, read this further information](https://bosch-buderus-wp.github.io/metrics/howto).
 
-## `txpause` gebruiken om het busverkeer tijdelijk uit te schakelen
+## `txpause` gebruiken om het busverkeer tijdelijk stil te leggen
 
 _(by DiZil1)_ van https://github.com/emsesp/EMS-ESP32/discussions/1953#discussioncomment-15387910
 
-"Om je wat achtergrondinformatie te geven over waarom dit voor mij zo belangrijk is en niet zomaar een leuke extra: ik moet dit nauwlettend in de gaten houden, omdat A31-fouten in mijn opstelling na verloop van tijd vaak escaleren tot kritieke, blokkerende fouten, waardoor het verwarmingssysteem uiteindelijk wordt uitgeschakeld."
+"Om je wat achtergrondinformatie te geven over waarom dit voor mij zo belangrijk is en niet zomaar een leuke extra. Ik moet dit nauwlettend in de gaten houden, want in mijn opstelling hebben A31-fouten de neiging om na verloop van tijd uit te groeien tot kritieke, blokkerende fouten, waardoor het verwarmingssysteem uiteindelijk wordt uitgeschakeld."
+
+In dit voorbeeld bestaat `ems_esp_token` in `secrets.yaml` uit het woord `Bearer`, een spatie en een "Read and Write" [API key](Commands#definities). Na een herstart verzendt EMS-ESP opnieuw gegevens naar de bus. Vanuit 3.10.0 kunt u het verzenden permanent uitschakelen door **EMS Tx Mode** in te stellen op Off in **Instellingen > Toepassing**.
 
 ```yaml
 # =========================
