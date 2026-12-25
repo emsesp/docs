@@ -182,7 +182,7 @@ ems-esp:# log trace
 
 and then either a `read` or `watch`, e.g. `read 21 2D8` to show all the data from HC2 on a Mixing MM100.
 
-## Temperature Sensors
+## Temperature Sensors \{#temperature-sensors\}
 
 ### Unusual sensor readings
 

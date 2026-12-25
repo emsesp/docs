@@ -8,82 +8,93 @@ description: Integrate EMS-ESP with openHAB using MQTT Discovery or direct MQTT 
 
 ![logo](/media/logo/openhab-logo.png)
 
-EMS-ESP kann auf verschiedene Weise in openHab integriert werden:
+EMS-ESP lässt sich auf zwei Arten in openHAB integrieren:
 
-- HomeAssistant MQTT Components Binding (basierend auf dem Home Assistant-Erkennungsprotokoll)
-- MQTT-Bindung (Generisches MQTT-Ding)
+- Home Assistant-Bindung (basierend auf dem Home Assistant-Discovery-Protokoll)
+- MQTT-Bindung (Generisches MQTT-Thing)
 
-<figure> <img src="/media/screenshot/oh_dashboard.png" alt="Example Dashboard (items depend on heating system)" /> <figcaption>Beispiel Dashboard (Elemente hängen vom Heizungssystem ab)</figcaption> </figure>
+<figure>
+  <img src="/media/screenshot/oh_dashboard.png" alt="Example Dashboard (items depend on heating system)" />
+  <figcaption>Beispiel-Dashboard (Elemente hängen vom Heizsystem ab)</figcaption>
+</figure>
 
 :::note
-Es hängt von der Entität und dem Gerät ab, ob sie beschreibbar oder nur lesbar ist. Schauen Sie in die Liste der Entitäten [Entities](All-Entities) für alle verfügbaren Entitäten und zugehörigen Attribute.
+Ob ein Element beschreibbar oder nur lesbar ist, hängt vom jeweiligen Element und vom Gerät ab. In der Liste der Elemente [Entities](All-Entities) finden Sie alle verfügbaren Elemente und die dazugehörigen Attribute.
 :::
 
 :::note
-Die Dokumentation wurde für openHab Version 3.x erstellt
+Die Screenshots stammen aus openHAB 3, daher sehen neuere Versionen anders aus.
 :::
 
-## HomeAssistant MQTT Komponenten Bindung
+## Home Assistant-Bindung \{#homeassistant-mqtt-components-binding\}
 
 ### Installation
 
-EMS-ESP erstellt MQTT-Nachrichten mit dem Präfix `homeassistant/` für jedes Gerät und seine Werte (sogenannte Entitäten) auf der Grundlage des Home Assistant (HA) Discovery-Protokolls. Um die automatische Erkennung in openHAB zu ermöglichen, müssen [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) und [HomeAssistant MQTT Components Binding](https://www.openhab.org/addons/bindings/homeassistant/) installiert sein. Zusätzlich werden `JINJA` und `JSONPath` Transformationen benötigt, um alle Entitäten und Features abzubilden. In EMS-ESP aktivieren Sie die Option Discovery auf der Seite MQTT Settings.
+EMS-ESP erstellt für jedes Gerät und dessen Werte (sogenannte Entitäten) gespeicherte MQTT-Nachrichten mit dem Präfix `homeassistant/`, basierend auf dem Home Assistant (HA)-Discovery-Protokoll.
 
-Objekte in HA werden auf `Things`, Component+Node auf `ChannelGroup` und Component Features auf `Channels` abgebildet. Weitere Informationen finden Sie in der Spezifikation der Bindung.
+1. Aktivieren Sie in EMS-ESP unter **Einstellungen > MQTT** die Option **„MQTT-Erkennung aktivieren“** und wählen Sie als Erkennungstyp `Home Assistant` aus.
+2. Installieren Sie in openHAB das [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) und fügen Sie Ihren MQTT-Broker hinzu.
+3. Ab openHAB 5.1 muss zusätzlich das [Home Assistant Binding](https://www.openhab.org/addons/bindings/homeassistant/) installiert werden. In älteren Versionen ist es Teil des MQTT-Bindings.
+
+Objekte in HA werden auf `Things` abgebildet, „Component+Node“ auf `ChannelGroup` und „Component Features“ auf `Channels`. Weitere Informationen finden Sie in der Bindungsspezifikation.
 
 ### Entdeckung
 
-Je nach Einstellung Ihrer Heizung sollten Sie `Things` in Ihrem Posteingang sehen
+Je nach Ihrer Heizungsanlage sollten Sie eine entsprechende `Things`-Nachricht in Ihrem Posteingang finden.
 
-<figure> <img src="/media/screenshot/oh_inbox.png" alt="Inbox with EMS-ESP discovered Things" /> <figcaption>Posteingang mit EMS-ESP entdeckte Dinge</figcaption> </figure>
+<figure>
+  <img src="/media/screenshot/oh_inbox.png" alt="Inbox with EMS-ESP discovered Things" />
+  <figcaption>Posteingang mit von EMS-ESP erkannten Elementen</figcaption>
+</figure>
 
-Nach dem Hinzufügen des `Things` können Sie alle `Channels` sehen, die für das spezifische Gerät verfügbar sind und die Sie in EMS-ESP für MQTT aktiviert haben.
+Nachdem Sie das `Things` hinzugefügt haben, sehen Sie alle `Channels`, die für das jeweilige Gerät verfügbar sind und die Sie in EMS-ESP für MQTT aktiviert haben.
 
-<figure> <img src="/media/screenshot/oh_ex_thermostat.png" alt="Channels of a thermostat Thing" /> <figcaption>Kanäle eines Thermostat-Dings</figcaption> </figure>
+<figure>
+  <img src="/media/screenshot/oh_ex_thermostat.png" alt="Channels of a thermostat Thing" />
+  <figcaption>Kanäle eines Thermostats</figcaption>
+</figure>
 
-### Beschränkungen
-
-Derzeit gibt es einige Einschränkungen bei der Verwendung der Bindung. Eine davon betrifft auch die Integration von EMS-ESP in openHAB.
-
-- Die HomeAssistant-Klimakomponenten werden noch nicht unterstützt (Sie werden diese `Channels` nicht in der Liste finden)
-
-Es ist möglich, dass diese Entitäten in Zukunft je nach der weiteren Entwicklung der Bindung unterstützt werden.
+Die Bindung unterstützt außerdem die Klimadaten Ihres Thermostats und verfügt über Kanäle für den Betriebsmodus, die aktuelle Temperatur und die Solltemperatur.
 
 ## MQTT-Bindung
 
-EMS-ESP bietet alle Informationen über den [**MQTT**](Commands#mqtt)-Basispfad `ems-esp/` unter Verwendung von Topics und Payloads an, die auf `Generic MQTT Things` und verwandtes `Channels` abgebildet werden können.
+EMS-ESP stellt alle Informationen über den Basis-Pfad [**MQTT**](Commands#mqtt) `ems-esp/` bereit und verwendet dabei Themen und Nutzdaten, die auf `Generic MQTT Things` und verwandte `Channels`-Formate abgebildet werden können.
 
-openHAB bietet verschiedene Konfigurationsmodelle an, um neue Geräte hinzuzufügen
+openHAB bietet verschiedene Konfigurationsmodelle zum Hinzufügen neuer Geräte an
 
-- Datei-basiert
+- Dateibasiert
 - UI-gesteuert (kann kombiniert werden)
-  - yaml-basiert (Code-Editor)
-  - UI-geführte Menüs
+  - YAML-basiert (Code-Editor)
+  - UI-gesteuerte Menüs
 
-### Installation
+### Installation \{#installation-1\}
 
-Sie müssen den [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) als Client für einen MQTT-Broker und den [JSONPath Transformation Service](https://www.openhab.org/addons/transformations/jsonpath/) zur Auswahl der spezifischen Kanäle in der mitgelieferten JSON-Struktur von EMS-ESP installieren.
+Sie müssen das [MQTT Binding](https://www.openhab.org/addons/bindings/mqtt/) als Client für einen MQTT-Broker installieren und das [JSONPath Transformation Service](https://www.openhab.org/addons/transformations/jsonpath/), um die spezifischen Kanäle in der bereitgestellten JSON-Struktur von EMS-ESP auszuwählen.
 
 ### Dateibasierter Ansatz
 
-#### Generisches MQTT-Ding
+#### Allgemeines MQTT-Gerät
 
-Es ist möglich, für jedes Gerät ein eigenes `Generic MQTT Thing` oder alle in einem zu erstellen. Im Folgenden wird ein Beispiel gegeben, das Sie an Ihr entsprechendes Setup und Ihre Wünsche anpassen können. Es ist ein üblicher Ansatz, ein separates Set-Topic zu haben, das verwendet wird, um Daten zurück an den Broker zu senden. stateTopic repräsentiert den Zustand der Sache und commandTopic wird verwendet, um einen Wert zu setzen. Sie finden alle relevanten Informationen über das Topic, an das Sie einen Befehl senden müssen, im [**Commands**](Commands#mqtt).
+Es ist möglich, für jedes Gerät ein separates `Generic MQTT Thing`-Dokument zu erstellen oder alle in einem einzigen Dokument zusammenzufassen. Im Folgenden wird ein Beispiel vorgestellt, das an Ihre jeweilige Konfiguration und Ihre Anforderungen angepasst werden kann. Es ist üblich, ein separates „set“-Topic zu verwenden, über das Daten an den Broker zurückgesendet werden. „stateTopic“ repräsentiert den Zustand des Geräts, während „commandTopic“ zum Setzen eines Werts verwendet wird. Alle relevanten Informationen zu dem Topic, an das Sie einen Befehl senden müssen, finden Sie im [**Commands**](Commands#mqtt).
 
 ```python title="things/mqtt.things"
 Bridge mqtt:broker:broker "MQTT Bridge" [ host="127.0.0.1", secure=false ]{
     Thing topic ems-esp "Buderus Heating Pump" "gBoilerRoom" [availabilityTopic="ems-esp/status", payloadAvailable="online", payloadNotAvailable="offline"]{
     Channels:
-       Type switch : EMS_s_pvcooling "Cooling only with PV" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/pvcooling", ON="ON", OFF="OFF", transformationPattern="JSONPATH:$.pvcooling"]
-       Type number : EMS_n_pvraiseheat "Raise Hot Water with PV by" [stateTopic="ems-esp/thermostat_data", commandTopic="ems-esp/thermostat/pvraiseheat", transformationPattern="JSONPATH:$.pvraiseheat"]
-       Type string : EMS_maxheatheat "Auxilliary Heater Limit Heating" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/maxheatheat", transformationPattern="JSONPATH:$.maxheatheat"]
+       Type switch : EMS_s_pvcooling "Cooling only with PV" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/pvcooling", on="on", off="off", transformationPattern="JSONPATH:$.pvcooling"]
+       Type number : EMS_n_pvraiseheat "Raise Heating with PV by" [stateTopic="ems-esp/thermostat_data", commandTopic="ems-esp/thermostat/pvraiseheat", transformationPattern="JSONPATH:$.pvraiseheat"]
+       Type string : EMS_maxheatheat "Auxiliary Heater Limit Heating" [stateTopic="ems-esp/boiler_data", commandTopic="ems-esp/boiler/maxheatheat", transformationPattern="JSONPATH:$.maxheatheat"]
     }
 }
 ```
 
+:::note
+In diesen Beispielen werden die Standardformate von EMS-ESP verwendet: `on` und `off` für on/off-Werte sowie Text wie `2 kW` für Listen. Wenn Sie unter **Einstellungen > Anwendung** das **Boolesche Format API/MQTT** oder das **Enum-Format API/MQTT** geändert haben, verwenden Sie stattdessen diese Werte. Die Optionen in einer Liste können je nach Gerät variieren. Schlagen Sie diese unter [All Entities](All-Entities) nach.
+:::
+
 #### Artikel
 
-Es ist sinnvoll, die `autoupdate`-Funktion zu verwenden. Anstatt den erwarteten Wert aus der Änderung des Elements zu verwenden, wartet openHAB auf eine Aktualisierung von EMS-ESP über MQTT.
+Es ist durchaus sinnvoll, die Funktion `autoupdate` zu verwenden. Anstatt den erwarteten Wert aus der Änderung des Elements zu verwenden, wartet openHAB auf eine Aktualisierung von EMS-ESP über MQTT.
 
 ```python title="items/ems-esp.items"
 Switch           EMS_s_pvcooling
@@ -94,18 +105,18 @@ Switch           EMS_s_pvcooling
                  {channel="mqtt:topic:broker:ems-esp:EMS_s_pvcooling", autoupdate="false"}
 
 Number           EMS_n_pvraiseheat
-                 "Raise Hot Water with PV by [%.1f K]"
+                 "Raise Heating with PV by [%.1f K]"
                  <temperature>
                  (gBoilerRoomHeatingCircuit)
                  ["Setpoint","Temperature"]
                  {channel="mqtt:topic:broker:ems-esp:EMS_n_pvraiseheat", autoupdate="false", listWidget="oh-stepper-item"[min=0, max=5, step=1]}
 
 String           EMS_maxheatheat
-                 "Auxilliary Heater Limit Heating"
+                 "Auxiliary Heater Limit Heating"
                  <heating>
                  (gBoilerRoomHeating)
                  ["Control", "Current"]
-                 {channel="mqtt:topic:broker:ems-esp:EMS_maxheatheat", autoupdate="false", stateDescription=""[options="0=0 KW,1=2 kW,2=3 kW,3=4 kW,4=6 kW,5=9 kW"]}
+                 {channel="mqtt:topic:broker:ems-esp:EMS_maxheatheat", autoupdate="false", stateDescription=""[options="0 kW=0 kW,2 kW=2 kW,3 kW=3 kW,4 kW=4 kW,6 kW=6 kW,9 kW=9 kW"]}
 ```
 
 #### Sitemap (optional)
@@ -118,16 +129,19 @@ Frame label="Heating" {
 }
 ```
 
-<figure> <img src="/media/screenshot/oh_sitemap.png" alt="Example Sitemap (items depend on heating system)" /> <figcaption>Beispiel-Sitemap (Elemente hängen vom Heizungssystem ab)</figcaption> </figure>
+<figure>
+  <img src="/media/screenshot/oh_sitemap.png" alt="Example Sitemap (items depend on heating system)" />
+  <figcaption>Beispiel-Sitemap (die Einträge hängen vom Heizsystem ab)</figcaption>
+</figure>
 
 ### UI-basierter Ansatz
 
-Es ist auch möglich, die Benutzeroberfläche von openHab und den integrierten Code-Editor zu verwenden, um die Integration von EMS-ESP zu implementieren. Hierfür müssen mehrere Schritte nacheinander durchgeführt werden.
+Es ist auch möglich, die Benutzeroberfläche von openHAB und den integrierten Code-Editor zu nutzen, um die Integration von EMS-ESP zu realisieren. Dazu müssen mehrere Schritte nacheinander durchgeführt werden.
 
-1. Erstellen Sie einen MQTT-Broker mit (Dinge -> (+) Symbol -> MQTT-Bindung -> MQTT-Broker)
-2. Bearbeiten Sie den erstellten MQTT-Broker und fügen Sie den unten stehenden Code ein. Ändern Sie die Attribute nach Bedarf oder ändern Sie sie in der Benutzeroberfläche. (Dinge -> -Ihr erstellter MQTT-Broker- -> Code-Registerkarte)
+1. Erstellen Sie einen MQTT-Broker (über „Things“ → (+)-Symbol → „MQTT-Bindung“ → „MQTT-Broker“)
+2. Bearbeiten Sie den erstellten MQTT-Broker und fügen Sie den folgenden Code ein. Passen Sie die Attribute bei Bedarf an oder ändern Sie sie über die Benutzeroberfläche. (Things -> -Ihr erstellter MQTT-Broker- -> Registerkarte „Code“)
 
-#### MQTT-Broker und generisches MQTT-Ding
+#### MQTT-Broker & generisches MQTT-Gerät
 
 ```yaml title="MQTT Broker"
 UID: mqtt:broker:broker
@@ -147,8 +161,8 @@ configuration:
   enableDiscovery: true
 ```
 
-1. Erstellen Sie ein `Generic MQTT Thing` (Things -> (+) Icon -> MQTT Binding -> Generic MQTT Thing)
-2. Bearbeiten Sie das erstellte `Generic MQTT Thing` und fügen Sie den nachstehenden Code ein. Ändern Sie die Attribute nach Bedarf oder ändern Sie sie in der Benutzeroberfläche. (Dinge -> -Ihr erstelltes generisches MQTT-Ding- -> Registerkarte "Code")
+1. Erstellen Sie ein `Generic MQTT Thing` (Dinge -> (+)-Symbol -> MQTT-Bindung -> Generisches MQTT-Ding)
+2. Bearbeiten Sie die erstellte `Generic MQTT Thing`-Datei und fügen Sie den folgenden Code ein. Passen Sie die Attribute bei Bedarf an oder ändern Sie sie über die Benutzeroberfläche. (Things -> -Ihr erstelltes generisches MQTT-Thing- -> Registerkarte „Code“)
 
 ```yaml title="Generic MQTT Thing"
 UID: mqtt:topic:broker:ems-esp
@@ -172,11 +186,11 @@ channels:
       commandTopic: ems-esp/boiler/pvcooling
       stateTopic: ems-esp/boiler_data
       transformationPattern: JSONPATH:$.pvcooling
-      off: off
-      on: on
+      off: "off"
+      on: "on"
   - id: EMS_n_pvraiseheat
     channelTypeUID: mqtt:number
-    label: Raise Hot Water with PV by
+    label: Raise Heating with PV by
     description: null
     configuration:
       retained: false
@@ -188,7 +202,7 @@ channels:
       transformationPattern: JSONPATH:$.pvraiseheat
   - id: EMS_maxheatheat
     channelTypeUID: mqtt:string
-    label: Auxilliary Heater Limit Heating
+    label: Auxiliary Heater Limit Heating
     description: null
     configuration:
       commandTopic: ems-esp/boiler/maxheatheat
@@ -201,9 +215,9 @@ channels:
 
 #### Artikel
 
-Wählen Sie in der Übersicht der Dinge Ihr erstelltes `Thing` und wählen Sie `Channels`. In der Liste der Kanäle können Sie auf `Add Link to Item` verwenden klicken und ein Element erstellen.
+Wählen Sie in der „Things“-Übersicht Ihr erstelltes `Thing` aus und wählen Sie `Channels` aus. In der Liste der Kanäle können Sie auf „`Add Link to Item` verwenden“ klicken und einen Eintrag erstellen.
 
 ## Fehler
 
-- Es kann vorkommen, dass mqtt immer den aktuellen Zustand als Wert sendet, anstatt den neuen. Eine mögliche Lösung könnte darin bestehen, den openHab-Dienst neu zu starten und zu prüfen, ob Sie eine Artikeldimension haben. Wenn es eine gibt, entfernen Sie die Dimension.
-- Zurzeit gibt es keine Möglichkeit, den Status von `Thing` anzuzeigen, ohne eine Regel zu verwenden
+- Es kann vorkommen, dass MQTT immer den aktuellen Status als Wert übermittelt, anstatt den neuen. Eine mögliche Lösung wäre, den openHAB-Dienst neu zu starten und zu prüfen, ob eine Item-Dimension vorhanden ist. Falls ja, entfernen Sie diese Dimension.
+- Derzeit gibt es keine Möglichkeit, den Status von `Thing` anzuzeigen, ohne eine Regel zu verwenden.

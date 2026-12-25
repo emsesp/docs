@@ -38,7 +38,7 @@ From 3.10.0, admins can type console commands at the bottom of the **System Log*
 
 Commands that ask for more input, `set admin password` and `set wifi password`, don't work here. Use telnet or USB serial for those.
 
-## Admin Rights
+## Admin Rights \{#admin-rights\}
 
 The prompt shows whether you have admin rights: `#` if you do, `$` if you don't. `help` only lists the commands you can use.
 

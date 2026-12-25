@@ -4,110 +4,200 @@ title: Scheduler
 description: Run commands on a schedule, on a change or on a condition, and call other systems over HTTP
 ---
 
-# Scheduler
+# Terminplaner
 
-Verwenden Sie den Scheduler, um Befehle in bestimmten Intervallen auszuführen. Ein Zeitplan kann anstelle eines Befehls (`"target": "profile"`) auch ein [Profile](Profiles) ausführen. Hier einige Beispiele:
+Der Scheduler führt einen Befehl oder ein [Profile](Profiles) für Sie aus: zu einem festgelegten Zeitpunkt, in regelmäßigen Abständen, wenn sich ein Wert ändert oder wenn eine Bedingung erfüllt ist. Hier einige Beispiele:
 
-- Stellen Sie die Warmwassertemperatur morgens und abends auf einen höheren Wert ein.
-- Führen Sie jede Woche einen regelmäßigen Systemneustart durch (auch wenn das eigentlich nicht nötig sein sollte!), indem Sie `system/restart` in das Befehlsfeld eingeben.
-- Sende eine Nachricht an das Protokoll und an MQTT mithilfe des Befehls `system/message`
-- Verwendung in Kombination mit einer benutzerdefinierten „ram“-Entität, um Daten über eine andere API wie `{"url":"http://server.tld/path/file", "key":"nameofkey"}` abzurufen und diese als Bedingung im Scheduler zu verwenden
-- Daten über einen RESTful-HTTP-POST-Befehl an eine externe API senden, zum Beispiel `{"url":"http://192.168.0.100/cm?cmnd=power"} == {"power":"off"}`
-- Dient dazu, ein Home Assistant-Skript oder einen Dienst aufzurufen, wenn eine Bedingung ausgelöst wird, z. B. `{ "url":"http://<ha ip>/api/services/script/my_script", "header":{"authorization":"Bearer <ha key>", "Content-Type":"application/json"} }`
+- Stellen Sie die Warmwassertemperatur morgens und abends höher ein.
+- die Vorlauftemperatur jede Minute auf der Grundlage eines anderen Werts einstellen
+- eine Meldung an das Protokoll und an MQTT senden, wenn etwas passiert
+- einen Wert aus einem anderen System abrufen oder einen Smart Plug oder ein Home-Assistant-Skript steuern
 
-:::warning[Verwendung von HTTPS in Scheduler-Befehlen]
-HTTPS wird nur bei den ESP32- und ESP32-S3-Varianten mit PSRAM unterstützt, wenn `url` für die Kommunikation mit einem externen Endpunkt verwendet wird. In diesem Fall wird auf HTTP zurückgegriffen, was möglicherweise zu einer Fehlermeldung führt.
+Sie finden es unter **Module > Scheduler**. Ab 3.10.0 können nur Administratoren es öffnen und ändern.
+
+## Einen Zeitplan erstellen
+
+Ein Zeitplan enthält den Befehl selbst nicht. Zunächst erstellen Sie einen Befehl und anschließend einen Zeitplan, der diesen ausführt.
+
+### 1. Den Befehl erstellen
+
+Gehen Sie zu **Module > Befehle** und klicken Sie auf **Hinzufügen**.
+
+| Feld | Beispiel | Anmerkungen |
+| --- | --- | --- |
+| Name | `night_mode` | Bis zu 19 Buchstaben, Ziffern oder `_`. Jeder Name darf nur einmal verwendet werden |
+| Befehl | `thermostat/hc1/mode` | Was ausgeführt werden soll: `<device>/<entity>`, ein [system command](Commands#systembefehle) wie beispielsweise `system/restart` oder ein [web request](#httphttps-fordert-http-an) |
+| Wert | `night` | Der zu schreibende Wert. Es kann sich auch um ein [formula](#formeln) handeln. Lassen Sie das Feld leer, wenn der Befehl keinen Wert benötigt |
+| Gäste können diesen Befehl ausführen | aus | Nur zur manuellen Ausführung oder mit einem „Read“-API-Schlüssel. Ein Zeitplan benötigt ihn nicht (aus 3.10.0) |
+
+Sie können denselben Befehl in mehreren Zeitplänen verwenden und ihn auch selbst über die WebUI, die Konsole, die API oder MQTT ausführen.
+
+Um mehrere Werte gleichzeitig zu schreiben, erstellen Sie stattdessen ein [Profile](Profiles).
+
+### 2. Erstellen Sie den Zeitplan
+
+Gehen Sie zu **Module > Terminplaner** und klicken Sie auf **Hinzufügen**.
+
+| Feld | Anmerkungen |
+| --- | --- |
+| Typ | Ausführungszeitpunkt: **Zeitplan**, **Timer**, **Bei Änderung** oder **Bedingung**, siehe [below](#types) |
+| Ziel | **Befehl** oder **Profil** (aus 3.10.0) und anschließend das auszuführende Element |
+| Name | Erforderlich. Maximal 19 Buchstaben, Ziffern oder `_`. Jeder Name darf nur einmal verwendet werden |
+| Aktiv | Ein neuer Zeitplan ist deaktiviert, bis Sie diese Option aktivieren |
+
+Speichern Sie Ihre Änderungen auf der Seite, wenn Sie fertig sind.
+
+:::note[Upgrade von Versionen vor 3.9]
+Vor Version 3.9 waren der Befehl und der Wert Teil des Zeitplans. Beim Upgrade erstellt EMS-ESP für jeden Zeitplan einen Befehl mit demselben Namen. Der Typ „Sofort“ existiert nicht mehr: Verwenden Sie stattdessen die Schaltfläche „Ausführen“ auf der Seite „Befehle“.
 :::
 
-Beim Anlegen eines Scheduler-Eintrags ist das `name` optional, es ist jedoch sinnvoll, einen Namen zu vergeben. So können Sie den Eintrag über einen Befehl (enable/disable) steuern und den Status im MQTT-Thema `scheduler_data` abrufen.
+## Wenn ein Zeitplan ausgeführt wird \{#types\}
 
-![Web](/media/screenshot/web_scheduler.png)
+| Typ | Läufe | Beispiel |
+| --- | --- | --- |
+| **Zeitplan** | Zu einer beliebigen Uhrzeit an den von Ihnen gewählten Tagen. Ab 3.10.0 können Sie dies auch auf bestimmte Monate und auf einen bestimmten Tag im Monat beschränken | Jeden Montag um `06:30` oder nur am 1. November |
+| **Timer** | Immer wieder, mit diesem Abstand in Stunden und Minuten | `00:10` läuft alle 10 Minuten |
+| **Bei Änderung** | Wenn sich der Wert einer Entität ändert | `boiler/outdoortemp` |
+| **Bedingung** | Wenn ein [condition](#bedingungen) wahr wird | `boiler/outdoortemp < 0` |
 
-Der Scheduler kann auch dazu verwendet werden, Werte in regelmäßigen Abständen auf der Grundlage eines Werts einer anderen Entität oder sogar einer benutzerdefinierten Entität (Variablen) festzulegen. Um beispielsweise die Vorlauftemperatur des Heizkessels jede Minute auf der Grundlage einer vom Benutzer verwalteten Entität festzulegen, die extern gesteuert wird (z. B. in Home Assistant), würde dies wie folgt aussehen:
+Gut zu wissen:
 
-![Web](/media/screenshot/web_scheduler_custom.png)
-![Web](/media/screenshot/web_scheduler_flowtemp.png)
+- In der ersten Minute nach dem Start von EMS-ESP läuft nichts.
+- Ein **Zeitplan** benötigt die korrekte Uhrzeit, aktivieren Sie daher NTP. Wenn Sie Wochentage und einen Tag des Monats auswählen, müssen beide übereinstimmen.
+- Ein **Timer** zählt ab dem Start von EMS-ESP, nicht ab der Uhrzeit. `01:00` wird stündlich ausgeführt, jedoch nicht zur vollen Stunde.
+- Ein **Timer** von `00:00` wird nur einmal ausgeführt, etwa eine Minute nach dem Start von EMS-ESP. Wenn der Befehl fehlschlägt, wird er einige Male erneut versucht.
+- Ab 3.10.0 überspringt EMS-ESP einen Schreibvorgang, wenn derselbe Wert vor weniger als 55 Sekunden an dieselbe Entität gesendet wurde. Ein Timer von `00:01` ist davon nicht betroffen.
+
+### Über Veränderungen
+
+Geben Sie eine Entität als `<device>/<entity>` ein, zum Beispiel `boiler/outdoortemp`, `thermostat/hc1/seltemp`, `temperaturesensor/<name>`, `analogsensor/<name>` oder `custom/<name>`. Werte von `system` können hier nicht verwendet werden.
+
+:::warning[Nur eine Entität aus 3.8.3]
+Ältere Versionen akzeptierten eine Liste von Entitäten. Ab 3.8.3 wird ein Zeitplan mit einer solchen Liste niemals ausgeführt, und Sie erhalten keine entsprechende Meldung. Erstellen Sie stattdessen für jede Entität einen eigenen Zeitplan. Sie können alle denselben Befehl ausführen.
+:::
+
+## Einen Zeitplan aktivieren und deaktivieren
+
+Verwenden Sie den Schalter auf der Seite „Scheduler“ oder dessen Namen:
+
+- API: `on` oder `off` an `scheduler/<name>` senden, siehe [Commands](Commands#befehle-profile-zeitplaner-und-spotpreis)
+- MQTT: `on` oder `off` an `<base>/scheduler/<name>` senden
+- Konsole: `call scheduler <name> off`
+
+Der Status wird im MQTT-Thema `scheduler_data` veröffentlicht. Wenn die [Home Assistant](Home-Assistant)-Erkennung aktiviert ist, fungiert jeder Zeitplan zudem als Schalter in Home Assistant.
 
 ## Bedingungen
 
-Der in **Version 3.7** eingeführte Scheduler wurde erweitert und unterstützt nun bedingte Anweisungen und Formeln, die in den Feldern `Command` and/or `Value` für die Typen „Timer“, „On Change“ und „Condition“ verwendet werden können.
+Alle 10 Sekunden wird eine Bedingung überprüft. Der Befehl wird ausgeführt, sobald das Ergebnis auf „wahr“ wechselt. Solange die Bedingung wahr bleibt, wird der Befehl nicht erneut ausgeführt, sondern erst, nachdem sie zuvor einmal falsch war.
 
-Bedingungen unterliegen einer strengen Syntax (siehe unten) und werden alle 10 Sekunden ausgewertet. Die Bedingung wird nur ausgeführt, wenn sich ihr Wert von „falsch“ auf „wahr“ ändert. Dies ist eine leistungsstarke neue Funktion, mit der Sie beispielsweise einen Zeitplan auf der Grundlage einer Bedingung festlegen oder einen Wert basierend auf einer Bedingung setzen können.
+- Das Ergebnis muss genau `1` lauten. Das heißt, bei `3 > 2` und `3 - 2` wird der Befehl ausgeführt, bei `3 < 2` und `3 + 2` hingegen nicht.
+- Nach einem Neustart oder nach dem Speichern der Seite „Scheduler“ wird eine Bedingung, die bereits erfüllt ist, erneut ausgeführt.
+- Wenn ein Element in der Bedingung nicht vorhanden ist, wird der Befehl nicht ausgeführt.
 
-Beachten Sie bitte die folgenden Regeln:
+Einige Beispiele:
 
-- Eine Bedingung muss ein logischer Wert `0` oder `1` sein; die Bedingung ist nur für `1` gleich `true`, ein arithmetisches Ergebnis `1` wird ebenfalls als `true` interpretiert
-  Der Befehl „schedule“ wird für `3 > 2, 3 - 2` ausgeführt.
-  Der Befehl „schedule“ wird für `3 < 2` und `3 + 2` nicht ausgeführt.
-- Leerzeichen sind nicht erforderlich, machen die Formel aber übersichtlicher
-- Auf EMS-ESP-Werte wird über `<device>/<entity>` oder `<device>/<entity>/value` zugegriffen. Das `<entity>` kann zusätzliche Präfixe wie `<hc2>` enthalten.
-- Bei der Auswertung von booleschen Werten und Aufzählungswerten werden die vom Benutzer festgelegten Einstellungen für das boolesche Format (`0/1`, `off/on`, `OFF/ON` oder `false/true`) und das Enum-Format (value/index) verwendet. Überprüfen Sie den richtigen Wert, bevor Sie einen Zeitplan festlegen, indem Sie die API direkt abfragen. Gehen Sie beispielsweise zu `http://ems-esp.local/api/thermostat`, um zu sehen, ob der Aufbau „mittel“ ist, und erstellen Sie dann die Regel mit `thermostat/building == medium`.
-- Zeichenfolgen, die Sonderzeichen enthalten, müssen in Anführungszeichen gesetzt werden, z. B. `boiler/pumpmode == "delta-P2"`, um einen Berechnungsfehler bei „delta minus P2“ zu vermeiden.
-- Alle Zeichenfolgen werden in Kleinbuchstaben umgewandelt (vor v3.7.2)
-- Befehle, auf die ein Trennzeichen folgt (`/`), müssen in Klammern gesetzt werden, z. B. `(boiler/seltemp)/2`
-- Der Befehl „condition“ wird nur ausgeführt, wenn sich die Bedingung von `false` zu `true` ändert. Bleibt die Bedingung wahr, wird der Befehl nicht wiederholt.
-- Ein Befehlswert kann auch eine Formel sein
-- zulässige Operationen:
-  - Arithmetik: `+` `-` `*` `/` `%`
-  - Funktionen: `round` `abs` `int` `exp` `log` `sqrt` `pow`, `hex`
-  - Logik: `==` `!=` `<=` `>=` `<` `>` `&&` `||`
-  - Präfix: `!` (nicht) und `-` (Negation)
-  - Bedingte Operationen: `<cond1> ? <expr1> : <expr2>` Beispiele:
-    - (vor v3.7.2 zulässig) `<cond> ? 5 + <expr1> : 5 + <expr2>`
-    - (zulässig seit v3.7.2) `5 + (<cond> ? <expr1> : <expr2>)` und kaskadierende Bedingungen `<cond1> ? <cond2> ? <expr1> : <expr2> : <cond3> ? <expr3> : <expr4>`
+- `boiler/outdoortemp < 0`
+- `thermostat/building == medium`
+- `boiler/pumpmode == "delta-P2"`
+- `solar/cylbottomtemp > (temperaturesensor/boiler_backflow + 4) && boiler/outdoortemp < 10`
 
-Ein „On Change“-Trigger ist eine Liste von Entitäten im Format `<device>/<entity>`, zum Beispiel `boiler/outdoortemp custom/setpoint`.
-Da sich Entitäten niemals gleichzeitig ändern, sind logische Operatoren wie `&&` hier nicht sinnvoll. Beachten Sie, dass die Verwendung von `system` als `<device>` nicht unterstützt wird.
+## Formeln
 
-![Web](/media/screenshot/web_conditions_1.png)
+Sie können Formeln in einer Bedingung und im Wert eines Befehls verwenden. Dieser Befehl legt beispielsweise die Vorlauftemperatur anhand der Außentemperatur und Ihrer eigenen [custom entity](Custom-Entities) `seltemp` fest. Führen Sie ihn mit einem Timer von `00:01` aus:
 
-![Web](/media/screenshot/web_conditions_2.png)
+- Befehl: `boiler/selflowtemp`
+- Wert: `(custom/seltemp - boiler/outdoortemp) * 2.8 + 5`
 
-## HTTP/HTTPS-Anfragen
+### Entitäten und Text
 
-Das Senden oder Abrufen von Daten über HTTP/HTTPS-Anfragen ist möglich, indem ein JSON-Objekt als Scheduler-Befehl oder -Wert gesendet wird.
+- Schreibe eine Entität als `<device>/<entity>`, wobei der Schaltkreis, falls vorhanden, vor der Entität steht, zum Beispiel `thermostat/hc2/seltemp`.
+- Setze ein Element in Klammern, wenn ein `/` darauf folgt: `(boiler/seltemp)/2`.
+- Setze Text in Anführungszeichen, wenn er Leerzeichen, Ziffern oder Satzzeichen enthält: `"delta-P2"`, `"Heating is off!"`. Ein einzelnes Wort wie `medium` benötigt keine Anführungszeichen.
+- Bei `==` und `!=` wird die Groß- und Kleinschreibung nicht berücksichtigt.
+- On/off-Werte und -Listen entsprechen dem booleschen Format und dem Enum-Format unter **Einstellungen > Anwendung**. Wenn das Format `1/0` lautet, vergleichen Sie es mit `1` und nicht mit `on`. Der [API](Commands#http) zeigt Ihnen den genauen Wert an.
 
-Verwenden Sie die Notation `{"url":"<url>", ["header":"<header>"], ["method":"<method>"], ["key":"<key>"], ["keys":"<keys>"]}`,
+### Betrieb
 
-`url` ist die URL des Endpunkts, von dem Daten abgerufen oder an den Daten gesendet werden sollen, im Format `http://server.tld/path/file`, und ist obligatorisch. Sowohl HTTP als auch HTTPS werden unterstützt.
+| Art | Vorgänge |
+| --- | --- |
+| Arithmetik | `+` `-` `*` `/` `%` (Rest) `^` (Potenz, `2^3` ist 8) |
+| Vergleichen | `==` `!=` `<` `<=` `>` `>=` |
+| Logik | `&&` (und) `\|\|` (oder) `!` (nicht) |
+| Auswahl | `<condition> ? <value if true> : <value if false>` |
 
-`header` ist standardmäßig `{"content-type":application/json"}`, wenn der Scheduler `Value` ein JSON-Objekt ist; andernfalls wird der Wert auf `{"content-type":"text/plain"}` gesetzt. Dies kann durch einen benutzerdefinierten Header überschrieben werden oder indem ein Token wie `{"content-type":"application/json", "token":"mytoken"}` in den Header aufgenommen wird.
+`&&` und `||` haben dieselbe Priorität und werden von links nach rechts ausgewertet; verwenden Sie daher Klammern, wenn Sie sie miteinander kombinieren.
 
-`method` ist standardmäßig `GET`, kann jedoch mit den Methoden `POST`, `PUT`, `DELETE` oder `PATCH` überschrieben werden. Wenn der Scheduler `Value` ein JSON-Objekt ist, wird er beim Senden der Daten automatisch auf `POST` gesetzt.
+Sie können eine Auswahl in Klammern innerhalb einer Formel, `5 + (<condition> ? <value> : <value>)`, und innerhalb einer anderen Auswahl einfügen.
 
-Mit `key` und `keys` lassen sich bei der Ausführung einer GET-Anfrage bestimmte JSON-Objekte aus der zurückgegebenen Nutzlast extrahieren.
+| Funktion | Ergebnis | Beispiel |
+| --- | --- | --- |
+| `round` | Wird auf eine ganze Zahl gerundet | `round(2.6)` ist 3 |
+| `int` | Entfernt die Dezimalstellen | `int(2.6)` ist 2 |
+| `abs` | Entfernt das Minuszeichen | `abs(-5)` ist 5 |
+| `sqrt` | Quadratwurzel | `sqrt(9)` ist 3 |
+| `pow` | Quadrat. Verwende `^` für andere Potenzen | `pow(3)` ist 9 |
+| `exp` | e hoch die Zahl | `exp(0)` ist 1 |
+| `ln` | Natürlicher Logarithmus | `ln(1)` ist 0 |
+| `log` | Logarithmus zur Basis 10 | `log(100)` ist 2 |
+| `hex` | Wandelt einen Hexadezimaltext in eine Zahl um | `hex("ff")` ist 255 |
+| `tohex` | Wandelt eine Zahl in einen Hexadezimaltext um | `tohex(255)` ist FF |
+| `rnd` | Zufallszahl zwischen 0 und der Zahl | `rnd(10)` |
 
-### Beispiele:
+## HTTP/HTTPS fordert \{#http\} an
 
-### Die neuesten EMS-ESP-Versionen abrufen und in einem benutzerdefinierten Entitätsfeld speichern
+EMS-ESP kann andere Systeme aufrufen. Formulieren Sie die Anfrage als JSON:
 
-Befehl: `custom/latest_version`
-Wert: `{"url":"https://emsesp.org/versions.json"}`
+`{"url":"<url>", "method":"<method>", "header":{<headers>}, "key":"<key>"}`
 
-`latest_version` ist der Name der benutzerdefinierten Entität, in der die aktuellste EMS-ESP-Version als RAM-Wert gespeichert wird.
+Es ist lediglich `url` erforderlich.
 
-### Den Inhalt einer benutzerdefinierten Entität an den Pushover-Benachrichtigungsdienst senden
+- Im Feld **Befehl** wird die Anfrage gesendet und die Antwort ignoriert. Wenn der Befehl auch einen Wert enthält, wird dieser als Hauptteil gesendet.
+- Im Feld **Wert** oder in einer Bedingung wird die Anfrage durch die Antwort ersetzt.
 
-Befehl: `{"url":"https://api.pushover.net/1/messages.json"}`
-Wert: `{"user":"<user id>", "token":"<token>", "message":custom/<name>}`
+| Legende | Anmerkungen |
+| --- | --- |
+| `url` | Beginnt mit `http://` oder `https://`. Nach dem `?` können Entitäten verwendet werden |
+| `method` | `GET` (Standard) oder `POST`. Eine Anfrage mit einem Body wird immer als `POST` gesendet. Andere Methoden werden nicht unterstützt |
+| `header` | Zum Beispiel `{"Authorization":"Bearer <token>"}`. Bei einem `POST` wird der Inhaltstyp auf JSON gesetzt, wenn der Body mit `{` beginnt, andernfalls auf Klartext, sofern Sie ihn hier nicht anders festlegen |
+| `key` | Übernimmt einen Wert aus einer JSON-Antwort, zum Beispiel `"key":"POWER"`. Bei der Groß- und Kleinschreibung wird unterschieden |
+| `keys` | Das Gleiche gilt für einen Wert, der tiefer in der Antwort steht, zum Beispiel `"keys":["stable","version"]`. Verwenden Sie für eine Position in einer Liste eine Zahl, beginnend bei 0 |
 
-Hierbei wird die [Pushover](https://pushover.net)-API verwendet, um eine Nachricht an den Pushover-Benachrichtigungsdienst zu senden.
+:::warning[Bevor Sie Webanfragen verwenden]
 
-`<name>` ist der Name der benutzerdefinierten Entität der zu sendenden Nachricht.
+- Nur die Antwort 200 gilt als Erfolg. Bei allen anderen Ergebnissen, also auch bei 201 oder 204, wird im Protokoll eine Warnung ausgegeben.
+- HTTPS-Zertifikate werden nicht überprüft, sodass die Verbindung zwar verschlüsselt ist, EMS-ESP jedoch nicht feststellen kann, ob es mit dem richtigen Server kommuniziert. HTTPS benötigt zudem mehr freien Speicher, was auf Boards ohne PSRAM ein Problem darstellen kann.
+- Eine Anfrage in einer Bedingung wird alle 10 Sekunden gesendet, und EMS-ESP wartet auf die Antwort. Verwenden Sie diese Funktion nur mit einem schnellen Server in Ihrem eigenen Netzwerk. Andernfalls rufen Sie den Wert mithilfe eines Timers in eine benutzerdefinierte Entität ab und verwenden Sie diese Entität in der Bedingung.
 
-### Den Status eines Tasmota-Steckers auslesen (GET)
+:::
 
-Wert: `{"url":"http://<tasmota IP>/cm?cmnd=Power", "key":"POWER"}`
+### Beispiele
 
-### Um zu prüfen, ob ein Tasmota-Stecker ein- oder ausgeschaltet ist (GET)
+#### Speichern Sie die neueste EMS-ESP-Version in einer benutzerdefinierten Entität
 
-Wert: `{"url":"http://<tasmota IP>/cm?cmnd=power", "key":"power"} == off`
-oder `{"url":"http://<tasmota IP>/cm?cmnd=power"} == {"power":"off"}`
+- Befehl: `custom/latest_version`
+- Wert: `{"url":"https://emsesp.org/versions.json", "keys":["stable","version"]}`
 
-### Den Energiezustand eines Tasmota-Steckers festlegen (GET)
+`latest_version` ist der Name eines [custom entity](Custom-Entities), der im Arbeitsspeicher gespeichert ist.
 
-Befehl: `{"url":"http://<tasmota IP>/cm?cmnd=power%20on"}`
+#### Eine Benachrichtigung mit Pushover senden
 
-### Ein Shelly-Relais einschalten (GET)
+- Befehl: `{"url":"https://api.pushover.net/1/messages.json"}`
+- Wert: `{"user":"<user id>", "token":"<token>", "message":custom/<name>}`
 
-Befehl: `{"url":"http://<shelly IP>/relais/0?turn=on"}`
+`<name>` ist die benutzerdefinierte Entität, die die Nachricht enthält. Die Benutzer-ID und das Token finden Sie unter [Pushover](https://pushover.net).
+
+#### Ein Home Assistant-Skript ausführen
+
+- Befehl: `{"url":"http://<HA IP>:8123/api/services/script/my_script", "method":"POST", "header":{"Authorization":"Bearer <HA token>", "Content-Type":"application/json"}}`
+
+#### Prüfen, ob ein Tasmota-Stecker ausgeschaltet ist
+
+- Bedingung: `{"url":"http://<Tasmota IP>/cm?cmnd=Power", "key":"POWER"} == off`
+
+#### Einen Tasmota-Stecker einschalten
+
+- Befehl: `{"url":"http://<Tasmota IP>/cm?cmnd=power%20on"}`
+
+#### Ein Shelly-Relais einschalten
+
+- Befehl: `{"url":"http://<Shelly IP>/relay/0?turn=on"}`

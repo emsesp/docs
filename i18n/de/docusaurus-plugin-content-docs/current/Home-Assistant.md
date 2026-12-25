@@ -1,386 +1,73 @@
 ---
 id: Home-Assistant
 title: Home Assistant
-description: Home Assistant findet EMS-ESP-Geräte über MQTT. So schalten Sie das ein, mit Beispielen für Alerts, Duschen und das Zurückschreiben eines Werts.
+description: Home Assistant discovers EMS-ESP devices over MQTT. How to turn that on, and examples for alerts, showers, and writing a value back.
 ---
 
 # Home Assistant
 
 ![Home Assistant](/media/logo/home-assistant.png)
 
-Discovery einschalten, und Home Assistant kennt die Namen schon. Kessel, Thermostat und Sensoren erscheinen als Entitäten für Ihr Dashboard.
+EMS-ESP kann seine Geräte und Entitäten in Home Assistant selbst erstellen. Der Heizkessel, der Thermostat und die Sensoren werden als Entitäten bereitgestellt, die Sie auf einem Dashboard platzieren und in Automatisierungen verwenden können.
 
-Aktivieren Sie Discovery auf der Seite MQTT-Einstellungen. EMS-ESP veröffentlicht für jedes Gerät und jede Entität eine gespeicherte Nachricht unter `homeassistant/`, zum Beispiel `EMS-ESP Thermostat`. In Home Assistant öffnen Sie Einstellungen, dann Geräte und Dienste, dann MQTT, und nehmen das Gerät auf ein Dashboard.
+## Discovery aktivieren
 
-Ab 3.10.0 erscheinen [Alerts](Alerts) auch als binäre Sensoren, ausgelöst oder im Leerlauf, auf einem Gerät namens `alerts`. [Spot Price](Spot-Price) veröffentlicht `price_data` und legt noch keine Discovery-Sensoren an. Legen Sie diese MQTT-Sensoren selbst an, wenn Sie sie auf einem Dashboard brauchen. [Profiles](Profiles) laufen über das Topic `profiles/<name>`, genauso wie Befehle.
+1. Richten Sie MQTT in Home Assistant und in EMS-ESP mit demselben Broker ein. Siehe [MQTT](MQTT).
+2. Aktivieren Sie in EMS-ESP unter **Einstellungen > MQTT** die Option **„MQTT-Erkennung aktivieren“**.
+3. Öffne in Home Assistant **Einstellungen > Geräte & Dienste > MQTT**.
 
-![Ein EMS-ESP-Gerät in Home Assistant](/media/screenshot/ha_device.png)
+Es gibt ein Home Assistant-Gerät für EMS-ESP selbst, das `ems-esp` heißt, sowie jeweils ein Gerät für jedes EMS-Gerät, zum Beispiel `ems-esp Boiler` und `ems-esp Thermostat`. Eine Entität erscheint, sobald EMS-ESP einen Wert dafür empfangen hat.
 
-Jedes dieser Geräte kann auf eine eigene Dashboard-Ansicht.
+![An EMS-ESP device in Home Assistant](/media/screenshot/ha_device.png)
 
-![Ein Home-Assistant-Dashboard, gespeist von EMS-ESP](/media/screenshot/ha_lovelace.png)
+Jedes dieser Geräte kann in einer eigenen Dashboard-Ansicht angezeigt werden.
 
-## Automatisierungen
+![A Home Assistant dashboard fed by EMS-ESP](/media/screenshot/ha_lovelace.png)
 
-Die Beispiele unten beobachten einen Start, eine Wiederverbindung, eine Dusche, eine Thermostatänderung und eine Einmalladung. Sie zeigen auch, wie ein Wert über MQTT oder die API gelesen und geschrieben wird.
+## Was Sie erhalten
 
-### Warnmeldung beim Start von EMS-ESP
+- Werte, die Sie nur lesen können, sind `sensor`- oder `binary_sensor`-Entitäten. Werte, die Sie ändern können, sind `number`-, `switch`-, `select`- oder `text`-Entitäten; Sie benötigen also weder die API noch eigene MQTT-Nachrichten, um diese zu ändern.
+- Heizkreise mit einem Betriebsmodus erhalten ebenfalls eine `climate`-Entität, zum Beispiel `climate.thermostat_hc1`.
+- [Custom Entities](Custom-Entities), [sensors](Sensors) und der Dusch-Timer werden ebenfalls angezeigt. Jedes [schedule](Scheduler) ist ein Schalter.
+- Von 3.10.0 und [Alerts](Alerts) sind binäre Sensoren, die entweder ausgelöst sind oder sich im Ruhezustand befinden.
+- Laut 3.10.0 verfügt jedes EMS-Gerät über eine Status-Entität. Wenn ein Gerät keine Daten mehr sendet, sind seine Entitäten nicht mehr verfügbar.
+- Ausgehend von 3.10.0 zeigt `update.firmware` an, wenn eine neue EMS-ESP-Firmware verfügbar ist. Sie installieren diese über die EMS-ESP-WebUI.
 
-```yaml
-alias: EMS-ESP booted
-description: Notify when EMS-ESP boots
-triggers:
-  - trigger: mqtt
-    topic: ems-esp/heartbeat
-conditions:
-  - condition: template
-    value_template: '{{ trigger.payload_json.uptime_sec | int(9999) < 60 }}'
-actions:
-  - data:
-      message: EMS-ESP
-      title: EMS-ESP has booted
-    action: notify.notify
-mode: single
-```
+[Spot Price](Spot-Price) veröffentlicht `price_data`, wurde jedoch noch nicht erkannt. Fügen Sie diese MQTT-Sensoren selbst hinzu, wenn Sie sie nutzen möchten.
 
-### Benachrichtigung, wenn EMS-ESP die Verbindung zum WLAN-Netzwerk verliert und sich wieder damit verbindet
+### Namen von Entitäten
 
-```yaml
-alias: EMS-ESP Wifi Reconnected
-description: Notify when EMS-ESP reconnects
-triggers:
-  - entity_id:
-      - sensor.system_wifireconnects
-    trigger: state
-conditions: []
-actions:
-  - data:
-      message: EMS-ESP has reconnected!
-      title: EMS-ESP
-    action: notify.mobile_app_my_iphone
-mode: single
-```
+In den Beispielen auf dieser Seite werden die Standardbezeichnungen verwendet, wie beispielsweise `number.boiler_dhw_seltemp`: das Gerät, die Schaltung und die Kurzbezeichnung aus der Seite [Entities](All-Entities). Ihre Bezeichnungen können davon abweichen:
 
-### Integration der Dusche
+- Über die Option **Entity-ID-Format** in den MQTT-Einstellungen lassen sich die Namen ändern. Bei `Multiple Instances, Short Name` beginnen sie mit der MQTT-Basis, zum Beispiel `number.ems_esp_boiler_dhw_seltemp`. Durch eine Änderung dieser Einstellung werden alle Entitäten umbenannt.
+- Entitäten, die bereits in Home Assistant vorhanden waren, behalten ihren bisherigen Namen.
 
-Im Folgenden sind die Ergänzungen zu den HA-Dateien aufgeführt, die den Status der Dusche anzeigen, sofern die Einstellung `Shower Timer` in EMS-ESP aktiviert ist.
+Suchen Sie die Namen in Home Assistant unter **Einstellungen > Geräte & Dienste > Entitäten**.
 
-Die „Cold Shot“-Funktion ist in den EMS-ESP-Versionen 3.7.0 und höher verfügbar.
+:::note[Systembefehle über MQTT]
+Von 3.10.0 aus werden Automatisierungen, die an `ems-esp/system/...` senden – beispielsweise zum Neustart von EMS-ESP – standardmäßig abgelehnt. Um sie zuzulassen, setzen Sie **Über MQTT empfangene Befehle** auf `Everything, Also System Commands`. Das Ändern von Werten und das Ausführen eigener Befehle sowie von [Profiles](Profiles) funktioniert auch ohne diese Einstellung. EMS-ESP ignoriert zudem Befehle, die mit dem Retain-Flag gesendet werden.
+:::
 
-![Home Assistant Shower](/media/screenshot/ha_shower.jpg)
-
-![Home Assistant iPhone notify](/media/screenshot/ha_notify.jpg)
-
-Fügen Sie dies zu `configuration.yaml` hinzu, mit einem API-Schlüssel mit „Lese- und Schreibzugriff“ aus **Einstellungen > Sicherheit > API-Schlüssel**:
-
-```yaml
-rest_command:
-  emsesp:
-    url: 'http://ems-esp.local/api/{{device}}'
-    method: POST
-    headers:
-      authorization: 'Bearer <Your "Read and Write" API key from the UI>'
-    content_type: 'application/json'
-    payload: '{"entity":"{{entity}}","value":"{{value}}"}'
-```
-
-und stellen Sie sicher, dass Sie die YAML-Dateien wie folgt in Ihre `configuration.yaml`-Datei einbinden:
-
-```yaml
-template: !include templates.yaml
-automation: !include automations.yaml
-script: !include scripts.yaml
-scene: !include scenes.yaml
-```
-
-Zu `scripts.yaml` hinzufügen:
-
-```yaml
-coldshot:
-  alias: Cold shot of water
-  mode: single
-  sequence:
-    - service: rest_command.emsesp
-      data:
-        device: 'boiler'
-        entity: 'coldshot'
-        value: 'on'
-```
-
-Zu `automations.yaml` hinzufügen:
-
-```yaml
-- id: shower_alert
-  alias: Shower Alert
-  description: Shower Alert
-  trigger:
-    - platform: state
-      entity_id:
-        - sensor.last_shower_duration
-  condition: []
-  action:
-    - service: notify.notify
-      data:
-        message: "Duration: {{ states('sensor.last_shower_duration') }}"
-        title: Shower finished at {{ now().strftime("%H:%M") }}
-  mode: single
-```
-
-Zu `template.yaml` hinzufügen:
-
-```yaml
-- sensor:
-    - default_entity_id: sensor.last_shower_duration
-      name: Last shower duration
-      state:
-        "{% if has_value('sensor.ems_esp_shower_duration') %}
-  {{ int(states('sensor.ems_esp_shower_duration'))
-        | timestamp_custom('%-M min %-S sec', false)}}
-{% else %}
-  unknown
-{% endif
-        %}"
-
-- sensor:
-    - default_entity_id: sensor.last_shower_time
-      name: Last shower timestamp
-      state:
-        "{% if has_value('sensor.ems_esp_shower_duration') %}
-  {{ as_timestamp(states.sensor.ems_esp_shower_duration.last_updated)
-        | int | timestamp_custom(\"%-I:%M %p on %a %-d %b\") }}
-{% else %}
-  unknown
-{%
-        endif %}"
-```
-
-Beachten Sie, dass Sie das `timestamp_custom()` an Ihr bevorzugtes Format anpassen können.
-
-Füge eine neue Karte zu einem bestehenden Dashboard hinzu. Ich verwende benutzerdefinierte Karten namens „mushroom“, die über das HACS-Plugin installiert werden können. Eine solche Karte würde wie folgt aussehen:
-
-```yaml
-type: vertical-stack
-cards:
-  - type: custom:mushroom-title-card
-    title: Shower
-    subtitle: Shower details via EMS-ESP
-  - type: horizontal-stack
-    cards:
-      - type: custom:mushroom-entity-card
-        entity: binary_sensor.ems_esp_shower_active
-        icon: mdi:shower
-        icon_color: red
-        primary_info: state
-        secondary_info: none
-  - type: horizontal-stack
-    cards:
-      - type: custom:mushroom-entity-card
-        entity: sensor.last_shower_time
-        primary_info: state
-        secondary_info: last-updated
-        icon_color: amber
-        icon: mdi:calendar-month
-  - type: horizontal-stack
-    cards:
-      - type: custom:mushroom-entity-card
-        entity: sensor.last_shower_duration
-        primary_info: state
-        secondary_info: none
-        icon_color: amber
-        icon: mdi:camera-timer
-  - show_name: true
-    show_icon: true
-    type: button
-    name: Send cold shot of water
-    tap_action:
-    action: call-service
-    service: script.coldshot
-    show_state: false
-    icon: mdi:snowflake-alert
-    icon_height: 24px
-```
-
-### Benachrichtigung bei Änderung der Thermostat-Einstelltemperatur
-
-```yaml
-alias: Thermostat Alert
-description: ''
-trigger:
-  - platform: state
-    entity_id:
-      - number.ems_esp_thermostat_hc1_seltemp
-condition: []
-action:
-  - service: notify.notify
-    data:
-      title: Thermostat alert
-      message: >-
-        Temperature set to {{ states('number.ems_esp_thermostat_hc1_seltemp') }}
-        degrees
-mode: single
-```
-
-### Einmalige Warmwasserbefüllung über MQTT
-
-Nachfolgend finden Sie ein Beispiel für den Aufruf eines Befehls (OneTimeWater)
-
-`switch`:
-
-```yaml
-one_time_water:
-  friendly_name: OneTimeWater
-  value_template: "{{ is_state('sensor.one_time_water', 'on') }}"
-  turn_on:
-    service: script.turn_on
-    entity_id: script.one_time_water_on
-  turn_off:
-    service: script.turn_on
-    entity_id: script.one_time_water_off
-```
-
-`scripts`:
-
-```yaml
-one_time_water_on:
-  sequence:
-    - service: mqtt.publish
-      data:
-        topic: 'ems-esp/boiler'
-        payload: '{"cmd":"dhw/onetime","data":1}'
-
-one_time_water_off:
-  sequence:
-    - service: mqtt.publish
-      data:
-        topic: 'ems-esp/boiler'
-        payload: '{"cmd":"dhw/onetime","data":0}'
-```
-
-### Werte berechnen
-
-(aus „Glitter-ball“)
-
-```yaml
-- platform: template
-  sensors:
-    differential:
-      friendly_name: 'Flow-Ret diff'
-      unit_of_measurement: '°C'
-      icon_template: 'mdi:format-align-middle'
-      value_template: "{{ (states('sensor.flow_temperature') | float - state('sensor.return_temp') | float) | round(1) }}"
-```
-
-### Betriebszeiten der Solarpumpe
-
-(von PhillyGilly)
-
-```yaml
-- platform: mqtt
-  state_topic: 'ems-esp/solar_data'
-  name: 'Solar Pump working hours'
-  unit_of_measurement: 'hr'
-  value_template: >
-    {% set mins = value_json.pumpWorkMin %}
-    {% set hours = ((mins | int / 60) | string).split('.')[0] %}
-    {{hours}}
-  qos: 1
-  payload_available: 'online'
-  payload_not_available: 'offline'
-```
-
-### Einen Wert über die API auslesen
-
-Obwohl alle EMS-ESP-Daten in Home Assistant als verschiedene Sensortypen verfügbar sind, können Sie optional auch Befehle aufrufen und Daten über die REST-API-Schnittstelle abrufen. Zum Beispiel im folgenden Skript, das HA dazu veranlasst, die MAC-Adresse abzurufen, wenn HA neu gestartet wird:
-
-```yaml
-sensor:
-  - platform: rest
-    resource: http://ems-esp.local/api/system
-    headers:
-      authorization: 'Bearer <Your "Read" API key from the UI>'
-    name: emsesp_MAC
-    value_template: '{{ value_json.Network.MAC }}'
-```
-
-### Einen Wert über die API ändern
-
-`configuration.yaml`:
-
-```yaml
-rest_command:
-  emsesp:
-    url: http://ems-esp.local/api/{{device}}
-    method: POST
-    headers:
-      authorization: 'Bearer <Your Secure key from the UI>'
-    content_type: 'application/json'
-    payload: '{"entity":"{{entity}}","value":"{{value}}"}'
-
-input_number:
-  wwselected_temp:
-    name: WW Selected Temperature
-    min: 30
-    max: 60
-    step: 1
-    icon: mdi:coolant-temperature
-```
-
-in den Automatisierungen:
-
-```yaml
-- id: 'change_ww_seltemp'
-  alias: 'change ww selected temp'
-  trigger:
-    platform: state
-    entity_id: input_number.wwselected_temp
-  action:
-    service: rest_command.emsesp
-    data:
-      device: 'boiler'
-      entity: 'dhw.seltemp'
-      value: "{{ states('input_number.wwselected_temp') | int }}"
-
-- id: 'set_ww_seltemp'
-  alias: 'set ww selected temp'
-  trigger:
-    platform: state
-    entity_id: sensor.thermostat_hc1_selected_room_temperature
-  action:
-    service: input_number.set_value
-    target:
-      entity_id: input_number.wwselected_temp
-    data:
-      value: "{{ states('sensor.boiler_ww_selected_temperature') | int }}"
-```
-
-Fügen Sie anschließend in der Lovelace-Benutzeroberfläche Ihres HA eine Entität namens `input_number.wwselected_temp` hinzu.
-
-In HA können Sie die Werte nun dynamisch anpassen. Zum Beispiel:
-
-![Screenshot 2021-08-08 143712](https://user-images.githubusercontent.com/1230712/128632199-7815d649-40a8-4f11-99e3-eacc16bf53a4.png)
-
-Überprüfen Sie, ob es funktioniert, indem Sie zu `http://ems-esp/api/boiler/dhw.seltemp` wechseln.
-
-### LoveLace-Querschnittsansicht, Kacheln und Einstellen von Werten über EMS-ESP
+## Werte über ein Dashboard ändern
 
 _(by oliof)_
 
-Seit HA2024.12 verwendet Lovelace standardmäßig „Sections“-Ansichten und generiert für die meisten Entitäten automatisch „Tiles“.
-Auch wenn „Tiles“ auf den ersten Blick nur einfache Anzeigehilfen zu sein scheinen, lässt sich ihre Funktionalität durch Hinzufügen von Features umfassend anpassen. Hier finden Sie eine grafische Anleitung, wie Sie in Lovelace ein ähnliches Steuerelement wie oben erstellen können, ohne Änderungen an `configuration.yaml` vornehmen zu müssen.
+Seit Home Assistant 2024.12 werden Dashboards standardmäßig als „Sections“-Ansichten angezeigt und für die meisten Entitäten werden automatisch Kacheln generiert.
+Auch wenn Kacheln auf den ersten Blick nur einfache Anzeigehilfen zu sein scheinen, lässt sich ihre Funktionalität durch das Hinzufügen von Features umfassend anpassen. Mit den folgenden Schritten erstellen Sie eine Steuerung für die Warmwassertemperatur, ohne Änderungen an `configuration.yaml` vornehmen zu müssen:
 
-1. Fügen Sie in einer Schnittansicht eine Kachel für einen einstellbaren Wert hinzu, beispielsweise für die ausgewählte Warmwassertemperatur. Bei der Auswahl der Elemente wird die automatische Vervollständigung unterstützt:
+1. Fügen Sie in einer Schnittansicht eine Kachel für einen einstellbaren Wert hinzu, beispielsweise für die ausgewählte Warmwassertemperatur. Bei der Auswahl der Elemente wird die Autovervollständigung unterstützt:
 
 ![image](https://github.com/user-attachments/assets/90ad3a45-e84e-497d-a975-f4313ad356c0)
 
-1. Klicken Sie auf das Häkchen und dann auf „Weiter“. Daraufhin wird eine Vorschau der automatisch ausgewählten Kachel angezeigt:
+2. Klicken Sie auf das Häkchen und dann auf „Weiter“. Daraufhin wird eine Vorschau der automatisch ausgewählten Kachel angezeigt:
 
 ![image](https://github.com/user-attachments/assets/58da9622-9a5b-4df0-aeec-daabb0ba8f80)
 
-1. Klicken Sie auf „Zum Dashboard hinzufügen“. Dadurch wird die Kachel in ihrer Standardeinstellung zum Dashboard hinzugefügt, wobei lediglich der Wert der Entität angezeigt wird:
+3. Klicken Sie auf „Zum Dashboard hinzufügen“. Dadurch wird die Kachel in ihrer Standardeinstellung zum Dashboard hinzugefügt, wobei lediglich der Wert der Entität angezeigt wird:
 
 ![image](https://github.com/user-attachments/assets/1be160cb-4527-4db4-bd12-04599eed84af)
 
-1. Bearbeiten Sie die Kachel, um die Größe anzupassen, und fügen Sie ein Element hinzu, um die Funktion zur numerischen Eingabe zu aktivieren.
+4. Bearbeiten Sie die Kachel, um die Größe anzupassen, und fügen Sie ein Element hinzu, um die Funktion zur numerischen Eingabe zu aktivieren.
 
 ![image](https://github.com/user-attachments/assets/be44cc79-bdf1-4bff-b054-118d1b3c7382)
 
@@ -390,45 +77,278 @@ Falls Sie einen Schieberegler den Schaltflächen vorziehen, drücken Sie `SHOW C
 
 ![image](https://github.com/user-attachments/assets/a47dfd30-d5b9-4387-b7a6-67e115ecf170)
 
-Bitte beachten Sie, dass die in HA enthaltene Tile-Komponente keine Festlegung von Minimal- und Maximalwerten zulässt. Verwenden Sie entweder `numeric_input`, wie im vorherigen Abschnitt beschrieben, oder sehen Sie sich [Service Call Tiles on HACS](https://github.com/Nerwyn/service-call-tile-feature) an.
+Bitte beachten Sie, dass die in HA enthaltene Tile-Komponente keine Einstellung von Minimal- und Maximalwerten zulässt. Wenn Sie eigene Grenzwerte benötigen, sehen Sie sich [Service Call Tiles on HACS](https://github.com/Nerwyn/service-call-tile-feature) an.
 
-1. Klicken Sie auf „Speichern“ und freuen Sie sich über Ihre von der Benutzeroberfläche generierte EMS-ESP-Steuerkachel:
+5. Klicken Sie auf „Speichern“ und freuen Sie sich über Ihre von der Benutzeroberfläche generierte EMS-ESP-Steuerkachel:
 
 ![image](https://github.com/user-attachments/assets/f5a3ca3e-afa9-4f33-b004-254349b3806a)
 
-### Anzeige des Kesselfunktionszustands anhand des Servicecodes
+## Automatisierungen
 
-(von glitterball)
+### Benachrichtigung beim Start von EMS-ESP
 
-Verwenden Sie eine Vorlage, um den Wartungscode des Heizkessels in eine Zeichenfolge umzuwandeln.
+```yaml
+alias: EMS-ESP started
+triggers:
+  - trigger: mqtt
+    topic: ems-esp/heartbeat
+conditions:
+  - condition: template
+    value_template: '{{ trigger.payload_json.uptime_sec | int(9999) < 60 }}'
+actions:
+  - action: notify.notify
+    data:
+      title: EMS-ESP
+      message: EMS-ESP has started
+  # there can be more than one heartbeat in the first minute
+  - delay: '00:01:00'
+mode: single
+max_exceeded: silent
+```
 
-in `configuration.yaml`:
+### Benachrichtigung, wenn EMS-ESP offline geht
+
+```yaml
+alias: EMS-ESP offline
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.system_status
+    to: 'off'
+    for: '00:02:00'
+actions:
+  - action: notify.notify
+    data:
+      title: EMS-ESP
+      message: EMS-ESP is offline
+mode: single
+```
+
+Um eine Benachrichtigung zu erhalten, sobald es wieder verfügbar ist, verwenden Sie `to: 'on'` und `from: 'off'`.
+
+### Benachrichtigung bei Änderung der eingestellten Temperatur
+
+```yaml
+alias: Thermostat alert
+triggers:
+  - trigger: state
+    entity_id: number.thermostat_hc1_seltemp
+conditions:
+  - condition: template
+    value_template: "{{ trigger.to_state.state not in ['unavailable', 'unknown'] }}"
+actions:
+  - action: notify.notify
+    data:
+      title: Thermostat alert
+      message: "Temperature set to {{ states('number.thermostat_hc1_seltemp') }} degrees"
+mode: single
+```
+
+### Das heiße Wasser einmal erhitzen
+
+Aktivieren Sie den Schalter, der durch die Erkennung ausgelöst wurde. Zum Beispiel als Skript in `scripts.yaml`:
+
+```yaml
+one_time_water:
+  alias: Heat the hot water once
+  sequence:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.boiler_dhw_onetime
+```
+
+Ohne Discovery `on` unter dem Thema `ems-esp/boiler/dhw/onetime` veröffentlichen.
+
+Der Heizkessel heizt nur, wenn das Wasser kalt genug ist. Eine Alternative finden Sie unter [Controlling the boiler heating](tips-and-tricks#steuerung-der-heizkesselheizung).
+
+## Dusche
+
+Hier werden der aktuelle Duschstatus und die letzte Dusche angezeigt. Aktivieren Sie zunächst in EMS-ESP die Option **„Dusch-Timer aktivieren“**, siehe [Special Functions](Special-Functions).
+
+![Home Assistant Shower](/media/screenshot/ha_shower.jpg)
+
+![Home Assistant iPhone notify](/media/screenshot/ha_notify.jpg)
+
+Stellen Sie sicher, dass Ihre `configuration.yaml`-Datei folgende Dateien einbindet:
 
 ```yaml
 template: !include templates.yaml
+automation: !include automations.yaml
+script: !include scripts.yaml
 ```
 
-und `templates.yaml` enthält:
+Zu `templates.yaml` hinzufügen:
+
+```yaml
+- sensor:
+    - name: Last shower duration
+      state: "{{ states('sensor.ems_esp_shower_duration') | int | timestamp_custom('%-M min %-S sec', false) }}"
+      availability: "{{ has_value('sensor.ems_esp_shower_duration') }}"
+
+    - name: Last shower time
+      state: "{{ states.sensor.ems_esp_shower_duration.last_updated | as_timestamp | timestamp_custom('%-I:%M %p on %a %-d %b') }}"
+      availability: "{{ has_value('sensor.ems_esp_shower_duration') }}"
+```
+
+Sie können das Format in `timestamp_custom()` ändern.
+
+Zu `automations.yaml` hinzufügen:
+
+```yaml
+- id: shower_alert
+  alias: Shower alert
+  triggers:
+    - trigger: mqtt
+      topic: ems-esp/shower_data
+  actions:
+    - action: notify.notify
+      data:
+        title: Shower finished at {{ now().strftime("%H:%M") }}
+        message: "Duration: {{ trigger.payload_json.duration | int | timestamp_custom('%-M min %-S sec', false) }}"
+  mode: single
+```
+
+Füge `scripts.yaml` hinzu, um einen Schauer kalten Wassers zu senden. Dies funktioniert nur, solange EMS-ESP eine aktive Dusche erkennt:
+
+```yaml
+coldshot:
+  alias: Cold shot of water
+  sequence:
+    - action: mqtt.publish
+      data:
+        topic: ems-esp/boiler/coldshot
+        payload: 'on'
+```
+
+Fügen Sie anschließend eine Karte zu einem Dashboard hinzu. Hier kommen die `mushroom`-Karten zum Einsatz, die Sie mit HACS installieren können:
+
+```yaml
+type: vertical-stack
+cards:
+  - type: custom:mushroom-title-card
+    title: Shower
+    subtitle: Shower details via EMS-ESP
+  - type: custom:mushroom-entity-card
+    entity: binary_sensor.shower_active
+    icon: mdi:shower
+    icon_color: red
+    primary_info: state
+    secondary_info: none
+  - type: custom:mushroom-entity-card
+    entity: sensor.last_shower_time
+    icon: mdi:calendar-month
+    icon_color: amber
+    primary_info: state
+    secondary_info: none
+  - type: custom:mushroom-entity-card
+    entity: sensor.last_shower_duration
+    icon: mdi:camera-timer
+    icon_color: amber
+    primary_info: state
+    secondary_info: none
+  - type: button
+    name: Send cold shot of water
+    icon: mdi:snowflake-alert
+    icon_height: 24px
+    show_state: false
+    tap_action:
+      action: perform-action
+      perform_action: script.coldshot
+```
+
+## Berechnete Sensoren
+
+Füge diese zu `templates.yaml` hinzu, das du mit `template: !include templates.yaml` in `configuration.yaml` einbindest.
+
+### Unterschied zwischen Vorlauf- und Rücklauftemperatur
+
+_(by Glitterball)_
+
+```yaml
+- sensor:
+    - name: Flow return difference
+      unit_of_measurement: '°C'
+      state: "{{ (states('sensor.boiler_curflowtemp') | float - states('sensor.boiler_rettemp') | float) | round(1) }}"
+      availability: "{{ has_value('sensor.boiler_curflowtemp') and has_value('sensor.boiler_rettemp') }}"
+```
+
+### Betriebsstunden der Solarpumpe
+
+_(by PhillyGilly)_
+
+```yaml
+- sensor:
+    - name: Solar pump working hours
+      unit_of_measurement: h
+      state: "{{ states('sensor.solar_pumpworktime') | int // 60 }}"
+      availability: "{{ has_value('sensor.solar_pumpworktime') }}"
+```
+
+### Kesselstatus anhand des Servicecodes
+
+_(by Glitterball)_
+
+```yaml
+- sensor:
+    - name: Boiler status
+      state: >
+          {% set sc = states('sensor.boiler_servicecodenumber') %}
+          {% if sc == '200' %} CH active
+          {% elif sc == '201' %} HW active
+          {% elif sc == '202' %} CH anti cycle
+          {% elif sc == '203' %} Standby
+          {% elif sc == '204' %} CH cooling
+          {% elif sc == '208' %} Service test
+          {% elif sc == '265' %} Low CH load
+          {% elif sc == '268' %} Component test
+          {% elif sc == '270' %} Power up
+          {% elif sc == '283' %} Burner start
+          {% elif sc == '284' %} Ignition
+          {% elif sc == '305' %} HW anti cycle
+          {% elif sc == '357' %} Air purge
+          {% elif sc == '358' %} Valve kick
+          {% else %} {{ sc }}
+          {% endif %}
+```
+
+## Verwendung der API
+
+Bei der Erkundung benötigen Sie die API nur selten. Sie kann nützlich sein, wenn Sie MQTT nicht verwenden oder wenn es sich um einen Wert handelt, der keine Entität ist. Erstellen Sie zunächst einen [API key](Commands#begriffsbestimmungen) in EMS-ESP. Ein „Read“-Schlüssel reicht aus, um Werte zu lesen; zum Ändern der Werte benötigen Sie einen „Read and Write“-Schlüssel.
+
+### Einen Wert über die API auslesen
+
+Hier steht, warum EMS-ESP neu gestartet wurde. Füge dies zu `configuration.yaml` hinzu:
 
 ```yaml
 sensor:
-  - name: 'Status'
-    state: >
-      {% set sc = states('sensor.boiler_service_code_number') %}
-      {% if sc == '200' %} CH active
-      {% elif sc == '201' %} HW active
-      {% elif sc == '202' %} CH anti cycle
-      {% elif sc == '203' %} Standby
-      {% elif sc == '204' %} CH cooling
-      {% elif sc == '208' %} Service test
-      {% elif sc == '265' %} Low CH load
-      {% elif sc == '268' %} Component test
-      {% elif sc == '270' %} Power up
-      {% elif sc == '283' %} Burner start
-      {% elif sc == '284' %} Ignition
-      {% elif sc == '305' %} HW anti cycle
-      {% elif sc == '357' %} Air purge
-      {% elif sc == '358' %} Valve kick
-      {% else %} {{ sc }}
-      {% endif %}
+  - platform: rest
+    name: EMS-ESP reset reason
+    resource: http://ems-esp.local/api/system
+    headers:
+      Authorization: 'Bearer <your "Read" API key>'
+    value_template: '{{ value_json.system.resetReason }}'
+```
+
+### Einen Wert über die API ändern
+
+Zu `configuration.yaml` hinzufügen:
+
+```yaml
+rest_command:
+  emsesp:
+    url: 'http://ems-esp.local/api/{{ device }}'
+    method: POST
+    headers:
+      Authorization: 'Bearer <your "Read and Write" API key>'
+    content_type: 'application/json'
+    payload: '{"entity":"{{ entity }}","value":"{{ value }}"}'
+```
+
+Verwenden Sie es anschließend in einem Skript oder einer Automatisierung:
+
+```yaml
+- action: rest_command.emsesp
+  data:
+    device: boiler
+    entity: dhw/seltemp
+    value: 55
 ```

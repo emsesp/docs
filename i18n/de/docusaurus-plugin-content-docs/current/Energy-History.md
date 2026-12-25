@@ -1,12 +1,12 @@
 ---
 id: Energy-History
-title: Energieverlauf
-description: Tages-, Monats- und Jahresbalken für Energie, COP und Gasverbrauch Ihrer Heizung, vom Gateway selbst aufgezeichnet
+title: Energy History
+description: Day, month and year bars of the energy, COP and gas use of your heating, recorded by the gateway itself
 ---
 
-# Energieverlauf
+# Energiegeschichte
 
-EMS-ESP speichert jeden Tag um Mitternacht die Energiezähler Ihres Heizkessels oder Ihrer Wärmepumpe und zeigt sie in der Weboberfläche als Tages-, Monats- und Jahresbalken an. Der Verlauf liegt auf dem Gateway und braucht deshalb weder Internet noch Home Assistant.
+EMS-ESP erfasst täglich um Mitternacht die Energieverbrauchswerte Ihres Heizkessels oder Ihrer Wärmepumpe und stellt diese in der Web-Benutzeroberfläche als Balkendiagramme nach Tag, Monat und Jahr dar. Der Verlauf wird auf dem Gateway gespeichert, sodass weder eine Internetverbindung noch Home Assistant erforderlich sind.
 
 import { ComingSoon } from '@site/src/components/LatestReleases';
 
@@ -14,40 +14,40 @@ import { ComingSoon } from '@site/src/components/LatestReleases';
 
 ## Was Sie sehen
 
-Der Verlauf ist Teil der Karte **Energy Use** (Energieverbrauch) in der Weboberfläche. Welche Reiter es gibt, hängt von den Zählern Ihrer Anlage ab:
+Der Verlauf ist Teil der Karte **Energieverbrauch** in der Web-Benutzeroberfläche. Welche Registerkarten dort angezeigt werden, hängt von den Zählern ab, die Ihr System meldet:
 
-- **Wärmepumpe**: Strom und Wärme für Heizung und Warmwasser, mit dem COP pro Tag. Wärmepumpen, die bereits gekühlt haben, bekommen zusätzlich den Reiter **Cooling** (Kühlung) mit dem EER.
-- **Gaskessel**: der Reiter **Gas** mit den Werten des Gaszählers. Ohne Gaszähler wird die von EMS-ESP berechnete Energie verwendet. Dafür muss die Nennleistung eingestellt sein.
+- **Wärmepumpe**: Strom und Wärme für Heizung und Warmwasser, mit dem COP pro Tag. Wärmepumpen, die auch kühlen, verfügen zusätzlich über eine Registerkarte „**Kühlung**“ mit dem EER.
+- **Gaskessel**: Eine Registerkarte „**Gas**“ mit den Werten des Gaszählers. Ist kein Gaszähler vorhanden, wird die von EMS-ESP berechnete Energie verwendet, wofür die Nennleistung eingestellt werden muss.
 
-Auch **heute** und der laufende Monat werden angezeigt. Unter den Balken stehen die mittlere Außentemperatur und die Heizenergie pro Gradtag, damit Sie Wochen mit unterschiedlichem Wetter vergleichen können.
+**Heute** und der laufende Monat werden ebenfalls angezeigt. Unterhalb der Balken werden die durchschnittliche Außentemperatur und der Heizenergieverbrauch pro Gradtag angezeigt, sodass Sie Wochen mit unterschiedlichen Wetterbedingungen vergleichen können.
 
-Die Karte **Starts & Run Time** (Starts und Laufzeit) nutzt denselben Verlauf. Sie zeigt, wie lange Brenner oder Verdichter gelaufen sind und wie oft sie gestartet sind. Tage mit vielen kurzen Läufen sind gelb.
+Die Karte **„Starts & Run Time“** greift auf denselben Verlauf zurück. Sie zeigt an, wie lange der Brenner oder Kompressor gelaufen ist und wie oft er gestartet wurde. Tage mit vielen kurzen Laufzeiten sind gelb markiert.
 
-## Voraussetzungen
+## Bevor es losgeht
 
-- Die Uhr muss gestellt sein. Schalten Sie dafür NTP in den Einstellungen ein.
-- Der Heizkessel oder die Wärmepumpe muss mindestens einen Energiezähler melden. Sonst gibt es keinen Verlauf.
+- Die Uhr muss eingestellt werden, schalte daher NTP in den Einstellungen ein.
+- Ihr Heizkessel oder Ihre Wärmepumpe muss mindestens einen Energiezähler melden. Wenn keiner gemeldet wird, liegt kein Verlauf vor.
 
-Der erste volle Tag erscheint nach der nächsten Mitternacht.
+Der erste volle Tag beginnt nach der nächsten Mitternacht.
 
-## Wie lange er gespeichert wird
+## Wie lange wird es aufbewahrt?
 
-| Platine | Tage | Monate | Außentemperatur |
+| Board | Tage | Monate | Außentemperatur |
 | --- | --- | --- | --- |
 | 16 MB und 32 MB | 366 | 60 | ja |
 | 4 MB | 32 | 24 | nein |
 
-## Einen fehlerhaften Tag ausblenden
+## Einen schlechten Tag verbergen
 
-Ein zurückgesetzter oder ausgetauschter Zähler kann einen Ausreißer verursachen. Tippen Sie als Administrator auf den Balken dieses Tages, um ihn auszublenden. Ausgeblendete Tage fehlen auch in den Monats- und Jahresbalken. Tippen Sie erneut darauf, um den Tag wieder anzuzeigen.
+Ein Zähler, der zurückgesetzt oder ersetzt wird, kann einen Ausschlag verursachen. Als Administrator tippen Sie auf den Balken des betreffenden Tages, um ihn auszublenden. Ausgeblendete Tage werden auch in den Monats- und Jahresbalken nicht berücksichtigt. Tippen Sie erneut auf den Tag, um ihn wieder einzublenden.
 
 ## Herunterladen oder löschen
 
-- **Herunterladen**: Mit **Download history (CSV)** auf der Karte Energy Use speichern Sie alle Tage und Monate für eine Tabellenkalkulation oder als Sicherung.
-- **Löschen**: Administratoren können den Verlauf mit **Delete energy history** auf der Seite **Settings > Version** löschen. Das lässt sich nicht rückgängig machen, laden Sie ihn also vorher herunter.
+- **Download**: Verwenden Sie die Option **Download-Verlauf (CSV)** auf der Karte „Energieverbrauch“, um alle Tage und Monate in einer Tabellenkalkulation oder als Sicherungskopie zu speichern.
+- **Löschen**: Administratoren können den Verlauf über die Option **Energieverlauf löschen** unter **Einstellungen > EMS-ESP-Firmware** löschen. Dieser Vorgang kann nicht rückgängig gemacht werden, laden Sie den Verlauf daher bitte vorher herunter.
 
 ## API
 
-`GET /api/system/history` liefert die gespeicherten Tage als JSON. Der Wert `month` liefert die Monate. Wie Sie einen Wert senden und einen API-Schlüssel verwenden, steht unter [Befehle und API](Commands).
+`GET /api/system/history` gibt die gespeicherten Tage als JSON zurück. Der Wert `month` gibt die Monate zurück. Informationen zum Senden eines Werts und zur Verwendung eines API-Schlüssels finden Sie unter [Commands and API](Commands).
 
-Ein Zähler ohne Messwert ist `null`, nicht `0`. Administratoren können außerdem `reset` senden, um den Verlauf zu löschen, oder `exclude <yyyymmdd>`, um einen Tag aus- oder einzublenden.
+Ein Zähler ohne Wert lautet `null`, nicht `0`. Administratoren können außerdem `reset` senden, um den Verlauf zu löschen, oder `exclude <yyyymmdd>`, um einen Tag auszublenden oder einzublenden.

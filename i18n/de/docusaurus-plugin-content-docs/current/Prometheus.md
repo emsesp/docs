@@ -8,47 +8,73 @@ description: Export EMS-ESP metrics to Prometheus for monitoring and alerting
 
 ![logo](/media/logo/prometheus-logo.png)
 
-:::info[Experimentelle Funktion]
-Diese Funktion wird derzeit noch getestet. Die Prometheus API ist ab EMS-ESP32 Version 3.7.3-dev_36 verfügbar.
+EMS-ESP kann seine Werte in dem von Prometheus gelesenen Format ausgeben. Jedes Gerät verfügt über einen eigenen Endpunkt, und alle Metriknamen beginnen mit `emsesp_`.
+
+| Endpunkt | Was wird ausgegeben? |
+| --- | --- |
+| `/api/<device>/metrics` | Die Werte eines EMS-Geräts, wie beispielsweise `boiler` oder `thermostat`. Siehe [Device Metrics](#gerätemetriken) |
+| `/api/system/metrics` | Der Status und die Einstellungen von EMS-ESP selbst. Siehe [System Metrics](#systemkennzahlen) |
+| `/api/temperaturesensor/metrics` | Die Temperatursensoren |
+| `/api/analogsensor/metrics` | Das [analog sensors](Sensors) |
+| `/api/custom/metrics` | Das [Custom Entities](Custom-Entities) |
+| `/api/scheduler/metrics` | Der [schedules](Scheduler): `1` ist aktiviert, `0` ist deaktiviert |
+
+:::info[API-Schlüssel von 3.10.0 erforderlich]
+Jeder Aufruf von `/api` erfordert einen API-Schlüssel, auch für Metriken. Erstellen Sie einen mit „Lesezugriff“ unter **Einstellungen > Sicherheit > API-Schlüssel** und fügen Sie ihn dem [configuration](#konfiguration) hinzu. Ohne diesen Schlüssel erhält Prometheus den HTTP-Fehler 401.
 :::
 
-EMS-ESP stellt die `/api/<device>/metrics` & `/api/system/metrics` Endpunkte für die Integration mit Prometheus zur Verfügung. Alle EMS-ESP-Metriken sind mit dem Präfix `emsesp_` versehen.
+## Gerätemetriken
 
-## Geräte-Metriken
-
-Gerätemetriken sind über den Endpunkt `/api/<device>/metrics` zugänglich. Folgende Wertetypen werden ausgegeben:
+Gerätekennzahlen sind am Endpunkt `/api/<device>/metrics` abrufbar.
+Es werden die folgenden Wertetypen ausgegeben:
 
 - `number`
-- `boolean` (abgebildet als 0 & 1)
+- `boolean` (zugeordnet als 0 und 1)
 - `enum` (als Zahlen abgebildet)
 
-Details zu den Metriken und Enum-Mappings können in der Hilfe-Richtlinie eingesehen werden, wie im folgenden Beispiel gezeigt:
+Entitäten mit einem Textwert werden weggelassen, ebenso wie Entitäten, die noch keinen Wert haben.
+
+Die Zeile `HELP` enthält den vollständigen Namen der Einheit, ihre Einheit sowie die Bedeutung der Zahlen einer Aufzählung. Die Bezeichnungen entsprechen der in EMS-ESP festgelegten Sprache. Zum Beispiel:
 
 ```
-# HELP emsesp_circmode enum, (0: off; 1: 1x3min; 2: 2x3min; 3: 3x3min; 4: 4x3min; 5: 5x3min; 6: 6x3min; 7: continuously), readable, writeable, visible
+# HELP emsesp_circmode circulation pump mode, enum, (0: off; 1: 1x3min; 2: 2x3min; 3: 3x3min; 4: 4x3min; 5: 5x3min; 6: 6x3min; 7: continuous), readable, writeable, visible
 # TYPE emsesp_circmode gauge
 emsesp_circmode{circuit="dhw"} 1
 ```
 
-## System-Metriken
+Das `circuit`-Label zeigt den Schaltkreis an, beispielsweise `hc1` oder `dhw`. Entitäten ohne Schaltkreis verfügen nicht darüber.
 
-Systemmetriken sind über den Endpunkt `/api/system/metrics` zugänglich. Die Metriken können aus den folgenden Kategorien gelesen werden:
+Der Name der Metrik enthält keine Angaben zum Gerät. Wenn zwei Geräte eine Entität mit demselben Namen haben, verwenden Sie die `device`-Bezeichnung aus dem [configuration](#konfiguration)-Element, um sie voneinander zu unterscheiden.
+
+## Sensoren, benutzerdefinierte Entitäten und Zeitpläne
+
+Diese Kennzahlen sind nach dem Sensor, der Entität oder dem Zeitplan benannt, zum Beispiel `emsesp_outdoor` für einen Sensor namens `outdoor`. Sie haben keine Bezeichnungen.
+
+:::warning[Benutzerdefinierte Entitäten mit einem Textwert]
+Prometheus akzeptiert nur Zahlen. Eine benutzerdefinierte Entität vom Typ `RAW` oder eine in `RAM` oder `NVS` gespeicherte Entität, die Text enthält oder leer ist, kann dazu führen, dass Prometheus alle `/api/custom/metrics`-Elemente ablehnt. Aktivieren Sie für diese Entität die Option **„Aus MQTT und API ausschließen“**.
+:::
+
+## Systemkennzahlen
+
+Systemkennzahlen sind über den Endpunkt `/api/system/metrics` abrufbar. Es können Kennzahlen aus den folgenden Kategorien ausgelesen werden:
 
 | Kategorie | Metrisches Präfix | Metrische Bezeichnungen |
-|------------------------------|-------------------|-------------------------------|
-| System | emsesp_system_* | |
-| Netzwerk | emsesp_network_* | |
-| NTP | emsesp_ntp_* | |
-| Zugangspunkt | emsesp_ap_* | |
-| MQTT | emsesp_mqtt_* | |
-| Syslog | emsesp_syslog_* | |
-| Temperatur- & Analogsensoren | emsesp_sensor_* | |
-| API | emsesp_api_* | |
-| EMS-Bus | emsesp_bus_* | |
-| Systemeinstellungen | emsesp_settings_* | |
-| EMS-Geräte | emsesp_device_* | typ, name, deviceid, version |
+| --- | --- | --- |
+| System | `emsesp_system_*` |  |
+| Netzwerk | `emsesp_network_*` |  |
+| NTP | `emsesp_ntp_*` |  |
+| Zugangspunkt | `emsesp_ap_*` |  |
+| MQTT | `emsesp_mqtt_*` |  |
+| Syslog | `emsesp_syslog_*` |  |
+| Modbus | `emsesp_modbus_*` |  |
+| Temperatursensoren | `emsesp_sensor_*` |  |
+| Analoge Sensoren | `emsesp_analog_*` |  |
+| API | `emsesp_api_*` |  |
+| EMS-Bus | `emsesp_bus_*` |  |
+| Systemeinstellungen | `emsesp_settings_*` |  |
+| EMS-Geräte | `emsesp_device_*` | `type`, `name`, `deviceid`, `brand`, `version` |
 
-Darüber hinaus wird für einige Kategorien auch eine `*_info`-Metrik bereitgestellt. Dort werden String-Werte gesammelt und als Labels ausgegeben. Zum Beispiel:
+Darüber hinaus wird für einige Kategorien auch eine `*_info`-Metrik bereitgestellt. Dort werden Zeichenfolgenwerte erfasst und als Bezeichnungen ausgegeben. Zum Beispiel:
 
 ```
 # HELP emsesp_bus_info info
@@ -58,7 +84,7 @@ emsesp_bus_info{busstatus="connected", busprotocol="Buderus"} 1
 
 ## Konfiguration
 
-Die folgende Beispielkonfiguration kann als `prometheus.yml` verwendet werden:
+Die folgende Beispielkonfiguration kann als `prometheus.yml` verwendet werden. Ersetzen Sie `<your API key>` durch Ihren „Read“-Schlüssel und fügen Sie für jedes Gerät oder jeden Endpunkt, den Sie auslesen möchten, ein Ziel hinzu:
 
 ```YML
 global:
@@ -66,6 +92,11 @@ global:
 
 scrape_configs:
   - job_name: 'emsesp'
+    # needed from 3.10.0
+    authorization:
+      type: Bearer
+      credentials: <your API key>
+
     static_configs:
       - targets: ['ems-esp.local']
         labels:
@@ -76,7 +107,7 @@ scrape_configs:
       - targets: ['ems-esp.local']
         labels:
           device: thermostat
-#     - some other device ...
+      # add more, such as solar, temperaturesensor or custom
 
     relabel_configs:
       - source_labels: [device]
@@ -85,4 +116,8 @@ scrape_configs:
         replacement: /api/$1/metrics
 ```
 
-Zur Visualisierung der Prometheus Metriken siehe auch: [Integrations: Grafana](Grafana.md). <br /> Weitere Informationen über das Prometheus Datenmodell finden Sie im [official documentation](https://prometheus.io/docs/concepts/data_model/).
+Um den Schlüssel aus dieser Datei herauszuhalten, speichern Sie ihn in einer separaten Datei und verwenden Sie `credentials_file` mit dem entsprechenden Pfad anstelle von `credentials`.
+
+Um den Schlüssel zu testen, führen Sie `curl -H "Authorization: Bearer <your API key>" http://ems-esp.local/api/boiler/metrics` aus.
+
+Weitere Informationen zum Prometheus-Datenmodell finden Sie unter [official documentation](https://prometheus.io/docs/concepts/data_model/).

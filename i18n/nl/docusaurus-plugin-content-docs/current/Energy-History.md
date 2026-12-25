@@ -1,12 +1,12 @@
 ---
 id: Energy-History
-title: Energieoverzicht
-description: Dag-, maand- en jaarbalken van energie, COP en gasverbruik van je verwarming, bijgehouden door de gateway zelf
+title: Energy History
+description: Day, month and year bars of the energy, COP and gas use of your heating, recorded by the gateway itself
 ---
 
-# Energieoverzicht
+# Energiegeschiedenis
 
-EMS-ESP slaat elke dag om middernacht de energietellers van je ketel of warmtepomp op en toont ze in de webinterface als dag-, maand- en jaarbalken. Het overzicht staat op de gateway zelf, dus er is geen internet of Home Assistant voor nodig.
+EMS-ESP registreert elke dag om middernacht de energiemeters van je ketel of warmtepomp en geeft deze weer als staafdiagrammen per dag, maand en jaar in de webinterface. De geschiedenis wordt opgeslagen op de gateway, dus er is geen internetverbinding en geen Home Assistant nodig.
 
 import { ComingSoon } from '@site/src/components/LatestReleases';
 
@@ -14,40 +14,40 @@ import { ComingSoon } from '@site/src/components/LatestReleases';
 
 ## Wat je ziet
 
-Het overzicht is onderdeel van de kaart **Energy Use** (energieverbruik) in de webinterface. Welke tabbladen er zijn, hangt af van de tellers van je installatie:
+De geschiedenis maakt deel uit van de kaart **Energieverbruik** in de webinterface. Welke tabbladen er zijn, hangt af van de tellers die uw systeem rapporteert:
 
-- **Warmtepomp**: elektriciteit en warmte voor verwarming en warm water, met de COP per dag. Warmtepompen die hebben gekoeld, krijgen ook een tabblad **Cooling** (koeling) met de EER.
-- **Gasketel**: een tabblad **Gas** met de waarden van de gasmeter. Zonder gasmeter wordt de door EMS-ESP berekende energie gebruikt. Daarvoor moet het nominale vermogen zijn ingesteld.
+- **Warmtepomp**: elektriciteit en warmte voor verwarming en warm water, met de COP per dag. Warmtepompen die ook kunnen koelen, hebben bovendien een tabblad **Koeling** met de EER.
+- **Gasboiler**: een tabblad **Gas** met de waarden van de gasmeter. Als er geen gasmeter is, wordt de door EMS-ESP berekende energie gebruikt; hiervoor moet het nominaal vermogen worden ingesteld.
 
-Ook **vandaag** en de lopende maand worden getoond. Onder de balken staan de gemiddelde buitentemperatuur en de verwarmingsenergie per graaddag, zodat je weken met verschillend weer kunt vergelijken.
+**Vandaag** en de huidige maand worden ook weergegeven. Onder de balken staan de gemiddelde buitentemperatuur en de verwarmingsenergie per graaddag, zodat je weken met verschillend weer kunt vergelijken.
 
-De kaart **Starts & Run Time** (starts en draaitijd) gebruikt dezelfde gegevens. Die toont hoe lang de brander of compressor heeft gedraaid en hoe vaak die is gestart. Dagen met veel korte beurten zijn oranje.
+De kaart **Starts & Run Time** maakt gebruik van dezelfde geschiedenis. Hierop is te zien hoe lang de brander of compressor heeft gedraaid en hoe vaak deze is gestart. Dagen met veel korte draaiperiodes worden oranje weergegeven.
 
-## Wat je nodig hebt
+## Voordat het begint
 
-- De klok moet goed staan. Zet daarvoor NTP aan in de instellingen.
-- Je ketel of warmtepomp moet minstens één energieteller doorgeven. Anders is er geen overzicht.
+- De klok moet worden ingesteld, dus schakel NTP in de instellingen in.
+- Uw ketel of warmtepomp moet ten minste één energieteller doorgeven. Als er geen wordt doorgegeven, is er geen geschiedenis.
 
-De eerste volledige dag verschijnt na de eerstvolgende middernacht.
+De eerste volledige dag begint na de volgende middernacht.
 
-## Hoe lang het wordt bewaard
+## Hoe lang wordt het bewaard?
 
 | Board | Dagen | Maanden | Buitentemperatuur |
 | --- | --- | --- | --- |
 | 16 MB en 32 MB | 366 | 60 | ja |
 | 4 MB | 32 | 24 | nee |
 
-## Een foute dag verbergen
+## Een slechte dag verbergen
 
-Een teller die is gereset of vervangen, kan een uitschieter geven. Tik als beheerder op de balk van die dag om hem te verbergen. Verborgen dagen tellen ook niet mee in de maand- en jaarbalken. Tik nogmaals op de dag om hem weer te tonen.
+Een teller die wordt gereset of vervangen, kan een piek veroorzaken. Als beheerder kun je op de balk van die dag tikken om deze te verbergen. Verborgen dagen worden ook weggelaten uit de maand- en jaarbalken. Tik nogmaals op de dag om deze weer weer te geven.
 
 ## Downloaden of verwijderen
 
-- **Downloaden**: met **Download history (CSV)** op de kaart Energy Use bewaar je alle dagen en maanden voor een spreadsheet of als back-up.
-- **Verwijderen**: beheerders kunnen het overzicht wissen met **Delete energy history** op de pagina **Settings > Version**. Dit kan niet ongedaan worden gemaakt, dus download het eerst.
+- **Downloaden**: gebruik **Downloadgeschiedenis (CSV)** op de kaart ‘Energieverbruik’ om alle dagen en maanden op te slaan in een spreadsheet of als back-up.
+- **Verwijderen**: beheerders kunnen de geschiedenis verwijderen via **Energiegeschiedenis verwijderen** in **Instellingen > EMS-ESP-firmware**. Dit kan niet ongedaan worden gemaakt, dus download de gegevens eerst.
 
 ## API
 
-`GET /api/system/history` geeft de opgeslagen dagen als JSON. De waarde `month` geeft de maanden. Bij [Commando's en API](Commands) lees je hoe je een waarde meestuurt en een API-sleutel gebruikt.
+`GET /api/system/history` geeft de opgeslagen dagen weer als JSON. De waarde `month` geeft de maanden weer. Zie [Commands and API](Commands) voor informatie over het verzenden van een waarde en het gebruik van een API-sleutel.
 
-Een teller zonder meetwaarde is `null`, niet `0`. Beheerders kunnen ook `reset` sturen om het overzicht te wissen, of `exclude <yyyymmdd>` om een dag te verbergen of te tonen.
+Een teller zonder stand is `null`, niet `0`. Beheerders kunnen ook `reset` verzenden om de geschiedenis te wissen, of `exclude <yyyymmdd>` om een dag te verbergen of weer te geven.

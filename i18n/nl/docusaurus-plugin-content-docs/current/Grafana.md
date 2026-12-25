@@ -8,14 +8,21 @@ description: Community-created Grafana dashboards for visualizing EMS-ESP data w
 
 ![logo](/media/logo/grafana-logo.png)
 
-Deze pagina toont alle EMS-ESP Community Grafana dashboards:
+Om EMS-ESP-waarden in Grafana weer te geven, heb je eerst een database nodig waarin deze worden opgeslagen. Er zijn twee manieren om dat te doen:
 
-| Naam | Auteur | Databank |
+- **Prometheus** leest de waarden uit de EMS-ESP-API. Zie [Prometheus](Prometheus).
+- **InfluxDB** haalt de waarden op uit [MQTT](MQTT), bijvoorbeeld met Telegraf.
+
+## Dashboards voor de gemeenschap
+
+| Naam | Auteur | Database |
 |-----------------------------------------------------------------|--------------------------------------|------------------------|
 | [EMS-ESP](https://grafana.com/grafana/dashboards/15940-ems-esp) | [@samvdb](https://github.com/samvdb) | MQTT, Telegraf, Influx |
 
-<br />
+:::note
+Dit dashboard dateert uit 2022. Sindsdien zijn de warmwaterwaarden hernoemd van `ww` naar `dhw`, en staan ze standaard nu in het onderwerp `boiler_data`. Pas die namen in de panelen aan om de warmwaterwaarden te bekijken.
+:::
 
-# Schermafbeeldingen
+## Screenshots
 
 ![dashboard](/media/screenshot/grafana-dashboard.png)
