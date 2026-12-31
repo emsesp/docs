@@ -107,4 +107,4 @@ Click "Code" and the "Create codespace on dev" to start a codespace that you can
 - The EMS-ESP Console/API command `show system` will show the current partition and the partition that will be booted after a restart.
 - With all the board/chip types, the `boot_app0.bin` and `partitions.bin` are typically the same file for each board. Only the `bootloader.bin` is different.
 - See [EMS-ESP-Flasher-CLI](https://github.com/emsesp/EMS-ESP-Flasher-CLI/blob/main/README.md) for more information on the flasher CLI tool.
-- See also https://docs.emsesp.org/Installing#manual-flashing-the-firmware for manual flashing of the firmware and the location of the .bin files.
+- See also https://emsesp.org/Installing#manual-flashing-the-firmware for manual flashing of the firmware and the location of the .bin files.
