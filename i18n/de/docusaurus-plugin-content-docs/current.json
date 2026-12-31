@@ -67,6 +67,10 @@
     "message": "Gateway absichern",
     "description": "The label for the doc item 'Securing your gateway' in sidebar 'docsSidebar', linking to the doc Securing"
   },
+  "sidebar.docsSidebar.doc.Gateway certificate": {
+    "message": "Gateway-Zertifikat",
+    "description": "The label for the doc item 'Gateway certificate' in sidebar 'docsSidebar', linking to the doc Gateway-Certificate"
+  },
   "sidebar.docsSidebar.doc.Profiles": {
     "message": "Profile",
     "description": "The label for the doc item 'Profiles' in sidebar 'docsSidebar', linking to the doc Profiles"

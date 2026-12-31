@@ -25,6 +25,7 @@ const sidebars = {
       doc('Configuring', 'Configuring'),
       doc('WebUI', 'Web interface'),
       doc('Securing', 'Securing your gateway'),
+      doc('Gateway-Certificate', 'Gateway certificate'),
     ]),
     group('Features', [
       doc('Energy-History', 'Energy History'),
