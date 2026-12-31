@@ -13,7 +13,7 @@ Dit bestand is automatisch gegenereerd. Niet wijzigen.
 Deze tabel laat zien hoe entiteitstags worden toegewezen aan de offsets van Modbus-registerblokken.
 
 | `Tag` | `Register Offset` |
-| ----------- | ----------------- |
+| ----------- | --------------- |
 | APPARAATGEGEVENS | 0 |
 | HC1 | 1000 |
 | HC2 | 2000 |

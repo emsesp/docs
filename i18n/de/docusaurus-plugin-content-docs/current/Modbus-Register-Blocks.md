@@ -13,7 +13,7 @@ Diese Datei wurde automatisch generiert. Bitte nicht ändern.
 Diese Tabelle zeigt, wie Entity-Tags den Offsets der Modbus-Registerblöcke zugeordnet sind.
 
 | `Tag` | `Register Offset` |
-| ----------- | ----------------- |
+| ----------- | --------------- |
 | DEVICE_DATA | 0 |
 | HC1 | 1000 |
 | HC2 | 2000 |

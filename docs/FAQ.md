@@ -39,40 +39,100 @@ If you search a setting, log the telegrams for the device (log all or watch &lt;
 
 ## Can EMS-ESP simulate a Thermostat?
 
-Partially. EMS-ESP can simulate a *remote* room thermostat, which passes the temperature of a room on to your main thermostat. See [Remote Thermostats](Special-Functions#remote-thermostats).
+EMS-ESP can simulate a _remote_ room thermostat, which passes the temperature of a room on to your main thermostat. It doesn't replace the main thermostat itself.
 
-It doesn't replace the main thermostat. As the folks over at [OpenTherm Gateway (OTGW)](https://otgw.tclcode.com/standalone.html#intro) nicely put it:
+In theory it could replace it, too. EMS-ESP can already set the boiler's flow temperature with `boiler/selflowtemp`, and that is the main thing a modulating thermostat does. But it's hard to get right for every boiler, so it isn't built in.
 
-:::tip[Why use a Thermostat?]
+:::tip[Our advice]
 
-    - The thermostat manufacturers have spent years of research to work out the heating characteristics for the most efficient and comfortable way to heat a house.
-    - The thermostat provides a control interface that people are familiar with, so other members of the household are still able to adjust the setpoint.
-    - It provides convenient housing for the room temperature sensor, which is needed unless you use a heating curve based solely on the outside temperature.
+Buy an EMS thermostat and let EMS-ESP act as the remote sensor. The thermostat takes care of the heat curve, time program, hot water and frost protection, and keeps working when your network or home automation is down. EMS-ESP sends it the temperature of the room you care about, from any sensor you have.
+
+Check first which thermostats accept a simulated remote, and how to set it up, in [Remote Thermostats](Special-Functions#remote-thermostats).
 
 :::
 
-As **MichaelDvP** points out _"a thermostat is a clever electronic device. You can put in the desired room temperature and it calculates from some parameters and measurements the required flowtemp for this room temperature and sends it to the boiler. This happens in a control loop and is updated often."_
+### The algorithm is the easy part
 
-And **mtc716** said _"A thermostat creates a heat curve that is constantly adapted to the surrounding temperatures and used to estimate which water temperature is necessary in order to bring the room temperature up. There are some good articles in the net about how to setup the heat curve correctly. The main parameters you need are "design temp" which is the heating water temp at minimal outside temp. Furthermore you need the "comfort temp" like explained before and the "temp offset" which causes a parallel shift in the heating curve."_
+MichaelDvP describes it well: _"a thermostat is a clever electronic device. You can put in the desired room temperature and it calculates from some parameters and measurements the required flowtemp for this room temperature and sends it to the boiler. This happens in a control loop and is updated often."_
 
-Additionally, As **MichaelDvP** says "If you want to build a software controlled thermostat, you can use different methods:"
+It does need more than a heat curve and some room correction, which is less than 200 lines of code to implement. Keep in mind that it has to handle:
 
-- outdoortemperature controlled:
-  define a heatingcurve for your building. This is a linear interpolation between a minimum outdoortemp for your region (typical-11°C for middle europe) with max flowtemp (designtemp ~76°C for radiators, 40°C for floor) and the actual room setpoint (e.g. 21°C) for outdoor and flowtemp. You can add an offset.
-  selflowtemp = offset + setpoint + (designtemp- setpoint) \* (setpoint - outdoortemp) / (setpoint - minoutdoor)
-- room controlled, switched:
-  measure the roomtemperature and switch the boiler with heatingoff enabled for roomtemp > setpoint. To avoid many switching add a hysteresis
-- room controlled, dynamic
-  Here you need to calculate a PID control. A bit out of scope for the ems-esp scheduler. But maybe possible. With HA you can check Implementing a smart thermostat (using SAT). See [#2103](https://github.com/emsesp/EMS-ESP32/issues/2103)
-- controlled by smart TRVs:
-  If you can read the opening of the TRVs make a simple I-Control. If a TRV is fully open: increase flowtemp, if the most open TRV is below 90% opening: decrease flowtemp. Heating is a slow process, so increase/decrease carefully.
+- **Outdoor temperature:** the colder it is outside, the warmer the water has to be. You need a sensor, and a plan for when it stops reporting.
+- **Room temperature:** a curve is never exactly right for your house, so the room has to correct it, within limits.
+- **Frost protection:** the heating has to start when the house gets too cold, even when it's switched off.
+- **Summer mode:** no heating when it's warm outside.
+- **Minimum on and off times:** otherwise the burner starts and stops too often.
+- **Hot water:** the room correction has to pause while the boiler heats the hot water.
+- **Staying in sync:** most boilers want the flow temperature again every minute. When EMS-ESP restarts or a sensor drops out, the boiler must not be left heating at the wrong temperature.
+- **One controller at a time:** a thermostat on the bus overwrites what EMS-ESP sends.
+
+Auto-tuning and PWM, as [SAT](https://github.com/Alexwijn/SAT) does in Home Assistant, are much harder. Auto-tuning learns the right settings for your house. PWM switches the heating on and off in timed cycles when the boiler can't go low enough. SAT is about 18,000 lines of code.
+
+### The boiler is the hard part
+
+Boilers all react differently to `selflowtemp`. These are reports from users:
+
+| Boiler                        | What happens with `selflowtemp`                                                                                                                                                  | Source                                                                                                                |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Most boilers                  | Accepted only below the temperature set on the boiler's panel (`heatingtemp`). Has to be sent about every minute, or the boiler goes back to `heatingtemp` after about 2 minutes | [#151](https://github.com/emsesp/EMS-ESP32/issues/151)                                                                |
+| Buderus GB172i, `curveon` off | Ignored. The boiler runs at `heatingtemp`                                                                                                                                        | [#3447](https://github.com/emsesp/EMS-ESP32/discussions/3447), [SAT #209](https://github.com/Alexwijn/SAT/issues/209) |
+| Buderus GB172i, `curveon` on  | The boiler uses the higher of its own curve and `selflowtemp`. There is no timeout, so it can keep the last value for a long time                                                | [#3447](https://github.com/emsesp/EMS-ESP32/discussions/3447), [SAT #209](https://github.com/Alexwijn/SAT/issues/209) |
+| Bosch Condens 7000i           | Accepted, but values below 12 became 12°C and 0 became 5°C. Switching off with `heatingoff` was reliable                                                                         | [#2641](https://github.com/emsesp/EMS-ESP32/discussions/2641)                                                         |
+| Junkers Cerapur GC2200W       | Ignored, without a thermostat on the bus. The boiler stayed at `heatingtemp`. The user didn't report back after a later fix                                                      | [#2641](https://github.com/emsesp/EMS-ESP32/discussions/2641)                                                         |
+| Worcester Bosch 5000i         | Ignored at first, later reported as working. Goes back to 75°C if it isn't sent regularly                                                                                        | [#2293](https://github.com/emsesp/EMS-ESP32/discussions/2293)                                                         |
+| Buderus GB182i.2 with BC400   | The BC400 overwrites every value that EMS-ESP sends                                                                                                                              | [#2330](https://github.com/emsesp/EMS-ESP32/issues/2330)                                                              |
+
+From 3.10.0, EMS-ESP sends the complete telegram to EMS+ boilers, as a thermostat does. If your boiler ignored `selflowtemp` on an older version, try it again.
+
+Heat pumps are harder still. They also have a compressor, an auxiliary heater, defrosting and sometimes cooling to manage. We don't have enough reports to say how they react to `selflowtemp`.
+
+:::warning[Not sending is not the same as off]
+
+When EMS-ESP or your home automation stops, most boilers go back to `heatingtemp` and keep heating. Set `heatingtemp` to a temperature your house can handle for a few days. It's also the highest flow temperature you can ask for.
+
+:::
+
+### If you want to build it yourself
+
+Test how your boiler reacts first, and make sure there is no other thermostat on the bus. MichaelDvP lists these methods:
+
+- **Outdoor temperature:** define a heat curve for your building. This is a straight line between two points: the design temperature (about 76°C for radiators, 40°C for floor heating) at the lowest outdoor temperature in your region (typically -11°C in central Europe), and the room setpoint when it's just as warm outside. An offset moves the whole line up or down.
+
+  ```text
+  selflowtemp = offset + setpoint + (designtemp - setpoint) * (setpoint - outdoortemp) / (setpoint - minoutdoor)
+  ```
+
+- **Room temperature, on/off:** measure the room temperature and turn on `boiler/heatingoff` when it's above the setpoint. Add a hysteresis, so it doesn't switch too often.
+- **Room temperature, modulating:** this needs a PID control, which is a bit out of scope for the EMS-ESP Scheduler. In Home Assistant you can use SAT, see [#2103](https://github.com/emsesp/EMS-ESP32/issues/2103).
+- **Smart radiator valves (TRVs):** if you can read how far the valves are open, raise the flow temperature when one is fully open, and lower it when the most open valve is below 90%. Heating is slow, so take small steps.
+
+### Other projects
+
+OTGateway, OT-Thing, OTGW-firmware and SmartTherm already run this on the device itself, without Home Assistant. They are made for OpenTherm boilers, not for EMS.
+
+| Project                                                                                       | Runs on        | Works with                        | How it controls the heating                                                      | Licence    |
+| --------------------------------------------------------------------------------------------- | -------------- | --------------------------------- | -------------------------------------------------------------------------------- | ---------- |
+| [OTGateway](https://github.com/Laxilef/OTGateway)                                             | ESP32          | OpenTherm                         | Heat curve, PID or both                                                          | GPL-3.0    |
+| [OT-Thing](https://github.com/Phunkafizer/OT-Thing)                                           | ESP32          | OpenTherm                         | Heat curve with a limited room correction                                        | GPL-3.0    |
+| [OTGW-firmware 2.x](https://github.com/rvdbreemen/OTGW-firmware)                              | ESP32-S3       | OpenTherm                         | A port of SAT, off by default                                                    | GPL-3.0    |
+| [SmartTherm](https://github.com/Evgen2/SmartTherm)                                            | ESP8266, ESP32 | OpenTherm                         | PID with weather compensation                                                    | MIT        |
+| [CoperniTherm](https://github.com/IacoT1/CoperniTherm)                                        | ESPHome        | Relay, OpenTherm                  | On/off, or PID with auto-tuning                                                  | GPL-3.0    |
+| [iRT-ESP](https://github.com/Victor-Mo/IRT-ESP)                                               | ESP8266        | Older Nefit boilers (iRT)         | A small PID for the burner power. Last updated in 2020                           | LGPL-3.0   |
+| [SAT](https://github.com/Alexwijn/SAT)                                                        | Home Assistant | OpenTherm, EMS-ESP                | Heat curve, PID with auto-tuning, PWM                                            | GPL-3.0    |
+| [Cloudless Multiroom Thermostat](https://github.com/BarBaar44/Cloudless-Multiroom-Thermostat) | Home Assistant | On/off, OpenTherm, EMS-ESP (beta) | A virtual thermostat per room. With EMS-ESP it works through your EMS thermostat | Apache-2.0 |
+| [Boiler Flow Control](https://github.com/xpenno255/boiler_flow_control)                       | Home Assistant | EMS-ESP                           | Heat curve, corrected by the heat demand                                         | Not stated |
+| [EMS Zone Master](https://github.com/Frits1980/heating_pid)                                   | Home Assistant | EMS-ESP                           | PID per zone                                                                     | MIT        |
+
+These projects aren't part of EMS-ESP, and we haven't tested them all.
 
 For further reading, check out these discussions:
 
 - [Smart control a heating system with HA?](https://github.com/emsesp/EMS-ESP32/discussions/965)
 - [Thermostat emulation](https://github.com/emsesp/EMS-ESP32/issues/151)
 - [Changing the boiler heating directly](tips-and-tricks#controlling-the-boiler-heating)
+- [Setting the flow temperature without a thermostat](Special-Functions#setting-the-flow-temperature-without-a-thermostat)
 - [Implementing a smart thermostat (using SAT)](https://github.com/emsesp/EMS-ESP32/issues/2103)
+- [Why use a thermostat? (OpenTherm Gateway)](https://otgw.tclcode.com/standalone.html#intro)
 
 ## What are Bus protocols and Tx modes?
 
@@ -147,7 +207,7 @@ Note this will reduce the performance of the ESP32 chip and may cause stability 
 
 ## Moved to their own pages \{#moved\}
 
-{/* The firmware links to these ids, keep them */}
+{/** The firmware links to these ids, keep them **/}
 
 These topics used to be on this page:
 
