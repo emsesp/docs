@@ -20,9 +20,9 @@ Geen van deze opties werkt als de fabrieksreset is uitgeschakeld in de EMS-ESP-i
 
 Geschreven door MichaelDvP in [this article](https://github.com/emsesp/EMS-ESP32/discussions/1612#discussioncomment-8408868):
 
-Het beste overzicht van bekende telegrammen is afkomstig van [Norberts1](https://github.com/norberts1/hometop_HT3/blob/master/HT3/docu/HT_EMS_Bus_messages.pdf) en [EMS-Wiki](https://emswiki.thefischer.net/doku.php). In het algemeen kunnen we zeggen:
+Het beste overzicht van bekende telegrammen is te vinden in [Norberts1](https://github.com/norberts1/hometop_HT3/blob/master/HT3/docu/HT_EMS_Bus_messages.pdf) en [EMS-Wiki](https://emswiki.thefischer.net/doku.php). In het algemeen kunnen we zeggen:
 
-- de meetwaarden worden periodiek uitgezonden, met een interval van 10 seconden of 1 minuut
+- de meetwaarden worden periodiek uitgezonden (om de 10 seconden / om de 1 minuut)
 - instellingen worden pas doorgegeven nadat er een wijziging is aangebracht
 - als je een instelling van een apparaat wijzigt via de gebruikersinterface van de thermostaat, verschijnt er een bericht van de thermostaat naar het apparaat met alleen deze waarde
 - sommige apparaten verzenden snel veranderende waarden als afzonderlijke waarden
@@ -39,40 +39,100 @@ Als je een instelling zoekt, registreer dan de telegrammen voor het apparaat (al
 
 ## Kan EMS-ESP een thermostaat simuleren?
 
-Gedeeltelijk. EMS-ESP kan een *externe* kamerthermostaat simuleren, die de temperatuur van een kamer doorgeeft aan uw hoofdthermostaat. Zie [Remote Thermostats](Special-Functions#remote-thermostats).
+EMS-ESP kan een _externe_ kamerthermostaat simuleren, die de temperatuur van een kamer doorgeeft aan uw hoofdthermostaat. Het vervangt de hoofdthermostaat zelf niet.
 
-Het vervangt de hoofdthermostaat niet. Zoals de mensen van [OpenTherm Gateway (OTGW)](https://otgw.tclcode.com/standalone.html#intro) het zo treffend verwoorden:
+In theorie zou het die ook kunnen vervangen. EMS-ESP kan de aanvoertemperatuur van de ketel al instellen met `boiler/selflowtemp`, en dat is precies wat een modulerende thermostaat doet. Maar het is lastig om dit voor elke ketel goed in te stellen, dus deze functie is niet standaard ingebouwd.
 
-:::tip[Waarom een thermostaat gebruiken?]
+:::tip[Ons advies]
 
-    - De fabrikanten van thermostaten hebben jarenlang onderzoek gedaan om de verwarmingskenmerken te bepalen die zorgen voor de meest efficiënte en comfortabele manier om een huis te verwarmen.
-    - De thermostaat beschikt over een bedieningsinterface waarmee mensen vertrouwd zijn, zodat andere leden van het huishouden de ingestelde temperatuur nog steeds kunnen aanpassen.
-    - Het biedt een handige behuizing voor de kamertemperatuursensor, die nodig is tenzij je een verwarmingscurve gebruikt die uitsluitend op de buitentemperatuur is gebaseerd.
+Koop een EMS-thermostaat en laat de EMS-ESP als externe sensor fungeren. De thermostaat regelt de verwarmingscurve, het tijdprogramma, het warm water en de vorstbeveiliging, en blijft werken zelfs als je netwerk of domoticasysteem uitvalt. De EMS-ESP stuurt de temperatuur door van de ruimte die voor jou van belang is, via elke sensor die je hebt.
+
+Kijk eerst in [Remote Thermostats](Special-Functions#remote-thermostats) welke thermostaten een gesimuleerde afstandsbediening ondersteunen en hoe je deze kunt instellen.
 
 :::
 
-Zoals **MichaelDvP** opmerkt: _"Een thermostaat is een slim elektronisch apparaat. Je kunt de gewenste kamertemperatuur instellen, waarna het apparaat op basis van bepaalde parameters en metingen de benodigde aanvoertemperatuur voor die kamertemperatuur berekent en deze naar de ketel doorgeeft. Dit gebeurt in een regelkring en wordt regelmatig bijgewerkt."_
+### Het algoritme is het makkelijke deel
 
-En **mtc716** zei: _"Een thermostaat stelt een verwarmingscurve op die voortdurend wordt aangepast aan de buitentemperatuur en die wordt gebruikt om te bepalen welke watertemperatuur nodig is om de kamertemperatuur te verhogen. Er zijn op internet een aantal goede artikelen te vinden over hoe je de verwarmingscurve correct instelt. De belangrijkste parameters die je nodig hebt, zijn de „ontwerptemperatuur“, dat is de temperatuur van het verwarmingswater bij de laagste buitentemperatuur. Verder heb je de „comforttemperatuur“ nodig, zoals eerder uitgelegd, en de „temperatuurofset“, die zorgt voor een parallelle verschuiving in de verwarmingscurve.“_
+MichaelDvP beschrijft het treffend: _"Een thermostaat is een slim elektronisch apparaat. Je kunt de gewenste kamertemperatuur instellen, waarna het apparaat op basis van bepaalde parameters en metingen de benodigde aanvoertemperatuur voor die kamertemperatuur berekent en deze naar de ketel doorgeeft. Dit gebeurt in een regelkring en wordt regelmatig bijgewerkt."_
 
-Bovendien zegt **MichaelDvP**: "Als je een softwaregestuurde thermostaat wilt bouwen, kun je verschillende methoden gebruiken:"
+Er is wel meer voor nodig dan alleen een warmtecurve en wat ruimtecorrectie, wat minder dan 200 regels code kost om te implementeren. Houd er rekening mee dat het het volgende moet kunnen verwerken:
 
-- op basis van de buitentemperatuur:
-  stel een verwarmingscurve in voor uw gebouw. Dit is een lineaire interpolatie tussen een minimale buitentemperatuur voor uw regio (doorgaans -11 °C voor Midden-Europa) en de maximale aanvoertemperatuur (ontwerptemperatuur ~76 °C voor radiatoren, 40 °C voor vloerverwarming) en de werkelijke kamerstelwaarde (bijv. 21 °C) voor de buitentemperatuur en de aanvoertemperatuur. U kunt een offset toevoegen.
-  selflowtemp = offset + instelpunt + (ontwerptemperatuur - instelpunt) * (instelpunt - buitentemperatuur) / (instelpunt - minimale buitentemperatuur)
-- kamerregeling, schakelend:
-  meet de kamertemperatuur en schakel de ketel in, waarbij ‘verwarming uit’ wordt geactiveerd als de kamertemperatuur hoger is dan de instelwaarde. Voeg een hysterese toe om veelvuldig schakelen te voorkomen
-- kamerregeling, dynamisch
-  Hier moet je een PID-regeling berekenen. Dat valt een beetje buiten het toepassingsgebied van de ems-esp-scheduler. Maar misschien is het wel mogelijk. Op HA kun je het artikel ‘Een slimme thermostaat implementeren (met behulp van SAT)’ raadplegen. Zie [#2103](https://github.com/emsesp/EMS-ESP32/issues/2103)
-- aangestuurd door slimme thermostaatventielen (TRV’s):
-  Als u de openingsgraad van de thermostaatkranen kunt aflezen, maak dan een eenvoudige I-regeling. Als een thermostaatkraan volledig openstaat: verhoog de aanvoertemperatuur; als de meest geopende thermostaatkraan minder dan 90% openstaat: verlaag de aanvoertemperatuur. Verwarmen is een langzaam proces, dus increase/decrease zorgvuldig.
+- **Buitentemperatuur:** hoe kouder het buiten is, hoe warmer het water moet zijn. Je hebt een sensor nodig, en een plan voor het geval die geen gegevens meer doorgeeft.
+- **Kamertemperatuur:** een curve klopt nooit helemaal voor jouw huis, dus de kamer moet dit binnen bepaalde grenzen bijsturen.
+- **Vorstbeveiliging:** de verwarming moet in werking treden zodra het in huis te koud wordt, zelfs als deze is uitgeschakeld.
+- **Zomermodus:** geen verwarming als het buiten warm is.
+- **Minimale in- en uitschakeltijden:** anders start en stopt de brander te vaak.
+- **Warm water:** de ruimtecorrectie moet worden onderbroken terwijl de boiler het warm water opwarmt.
+- **Synchronisatie behouden:** de meeste ketels vragen elke minuut opnieuw om de aanvoertemperatuur. Wanneer het EMS-ESP-systeem opnieuw opstart of een sensor uitvalt, mag de ketel niet op de verkeerde temperatuur blijven verwarmen.
+- **Slechts één regelaar tegelijk:** een thermostaat op de bus overschrijft de gegevens die EMS-ESP verstuurt.
+
+Auto-tuning en PWM, zoals [SAT](https://github.com/Alexwijn/SAT) dat in Home Assistant doet, zijn veel moeilijker. Auto-tuning leert de juiste instellingen voor je huis. PWM schakelt de verwarming in en uit volgens vaste cycli wanneer de ketel niet laag genoeg kan gaan. SAT bestaat uit ongeveer 18.000 regels code.
+
+### De ketel is het lastige deel
+
+Boilers reageren allemaal anders op `selflowtemp`. Dit zijn meldingen van gebruikers:
+
+| Ketel | Wat gebeurt er met `selflowtemp` | Bron |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| De meeste ketels | Wordt alleen geaccepteerd als de temperatuur lager is dan de op het bedieningspaneel van de ketel ingestelde temperatuur (`heatingtemp`). Moet ongeveer elke minuut worden verzonden, anders keert de ketel na ongeveer 2 minuten terug naar `heatingtemp` | [#151](https://github.com/emsesp/EMS-ESP32/issues/151) |
+| Buderus GB172i, `curveon` uit | Genegeerd. De ketel draait op `heatingtemp` | [#3447](https://github.com/emsesp/EMS-ESP32/discussions/3447), [SAT #209](https://github.com/Alexwijn/SAT/issues/209) |
+| Buderus GB172i, `curveon` aan  | De ketel gebruikt de hoogste waarde van zijn eigen curve en `selflowtemp`. Er is geen time-out, dus kan hij de laatste waarde lange tijd behouden | [#3447](https://github.com/emsesp/EMS-ESP32/discussions/3447), [SAT #209](https://github.com/Alexwijn/SAT/issues/209) |
+| Bosch Condens 7000i | Geaccepteerd, maar waarden onder de 12 werden omgezet naar 12 °C en 0 werd omgezet naar 5 °C. Het uitschakelen met `heatingoff` werkte betrouwbaar | [#2641](https://github.com/emsesp/EMS-ESP32/discussions/2641) |
+| Junkers Cerapur GC2200W | Genegeerd, zonder thermostaat op de bus. De ketel bleef op `heatingtemp` staan. De gebruiker heeft na een latere oplossing geen terugkoppeling gegeven | [#2641](https://github.com/emsesp/EMS-ESP32/discussions/2641) |
+| Worcester Bosch 5000i | Werd aanvankelijk genegeerd, maar later gemeld als werkend. Keert terug naar 75 °C als er niet regelmatig signalen worden verzonden | [#2293](https://github.com/emsesp/EMS-ESP32/discussions/2293) |
+| Buderus GB182i.2 met BC400   | De BC400 overschrijft elke waarde die EMS-ESP verstuurt | [#2330](https://github.com/emsesp/EMS-ESP32/issues/2330) |
+
+Vanaf 3.10.0 stuurt EMS-ESP het volledige telegram naar EMS+-ketels, net zoals een thermostaat dat doet. Als je ketel `selflowtemp` in een oudere versie negeerde, probeer het dan nog eens.
+
+Warmtepompen zijn nog lastiger. Bij die moeten we ook rekening houden met een compressor, een bijverwarming, ontdooien en soms koelen. We hebben nog niet genoeg rapporten om te kunnen zeggen hoe ze reageren op `selflowtemp`.
+
+:::warning[Niet verzenden is niet hetzelfde als 'uit' staan]
+
+Wanneer het EMS-ESP-systeem of uw domotica-installatie uitvalt, schakelen de meeste ketels terug naar `heatingtemp` en blijven ze verwarmen. Stel `heatingtemp` in op een temperatuur die uw huis een paar dagen aankan. Dit is tevens de hoogste aanvoertemperatuur die u kunt instellen.
+
+:::
+
+### Als je het zelf wilt bouwen
+
+Test eerst hoe je ketel reageert en zorg ervoor dat er geen andere thermostaat op de bus is aangesloten. MichaelDvP somt de volgende methoden op:
+
+- **Buitentemperatuur:** stel een verwarmingscurve voor uw gebouw vast. Dit is een rechte lijn tussen twee punten: de ontwerptemperatuur (ongeveer 76 °C voor radiatoren, 40 °C voor vloerverwarming) bij de laagste buitentemperatuur in uw regio (meestal -11 °C in Midden-Europa), en de instelwaarde voor de kamer wanneer het buiten net zo warm is. Met een offset verschuift u de hele lijn omhoog of omlaag.
+
+  ```text
+  selflowtemp = offset + setpoint + (designtemp - setpoint) * (setpoint - outdoortemp) / (setpoint - minoutdoor)
+  ```
+
+- **Kamertemperatuur, on/off:** meet de kamertemperatuur en schakel `boiler/heatingoff` in wanneer deze boven de instelwaarde ligt. Voeg een hysterese toe, zodat het systeem niet te vaak schakelt.
+- **Kamertemperatuur, modulerend:** hiervoor is een PID-regeling nodig, wat enigszins buiten het toepassingsgebied van de EMS-ESP Scheduler valt. In Home Assistant kun je SAT gebruiken, zie [#2103](https://github.com/emsesp/EMS-ESP32/issues/2103).
+- **Slimme radiatorkranen (TRV’s):** als je kunt zien hoe ver de kranen openstaan, verhoog dan de aanvoertemperatuur wanneer er één volledig openstaat, en verlaag deze wanneer de meest openstaande kraan minder dan 90% openstaat. Verwarming werkt traag, dus doe het stap voor stap.
+
+### Andere projecten
+
+OTGateway, OT-Thing, OTGW-firmware en SmartTherm draaien dit al op het apparaat zelf, zonder Home Assistant. Ze zijn bedoeld voor OpenTherm-ketels, niet voor EMS.
+
+| Project | Draait op | Werkt met | Hoe de verwarming wordt geregeld | Licentie    |
+| --------------------------------------------------------------------------------------------- | -------------- | --------------------------------- | -------------------------------------------------------------------------------- | ---------- |
+| [OTGateway](https://github.com/Laxilef/OTGateway) | ESP32 | OpenTherm | Verwarmingscurve, PID of beide | GPL-3.0    |
+| [OT-Thing](https://github.com/Phunkafizer/OT-Thing) | ESP32 | OpenTherm | Verwarmingscurve met beperkte ruimtecorrectie | GPL-3.0    |
+| [OTGW-firmware 2.x](https://github.com/rvdbreemen/OTGW-firmware) | ESP32-S3 | OpenTherm | Een port van SAT, standaard uitgeschakeld | GPL-3.0    |
+| [SmartTherm](https://github.com/Evgen2/SmartTherm) | ESP8266, ESP32 | OpenTherm | PID met weerscompensatie | MIT |
+| [CoperniTherm](https://github.com/IacoT1/CoperniTherm) | ESPHome | Relais, OpenTherm | On/off, of PID met automatische afstemming | GPL-3.0    |
+| [iRT-ESP](https://github.com/Victor-Mo/IRT-ESP) | ESP8266 | Oudere Nefit-ketels (iRT) | Een kleine PID voor het brandervermogen. Voor het laatst bijgewerkt in 2020 | LGPL-3.0   |
+| [SAT](https://github.com/Alexwijn/SAT) | Home Assistant | OpenTherm, EMS-ESP | Verwarmingscurve, PID met automatische afstemming, PWM | GPL-3.0    |
+| [Cloudless Multiroom Thermostat](https://github.com/BarBaar44/Cloudless-Multiroom-Thermostat) | Home Assistant | On/off, OpenTherm, EMS-ESP (bèta) | Een virtuele thermostaat per kamer. Met EMS-ESP werkt dit via je EMS-thermostaat | Apache-2.0 |
+| [Boiler Flow Control](https://github.com/xpenno255/boiler_flow_control) | Home Assistant | EMS-ESP | Warmtecurve, gecorrigeerd op basis van de warmtebehoefte | Niet vermeld |
+| [EMS Zone Master](https://github.com/Frits1980/heating_pid) | Home Assistant | EMS-ESP | PID per zone | MIT |
+
+Deze projecten maken geen deel uit van EMS-ESP, en we hebben ze niet allemaal getest.
 
 Lees voor meer informatie ook eens deze discussies:
 
 - [Smart control a heating system with HA?](https://github.com/emsesp/EMS-ESP32/discussions/965)
 - [Thermostat emulation](https://github.com/emsesp/EMS-ESP32/issues/151)
 - [Changing the boiler heating directly](tips-and-tricks#de-verwarming-van-de-ketel-regelen)
+- [Setting the flow temperature without a thermostat](Special-Functions#de-aanvoertemperatuur-instellen-zonder-thermostaat)
 - [Implementing a smart thermostat (using SAT)](https://github.com/emsesp/EMS-ESP32/issues/2103)
+- [Why use a thermostat? (OpenTherm Gateway)](https://otgw.tclcode.com/standalone.html#intro)
 
 ## Wat zijn busprotocollen en zendmodi?
 
@@ -97,7 +157,7 @@ Als Tx is uitgeschakeld, luistert EMS-ESP alleen:
 
 - Je kunt vanuit EMS-ESP geen instellingen wijzigen.
 - De waarden die EMS-ESP moet opvragen, worden niet meer bijgewerkt. Je ontvangt alleen de waarden die de ketel en de thermostaat zelf doorgeven.
-- Na een herstart kan het zijn dat er helemaal geen apparaten of waarden worden weergegeven. EMS-ESP moet elk apparaat eerst vragen wat het is voordat het de waarden ervan kan weergeven, en dat kan niet als Tx is uitgeschakeld.
+- Na een herstart kan het zijn dat er helemaal geen apparaten of waarden worden weergegeven. EMS-ESP moet elk apparaat eerst vragen wat het is voordat het de waarden ervan kan weergeven, en dat kan niet als de zender (Tx) is uitgeschakeld.
 
 ## Kun je meerdere exemplaren van EMS-ESP tegelijk draaien?
 
@@ -125,8 +185,8 @@ Dat gaat niet werken. De ketel werkt met `selflowtemp` als streefwaarde en regel
 
 `dhwtank` is nieuw in 3.10.0. Het betreft de installatie-instelling „Warmwaterboiler geïnstalleerd” (telegram `0xE6`, offset 11). Sommige gebruikers schakelen deze instelling tijdens het ontdooien uit, zodat de warmtepomp geen warmte uit de warmwaterboiler onttrekt, en schakelen deze daarna weer in. EMS-ESP geeft dit wel weer, maar wijzigt het niet, omdat uit tests op een Compress 5800i ([#3592](https://github.com/emsesp/EMS-ESP32/issues/3592)) is gebleken dat:
 
-- De warmtepomp slaat deze gegevens op in zijn eigen niet-vluchtige geheugen. Deze gegevens blijven behouden na een volledige stroomcyclus, en de UI800 schrijft ze bij het opstarten niet terug.
-- Wanneer het apparaat weer wordt ingeschakeld, behandelt de regelaar de boiler alsof deze net is geïnstalleerd: het warmwaterprogramma wordt gewist, de legionella-instellingen worden teruggezet naar de standaardinstellingen en de warmwatermodus keert terug naar ECO. De warmwatertemperaturen blijven behouden.
+- De warmtepomp slaat deze gegevens op in zijn eigen niet-vluchtige geheugen. Deze gegevens blijven bewaard na een volledige stroomonderbreking, en de UI800 schrijft ze bij het opstarten niet opnieuw weg.
+- Wanneer het apparaat weer wordt ingeschakeld, behandelt de regelaar de boiler alsof deze net is geïnstalleerd: het warmwaterprogramma wordt gewist, de legionella-instellingen worden teruggezet naar de standaardinstellingen en de warmwatermodus keert terug naar de ECO-stand. De warmwatertemperaturen blijven behouden.
 - Dit soort geheugen kan slechts een beperkt aantal schrijfbewerkingen aan, vaak ergens tussen de 10.000 en 1.000.000. Als je het bij elke ontdooiing inschakelt, kan dat in één winter oplopen tot duizenden schrijfbewerkingen.
 
 Als je het toch wilt wijzigen, maak dan een [Custom Entity](Custom-Entities) aan op de ketel (apparaat `0x08`, type `0xE6`, offset 11, `uint8`, beschrijfbaar), schakel het hooguit een paar keer per dag om en laat uw automatiseringssysteem daarna het warmwaterprogramma, de modus en de legionella-instellingen herstellen.
@@ -147,7 +207,7 @@ Let op: dit zal de prestaties van de ESP32-chip verminderen en kan stabiliteitsp
 
 ## Verplaatst naar hun eigen pagina's \{#moved\}
 
-{/* The firmware links to these ids, keep them */}
+{/** The firmware links to these ids, keep them **/}
 
 Deze onderwerpen stonden vroeger op deze pagina:
 
