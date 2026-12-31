@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
 Sitemap: https://emsesp.org/sitemap.xml
+Sitemap: https://emsesp.org/de/sitemap.xml
+Sitemap: https://emsesp.org/nl/sitemap.xml
 # Algolia-Crawler-Verif: BB2D6AE8CA1CF507
