@@ -107,4 +107,4 @@ Klik op ‘Code’ en vervolgens op ‘Codespace aanmaken op dev’ om een codes
 - Met het EMS-ESP-commando Console/API `show system` worden de huidige partitie en de partitie die na een herstart wordt opgestart, weergegeven.
 - Bij alle board/chip-types zijn de `boot_app0.bin` en `partitions.bin` doorgaans hetzelfde bestand voor elk bord. Alleen de `bootloader.bin` is anders.
 - Zie [EMS-ESP-Flasher-CLI](https://github.com/emsesp/EMS-ESP-Flasher-CLI/blob/main/README.md) voor meer informatie over het CLI-programma ‘flasher’.
-- Zie ook https://docs.emsesp.org/Installing#manual-flashing-the-firmware voor informatie over het handmatig flashen van de firmware en de locatie van de .bin-bestanden.
+- Zie ook https://emsesp.org/Installing#manual-flashing-the-firmware voor informatie over het handmatig flashen van de firmware en de locatie van de .bin-bestanden.

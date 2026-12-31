@@ -17,3 +17,25 @@
 /nl/Extension/ /nl/Other-Modules#extension 301
 /nl/Alert /nl/Other-Modules#alert 301
 /nl/Alert/ /nl/Other-Modules#alert 301
+
+# Older pages that were removed or renamed
+/Integrations /Home-Assistant 301
+/Integrations/ /Home-Assistant 301
+/All-Devices /All-Entities 301
+/All-Devices/ /All-Entities 301
+/Modbus-Dev /Modbus 301
+/Modbus-Dev/ /Modbus 301
+/Other-Devices /Other-Modules 301
+/Other-Devices/ /Other-Modules 301
+/Contact /Support 301
+/Contact/ /Support 301
+/Coding /Building 301
+/Coding/ /Building 301
+/Change-Log /Version-Release-History 301
+/Change-Log/ /Version-Release-History 301
+/OpenWB /openWB 301
+/OpenWB/ /openWB 301
+/de/Integrations /de/Home-Assistant 301
+/de/Integrations/ /de/Home-Assistant 301
+/nl/Integrations /nl/Home-Assistant 301
+/nl/Integrations/ /nl/Home-Assistant 301
