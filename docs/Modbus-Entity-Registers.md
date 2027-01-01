@@ -140,6 +140,9 @@ This file has been auto-generated. Do not modify.
 | hpph1 | high pressure side temperature (PH1) | int16 | C | false | DEVICE_DATA | 177 | 1 | 1/10 |
 | hpta4 | drain pan temp (TA4) | int16 | C | false | DEVICE_DATA | 178 | 1 | 1/10 |
 | hptw1 | reservoir temp (TW1) | int16 | C | false | DEVICE_DATA | 179 | 1 | 1/10 |
+| hptk1 | passive cooling flow temperature (TK1) | int16 | C | false | DEVICE_DATA | 395 | 1 | 1/10 |
+| hpvk1 | passive cooling mixing valve (VK1) | uint8 | % | false | DEVICE_DATA | 396 | 1 | 1 |
+| hpvk2 | passive cooling 3-way valve (VK2) | uint8 | % | false | DEVICE_DATA | 397 | 1 | 1 |
 | poolon | pool on | boolean |   | true | DEVICE_DATA | 180 | 1 | 1 |
 | poolsettemp | pool setpoint | uint8 | C | true | DEVICE_DATA | 181 | 1 | 1/2 |
 | hp4way | 4-way valve (VR4) | boolean |   | false | DEVICE_DATA | 182 | 1 | 1 |
@@ -190,6 +193,7 @@ This file has been auto-generated. Do not modify.
 | fanspd | fan speed | uint8 | % | false | DEVICE_DATA | 254 | 1 | 1 |
 | shutdown | shutdown | cmd |   | true | DEVICE_DATA | 255 | 1 | 1 |
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
+| emstate | energy manager state | uint8 |   | false | DEVICE_DATA | 393 | 1 | 1 |
 | hppowerlimit | power limit | uint16 | W | true | DEVICE_DATA | 257 | 1 | 1 |
 | eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
 | eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
@@ -2948,6 +2952,9 @@ This file has been auto-generated. Do not modify.
 | hpph1 | high pressure side temperature (PH1) | int16 | C | false | DEVICE_DATA | 177 | 1 | 1/10 |
 | hpta4 | drain pan temp (TA4) | int16 | C | false | DEVICE_DATA | 178 | 1 | 1/10 |
 | hptw1 | reservoir temp (TW1) | int16 | C | false | DEVICE_DATA | 179 | 1 | 1/10 |
+| hptk1 | passive cooling flow temperature (TK1) | int16 | C | false | DEVICE_DATA | 395 | 1 | 1/10 |
+| hpvk1 | passive cooling mixing valve (VK1) | uint8 | % | false | DEVICE_DATA | 396 | 1 | 1 |
+| hpvk2 | passive cooling 3-way valve (VK2) | uint8 | % | false | DEVICE_DATA | 397 | 1 | 1 |
 | poolon | pool on | boolean |   | true | DEVICE_DATA | 180 | 1 | 1 |
 | poolsettemp | pool setpoint | uint8 | C | true | DEVICE_DATA | 181 | 1 | 1/2 |
 | hp4way | 4-way valve (VR4) | boolean |   | false | DEVICE_DATA | 182 | 1 | 1 |
@@ -2998,10 +3005,14 @@ This file has been auto-generated. Do not modify.
 | fanspd | fan speed | uint8 | % | false | DEVICE_DATA | 254 | 1 | 1 |
 | shutdown | shutdown | cmd |   | true | DEVICE_DATA | 255 | 1 | 1 |
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
+| hpreqpower | requested power | uint16 | W | false | DEVICE_DATA | 394 | 1 | 1 |
+| emstate | energy manager state | uint8 |   | false | DEVICE_DATA | 393 | 1 | 1 |
 | hppowerlimit | power limit | uint16 | W | true | DEVICE_DATA | 257 | 1 | 1 |
 | eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
 | eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
 | auxheater | aux heater | boolean |   | true | DEVICE_DATA | 258 | 1 | 1 |
+| dhw.emstarttemp | EM start temp | uint8 | C | false | DHW | 80 | 1 | 1 |
+| dhw.emt7stoptemp | EM T7 stop temp | uint8 | C | false | DHW | 81 | 1 | 1 |
 | dhw.alternatingop | alternating operation | boolean |   | true | DHW | 17 | 1 | 1 |
 | dhw.altopprioheat | prioritise heating during dhw | uint8 (&gt;=20&lt;=120) | minutes | true | DHW | 18 | 1 | 1 |
 | dhw.altopprio | prioritise dhw during heating | uint8 (&gt;=30&lt;=120) | minutes | true | DHW | 19 | 1 | 1 |
@@ -3189,6 +3200,9 @@ This file has been auto-generated. Do not modify.
 | hpph1 | high pressure side temperature (PH1) | int16 | C | false | DEVICE_DATA | 177 | 1 | 1/10 |
 | hpta4 | drain pan temp (TA4) | int16 | C | false | DEVICE_DATA | 178 | 1 | 1/10 |
 | hptw1 | reservoir temp (TW1) | int16 | C | false | DEVICE_DATA | 179 | 1 | 1/10 |
+| hptk1 | passive cooling flow temperature (TK1) | int16 | C | false | DEVICE_DATA | 395 | 1 | 1/10 |
+| hpvk1 | passive cooling mixing valve (VK1) | uint8 | % | false | DEVICE_DATA | 396 | 1 | 1 |
+| hpvk2 | passive cooling 3-way valve (VK2) | uint8 | % | false | DEVICE_DATA | 397 | 1 | 1 |
 | poolon | pool on | boolean |   | true | DEVICE_DATA | 180 | 1 | 1 |
 | poolsettemp | pool setpoint | uint8 | C | true | DEVICE_DATA | 181 | 1 | 1/2 |
 | hp4way | 4-way valve (VR4) | boolean |   | false | DEVICE_DATA | 182 | 1 | 1 |
@@ -3239,10 +3253,14 @@ This file has been auto-generated. Do not modify.
 | fanspd | fan speed | uint8 | % | false | DEVICE_DATA | 254 | 1 | 1 |
 | shutdown | shutdown | cmd |   | true | DEVICE_DATA | 255 | 1 | 1 |
 | hpcurrpower | compressor current power | uint16 | W | false | DEVICE_DATA | 256 | 1 | 1 |
+| hpreqpower | requested power | uint16 | W | false | DEVICE_DATA | 394 | 1 | 1 |
+| emstate | energy manager state | uint8 |   | false | DEVICE_DATA | 393 | 1 | 1 |
 | hppowerlimit | power limit | uint16 | W | true | DEVICE_DATA | 257 | 1 | 1 |
 | eebuspowerlimit | EEBUS power limit | uint24 (&gt;=0&lt;=65535) | W | true | DEVICE_DATA | 291 | 2 | 1 |
 | eebuslimitactive | EEBUS power limit active | boolean |   | false | DEVICE_DATA | 293 | 1 | 1 |
 | auxheater | aux heater | boolean |   | true | DEVICE_DATA | 258 | 1 | 1 |
+| dhw.emstarttemp | EM start temp | uint8 | C | false | DHW | 80 | 1 | 1 |
+| dhw.emt7stoptemp | EM T7 stop temp | uint8 | C | false | DHW | 81 | 1 | 1 |
 | dhw.alternatingop | alternating operation | boolean |   | true | DHW | 17 | 1 | 1 |
 | dhw.altopprioheat | prioritise heating during dhw | uint8 (&gt;=20&lt;=120) | minutes | true | DHW | 18 | 1 | 1 |
 | dhw.altopprio | prioritise dhw during heating | uint8 (&gt;=30&lt;=120) | minutes | true | DHW | 19 | 1 | 1 |
@@ -4392,7 +4410,6 @@ This file has been auto-generated. Do not modify.
 | hc1.reducemode | reduce mode | enum |   | true | HC | 34 | 1 | 1 |
 | hc1.noreducetemp | no reduce below temperature | int8 | C | true | HC | 35 | 1 | 1 |
 | hc1.reducetemp | off/reduce switch temperature | int8 | C | true | HC | 36 | 1 | 1 |
-| hc1.dhwprio | dhw priority | boolean |   | true | HC | 37 | 1 | 1 |
 | hc1.hpcooling | hp cooling | boolean |   | true | HC | 38 | 1 | 1 |
 | hc1.coolingon | cooling on | boolean |   | false | HC | 39 | 1 | 1 |
 | hc1.hpmode | HP Mode | enum |   | true | HC | 40 | 1 | 1 |
@@ -4430,7 +4447,7 @@ This file has been auto-generated. Do not modify.
 | dhw.chargeduration | charge duration | uint8 (&gt;=15&lt;=2880) | minutes | true | DHW | 5 | 1 | 15 |
 | dhw.charge | charge | boolean |   | true | DHW | 6 | 1 | 1 |
 | dhw.extra | extra | boolean |   | false | DHW | 7 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecttime | disinfection time | uint8 (&gt;=0&lt;=1431) | minutes | true | DHW | 10 | 1 | 15 |
 | dhw.dailyheating | daily heating | boolean |   | true | DHW | 11 | 1 | 1 |
@@ -4533,7 +4550,7 @@ This file has been auto-generated. Do not modify.
 | dhw.circmode | circulation pump mode | enum |   | true | DHW | 4 | 1 | 1 |
 | dhw.progmode | program | enum |   | true | DHW | 13 | 1 | 1 |
 | dhw.circprog | circulation program | enum |   | true | DHW | 14 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecthour | disinfection hour | uint8 (&gt;=0&lt;=23) |   | true | DHW | 15 | 1 | 1 |
 | dhw.maxtemp | maximum temperature | uint8 | C | true | DHW | 16 | 1 | 1 |
@@ -4605,7 +4622,7 @@ This file has been auto-generated. Do not modify.
 | hc1.offtemp | temperature when mode is off | uint8 | C | true | HC | 114 | 1 | 1/2 |
 | dhw.mode | operating mode | enum |   | true | DHW | 0 | 1 | 1 |
 | dhw.whenmodeoff | when thermostat mode off | boolean |   | true | DHW | 60 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecthour | disinfection hour | uint8 (&gt;=0&lt;=23) |   | true | DHW | 15 | 1 | 1 |
 
@@ -4722,7 +4739,7 @@ This file has been auto-generated. Do not modify.
 | dhw.circmode | circulation pump mode | enum |   | true | DHW | 4 | 1 | 1 |
 | dhw.progmode | program | enum |   | true | DHW | 13 | 1 | 1 |
 | dhw.circprog | circulation program | enum |   | true | DHW | 14 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecthour | disinfection hour | uint8 (&gt;=0&lt;=23) |   | true | DHW | 15 | 1 | 1 |
 | dhw.maxtemp | maximum temperature | uint8 (&gt;=60&lt;=80) | C | true | DHW | 16 | 1 | 1 |
@@ -4852,7 +4869,6 @@ This file has been auto-generated. Do not modify.
 | hc1.reducemode | reduce mode | enum |   | true | HC | 34 | 1 | 1 |
 | hc1.noreducetemp | no reduce below temperature | int8 | C | true | HC | 35 | 1 | 1 |
 | hc1.reducetemp | off/reduce switch temperature | int8 | C | true | HC | 36 | 1 | 1 |
-| hc1.dhwprio | dhw priority | boolean |   | true | HC | 37 | 1 | 1 |
 | hc1.hpcooling | hp cooling | boolean |   | true | HC | 38 | 1 | 1 |
 | hc1.coolingon | cooling on | boolean |   | false | HC | 39 | 1 | 1 |
 | hc1.hpmode | HP Mode | enum |   | true | HC | 40 | 1 | 1 |
@@ -4887,7 +4903,7 @@ This file has been auto-generated. Do not modify.
 | dhw.chargeduration | charge duration | uint8 (&gt;=15&lt;=2880) | minutes | true | DHW | 5 | 1 | 15 |
 | dhw.charge | charge | boolean |   | true | DHW | 6 | 1 | 1 |
 | dhw.extra | extra | boolean |   | false | DHW | 7 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecttime | disinfection time | uint8 (&gt;=0&lt;=1431) | minutes | true | DHW | 10 | 1 | 15 |
 | dhw.dailyheating | daily heating | boolean |   | true | DHW | 11 | 1 | 1 |
@@ -4959,7 +4975,6 @@ This file has been auto-generated. Do not modify.
 | hc1.reducemode | reduce mode | enum |   | true | HC | 34 | 1 | 1 |
 | hc1.noreducetemp | no reduce below temperature | int8 | C | true | HC | 35 | 1 | 1 |
 | hc1.reducetemp | off/reduce switch temperature | int8 | C | true | HC | 36 | 1 | 1 |
-| hc1.dhwprio | dhw priority | boolean |   | true | HC | 37 | 1 | 1 |
 | hc1.hpcooling | hp cooling | boolean |   | true | HC | 38 | 1 | 1 |
 | hc1.coolingon | cooling on | boolean |   | false | HC | 39 | 1 | 1 |
 | hc1.hpmode | HP Mode | enum |   | true | HC | 40 | 1 | 1 |
@@ -4996,7 +5011,7 @@ This file has been auto-generated. Do not modify.
 | dhw.chargeduration | charge duration | uint8 (&gt;=15&lt;=2880) | minutes | true | DHW | 5 | 1 | 15 |
 | dhw.charge | charge | boolean |   | true | DHW | 6 | 1 | 1 |
 | dhw.extra | extra | boolean |   | false | DHW | 7 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecttime | disinfection time | uint8 (&gt;=0&lt;=1431) | minutes | true | DHW | 10 | 1 | 15 |
 | dhw.dailyheating | daily heating | boolean |   | true | DHW | 11 | 1 | 1 |
@@ -5084,7 +5099,6 @@ This file has been auto-generated. Do not modify.
 | hc1.reducemode | reduce mode | enum |   | true | HC | 34 | 1 | 1 |
 | hc1.noreducetemp | no reduce below temperature | int8 | C | true | HC | 35 | 1 | 1 |
 | hc1.reducetemp | off/reduce switch temperature | int8 | C | true | HC | 36 | 1 | 1 |
-| hc1.dhwprio | dhw priority | boolean |   | true | HC | 37 | 1 | 1 |
 | hc1.hpcooling | hp cooling | boolean |   | true | HC | 38 | 1 | 1 |
 | hc1.coolingon | cooling on | boolean |   | false | HC | 39 | 1 | 1 |
 | hc1.hpmode | HP Mode | enum |   | true | HC | 40 | 1 | 1 |
@@ -5121,7 +5135,7 @@ This file has been auto-generated. Do not modify.
 | dhw.chargeduration | charge duration | uint8 (&gt;=15&lt;=2880) | minutes | true | DHW | 5 | 1 | 15 |
 | dhw.charge | charge | boolean |   | true | DHW | 6 | 1 | 1 |
 | dhw.extra | extra | boolean |   | false | DHW | 7 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecttime | disinfection time | uint8 (&gt;=0&lt;=1431) | minutes | true | DHW | 10 | 1 | 15 |
 | dhw.dailyheating | daily heating | boolean |   | true | DHW | 11 | 1 | 1 |
@@ -5245,7 +5259,6 @@ This file has been auto-generated. Do not modify.
 | hc1.reducemode | reduce mode | enum |   | true | HC | 34 | 1 | 1 |
 | hc1.noreducetemp | no reduce below temperature | int8 | C | true | HC | 35 | 1 | 1 |
 | hc1.reducetemp | off/reduce switch temperature | int8 | C | true | HC | 36 | 1 | 1 |
-| hc1.dhwprio | dhw priority | boolean |   | true | HC | 37 | 1 | 1 |
 | hc1.hpcooling | hp cooling | boolean |   | true | HC | 38 | 1 | 1 |
 | hc1.coolingon | cooling on | boolean |   | false | HC | 39 | 1 | 1 |
 | hc1.hpmode | HP Mode | enum |   | true | HC | 40 | 1 | 1 |
@@ -5283,7 +5296,7 @@ This file has been auto-generated. Do not modify.
 | dhw.chargeduration | charge duration | uint8 (&gt;=15&lt;=2880) | minutes | true | DHW | 5 | 1 | 15 |
 | dhw.charge | charge | boolean |   | true | DHW | 6 | 1 | 1 |
 | dhw.extra | extra | boolean |   | false | DHW | 7 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecttime | disinfection time | uint8 (&gt;=0&lt;=1431) | minutes | true | DHW | 10 | 1 | 15 |
 | dhw.dailyheating | daily heating | boolean |   | true | DHW | 11 | 1 | 1 |
@@ -5392,7 +5405,7 @@ This file has been auto-generated. Do not modify.
 | dhw.circmode | circulation pump mode | enum |   | true | DHW | 4 | 1 | 1 |
 | dhw.progmode | program | enum |   | true | DHW | 13 | 1 | 1 |
 | dhw.circprog | circulation program | enum |   | true | DHW | 14 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecthour | disinfection hour | uint8 (&gt;=0&lt;=23) |   | true | DHW | 15 | 1 | 1 |
 | dhw.maxtemp | maximum temperature | uint8 | C | true | DHW | 16 | 1 | 1 |
@@ -5459,7 +5472,7 @@ This file has been auto-generated. Do not modify.
 | dhw.circmode | circulation pump mode | enum |   | true | DHW | 4 | 1 | 1 |
 | dhw.progmode | program | enum |   | true | DHW | 13 | 1 | 1 |
 | dhw.circprog | circulation program | enum |   | true | DHW | 14 | 1 | 1 |
-| dhw.disinfecting | disinfecting | boolean |   | true | DHW | 8 | 1 | 1 |
+| dhw.disinfecting | automatic disinfection | boolean |   | true | DHW | 8 | 1 | 1 |
 | dhw.disinfectday | disinfection day | enum |   | true | DHW | 9 | 1 | 1 |
 | dhw.disinfecthour | disinfection hour | uint8 (&gt;=0&lt;=23) |   | true | DHW | 15 | 1 | 1 |
 | dhw.maxtemp | maximum temperature | uint8 (&gt;=60&lt;=80) | C | true | DHW | 16 | 1 | 1 |
@@ -6207,9 +6220,9 @@ This file has been auto-generated. Do not modify.
 | solarpumpkick | solar pump kick | boolean |   | true | DEVICE_DATA | 53 | 1 | 1 |
 | plainwatermode | plain water mode | boolean |   | true | DEVICE_DATA | 54 | 1 | 1 |
 | doublematchflow | doublematchflow | boolean |   | true | DEVICE_DATA | 55 | 1 | 1 |
-| pump2minmod | minimum pump 2 modulation | uint8 | % | true | DEVICE_DATA | 56 | 1 | 1 |
-| turnondiff2 | pump 2 turn on difference | uint8 | C | true | DEVICE_DATA | 57 | 1 | 1/10 |
-| turnoffdiff2 | pump 2 turn off difference | uint8 | C | true | DEVICE_DATA | 58 | 1 | 1/10 |
+| pump2minmod | minimum pump 2 modulation | uint8 | % | false | DEVICE_DATA | 56 | 1 | 1 |
+| turnondiff2 | pump 2 turn on difference | uint8 | C | false | DEVICE_DATA | 57 | 1 | 1/10 |
+| turnoffdiff2 | pump 2 turn off difference | uint8 | C | false | DEVICE_DATA | 58 | 1 | 1/10 |
 | pump2kick | pump kick 2 | boolean |   | true | DEVICE_DATA | 59 | 1 | 1 |
 | climatezone | climate zone | uint8 |   | true | DEVICE_DATA | 60 | 1 | 1 |
 | collector1area | collector 1 area | uint16 | m² | true | DEVICE_DATA | 61 | 1 | 1/10 |
@@ -6276,9 +6289,9 @@ This file has been auto-generated. Do not modify.
 | solarpumpkick | solar pump kick | boolean |   | true | DEVICE_DATA | 53 | 1 | 1 |
 | plainwatermode | plain water mode | boolean |   | true | DEVICE_DATA | 54 | 1 | 1 |
 | doublematchflow | doublematchflow | boolean |   | true | DEVICE_DATA | 55 | 1 | 1 |
-| pump2minmod | minimum pump 2 modulation | uint8 | % | true | DEVICE_DATA | 56 | 1 | 1 |
-| turnondiff2 | pump 2 turn on difference | uint8 | C | true | DEVICE_DATA | 57 | 1 | 1/10 |
-| turnoffdiff2 | pump 2 turn off difference | uint8 | C | true | DEVICE_DATA | 58 | 1 | 1/10 |
+| pump2minmod | minimum pump 2 modulation | uint8 | % | false | DEVICE_DATA | 56 | 1 | 1 |
+| turnondiff2 | pump 2 turn on difference | uint8 | C | false | DEVICE_DATA | 57 | 1 | 1/10 |
+| turnoffdiff2 | pump 2 turn off difference | uint8 | C | false | DEVICE_DATA | 58 | 1 | 1/10 |
 | pump2kick | pump kick 2 | boolean |   | true | DEVICE_DATA | 59 | 1 | 1 |
 | climatezone | climate zone | uint8 |   | true | DEVICE_DATA | 60 | 1 | 1 |
 | collector1area | collector 1 area | uint16 | m² | true | DEVICE_DATA | 61 | 1 | 1/10 |
@@ -6345,9 +6358,9 @@ This file has been auto-generated. Do not modify.
 | solarpumpkick | solar pump kick | boolean |   | true | DEVICE_DATA | 53 | 1 | 1 |
 | plainwatermode | plain water mode | boolean |   | true | DEVICE_DATA | 54 | 1 | 1 |
 | doublematchflow | doublematchflow | boolean |   | true | DEVICE_DATA | 55 | 1 | 1 |
-| pump2minmod | minimum pump 2 modulation | uint8 | % | true | DEVICE_DATA | 56 | 1 | 1 |
-| turnondiff2 | pump 2 turn on difference | uint8 | C | true | DEVICE_DATA | 57 | 1 | 1/10 |
-| turnoffdiff2 | pump 2 turn off difference | uint8 | C | true | DEVICE_DATA | 58 | 1 | 1/10 |
+| pump2minmod | minimum pump 2 modulation | uint8 | % | false | DEVICE_DATA | 56 | 1 | 1 |
+| turnondiff2 | pump 2 turn on difference | uint8 | C | false | DEVICE_DATA | 57 | 1 | 1/10 |
+| turnoffdiff2 | pump 2 turn off difference | uint8 | C | false | DEVICE_DATA | 58 | 1 | 1/10 |
 | pump2kick | pump kick 2 | boolean |   | true | DEVICE_DATA | 59 | 1 | 1 |
 | climatezone | climate zone | uint8 |   | true | DEVICE_DATA | 60 | 1 | 1 |
 | collector1area | collector 1 area | uint16 | m² | true | DEVICE_DATA | 61 | 1 | 1/10 |

@@ -28,13 +28,14 @@ Bei Fragen zur Hardware wenden Sie sich bitte an den Verkäufer des Gateways. Je
 
 Wenn Ihr Gateway „BBQKees Gateway (noch nicht registriert)“ anzeigt, können Sie ein Zertifikat anfordern:
 
-1. Melden Sie sich als Administrator an, gehen Sie zu „Status“ > „Hardware“ und klicken Sie neben „Gateway-Zertifikat“ auf **Hinzufügen**. Kopieren Sie die dort angezeigte MAC-Adresse. Wenn keine angezeigt wird, führen Sie auf der Seite „Systemprotokoll“ den Befehl `show system` aus und kopieren Sie die „Basis-MAC-Adresse“.
-2. Senden Sie die MAC-Adresse und Ihre Bestellnummer über den [contact page](https://bbqkees-electronics.nl/contact/) an BBQKees Electronics.
-3. Sie erhalten eine Textzeile als Antwort, die mit `EMSESP-GW1|` beginnt. Fügen Sie diese wie unten beschrieben ein.
+1. Melden Sie sich als Administrator an und wechseln Sie zu „Status“ > „Hardware“. Kopieren Sie die gesamte Zeile „Hardware“, zum Beispiel `BBQKees Electronics E32V2.2 rev.2.2/2024073`.
+2. Klicken Sie neben „Gateway-Zertifikat“ auf **Hinzufügen**. Kopieren Sie die dort angezeigte MAC-Adresse. Wenn keine angezeigt wird, führen Sie auf der Seite „Systemprotokoll“ den Befehl `show system` aus und kopieren Sie die „Basis-MAC-Adresse“.
+3. Senden Sie die Hardware-Bezeichnung, die MAC-Adresse und Ihre Bestellnummer über den [contact page](https://bbqkees-electronics.nl/contact/) an BBQKees Electronics.
+4. Sie erhalten eine Textzeile als Antwort, die mit `EMSESP-GW1|` beginnt. Fügen Sie diese wie unten beschrieben ein.
 
 :::warning
 
-Verwenden Sie nicht die MAC-Adresse auf der Seite „Netzwerk“. Bei Ethernet handelt es sich um eine andere Adresse, und das Zertifikat würde abgelehnt werden.
+Verwenden Sie nicht die MAC-Adresse auf der Seite „Netzwerk“. Bei Ethernet handelt es sich um eine andere, und das Zertifikat würde abgelehnt werden.
 
 :::
 
