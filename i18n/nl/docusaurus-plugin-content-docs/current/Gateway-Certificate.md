@@ -20,7 +20,7 @@ Je kunt de status bekijken in de webinterface onder Status > Hardware:
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | Geverifieerde BBQKees-gateway | Het certificaat is geldig en hoort bij deze gateway |
 | BBQKees Gateway (nog niet geregistreerd) | De gateway heeft een BBQKees-ID maar geen certificaat, bijvoorbeeld omdat deze is verkocht voordat er certificaten bestonden |
-| Niet-geverifieerde hardware | Al het andere, zoals een printplaat die je zelf hebt gebouwd of een gateway van een andere verkoper. Dit betekent niet dat er iets mis is |
+| Niet-geverifieerde hardware | Al het andere, zoals een printplaat die je zelf hebt gebouwd of een gateway van een andere verkoper. Dat betekent niet dat er iets mis is |
 
 Voor vragen over de hardware kun je contact opnemen met de verkoper van de gateway. Iedereen kan [report a problem with the firmware](Support.md).
 
@@ -28,9 +28,10 @@ Voor vragen over de hardware kun je contact opnemen met de verkoper van de gatew
 
 Als er op je gateway "BBQKees Gateway (nog niet geregistreerd)" staat, kun je een certificaat aanvragen:
 
-1. Meld je aan als beheerder, ga naar Status > Hardware en klik op **Toevoegen** naast Gateway-certificaat. Kopieer het MAC-adres dat daar wordt weergegeven. Als je er geen ziet, voer dan `show system` uit op de pagina Systeemlogboek en kopieer het "Basis-MAC-adres".
-2. Stuur het MAC-adres en je bestelnummer naar BBQKees Electronics via hun [contact page](https://bbqkees-electronics.nl/contact/).
-3. Je krijgt één regel tekst terug, die begint met `EMSESP-GW1|`. Voeg deze toe zoals hieronder beschreven.
+1. Log in als beheerder en ga naar Status > Hardware. Kopieer de volledige regel onder Hardware, bijvoorbeeld `BBQKees Electronics E32V2.2 rev.2.2/2024073`.
+2. Klik op **Toevoegen** naast ‘Gateway-certificaat’. Kopieer het MAC-adres dat daar wordt weergegeven. Als je er geen ziet, voer dan `show system` uit op de pagina ‘Systeemlogboek’ en kopieer het ‘Basis-MAC-adres’.
+3. Stuur de hardware-regel, het MAC-adres en uw bestelnummer naar BBQKees Electronics via hun [contact page](https://bbqkees-electronics.nl/contact/).
+4. Je krijgt één regel tekst terug, die begint met `EMSESP-GW1|`. Voeg deze toe zoals hieronder beschreven.
 
 :::warning
 
@@ -47,6 +48,6 @@ Je kunt het ook toevoegen in de [Console](Console.md):
 - als beheerder: `call system gatewaycert <certificate>`
 - via de seriële console via USB, zonder in te loggen: `set gatewaycert <certificate>`
 
-Een certificaat werkt alleen op de gateway waarvoor het is aangemaakt. Als het wordt geweigerd, controleer dan of je de hele regel hebt gekopieerd en of je het juiste MAC-adres hebt opgegeven.
+Een certificaat werkt alleen op de gateway waarvoor het is aangemaakt. Als het wordt geweigerd, controleer dan of je de hele regel hebt gekopieerd en of je het juiste MAC-adres hebt verzonden.
 
 Het certificaat blijft behouden na een firmware-update en een fabrieksreset. Het maakt geen deel uit van een systeemback-up, en nadat je de volledige flashchip hebt gewist, moet je het opnieuw toevoegen; bewaar de regel daarom op een veilige plek.

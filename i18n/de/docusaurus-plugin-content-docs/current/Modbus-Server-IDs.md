@@ -10,7 +10,7 @@ description: Reference table of Modbus unit identifiers for EMS device types
 Diese Datei wurde automatisch generiert. Bitte nicht ändern.
 :::
 
-Diese Tabelle zeigt, wie Gerätetypen den Kennungen der Servereinheiten zugeordnet sind.
+Diese Tabelle zeigt, wie Gerätetypen den Kennungen der Server-Einheiten zugeordnet sind.
 
 | Gerätetyp | Geräte-ID |
 | ---------------- | --------------- |
